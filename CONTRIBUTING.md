@@ -14,7 +14,7 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 
 ## Le flux
 
-1. **Une issue** par tâche (modèles « Fonctionnalité » / « Bug »), assignée à soi avant de commencer.
+1. **Une issue** par tâche (modèles « Fonctionnalité » / « Bug »), assignée à soi avant de commencer. Une nouvelle API commence par une PR de contrat ([docs/api.md](docs/api.md#flux)).
 2. **Une branche courte** depuis `main` : `feat/12-carte-arrets`, `fix/31-icone-ios`, `docs/…`, `chore/…`, `ci/…` (numéro d'issue inclus).
 3. **Rebase souvent** : `git fetch && git rebase origin/main` au moins à chaque reprise de travail.
 4. **PR petite** (idéalement < 300 lignes, < 1 jour de travail), en brouillon dès le premier push pour rendre le travail visible.
@@ -27,19 +27,28 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 
 ## Éviter les conflits
 
-| Source de conflit                   | Règle                                                                                                                                                                                                               |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Formatage, fins de ligne            | Prettier tourne au commit (hook) et en CI ; `.editorconfig` et `.gitattributes` imposent LF                                                                                                                         |
-| Deux personnes dans le même fichier | Code rangé **par fonctionnalité** (`src/features/<nom>/`), une personne propriétaire par zone ([docs/team.md](docs/team.md)) ; toucher au code partagé (`src/shared/`, config) = le signaler dans le canal d'équipe |
-| `package-lock.json`                 | Ne jamais le résoudre à la main : `git checkout --theirs package-lock.json && npm install`, puis commit                                                                                                             |
-| Documentation                       | Un fichier par fonctionnalité (`docs/features/F-xxx-….md`) et par décision (`docs/adr/NNNN-….md`) ; les index ne reçoivent que des lignes ajoutées                                                                  |
-| Numéros F-xxx / ADR                 | Prendre le numéro de l'issue GitHub comme identifiant de fonctionnalité : unique par construction                                                                                                                   |
-| Dossier `android/`                  | Modifié seulement par la personne propriétaire de la zone Android ; ne jamais committer `android/app/src/main/assets/public` (généré)                                                                               |
+| Source de conflit                   | Règle                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Formatage, fins de ligne            | Prettier tourne au commit (hook) ; `.editorconfig` et `.gitattributes` imposent LF                                                                                                                                                                                                                                 |
+| Deux personnes dans le même fichier | Front rangé **par fonctionnalité** (`apps/web/src/features/<nom>/`), back **par service** (`services/<nom>/`, `contracts/<nom>.openapi.yaml`), un propriétaire par zone ([docs/team.md](docs/team.md)) ; toucher au code partagé (`apps/web/src/shared/`, `gateway/`, config) = le signaler dans le canal d'équipe |
+| Ajouter un service                  | `npm run new:service` ne touche aucun fichier partagé : routage et configuration du gateway sont générés                                                                                                                                                                                                           |
+| Front et back qui divergent         | Le contrat est mergé avant le code ; les types générés cassent le typecheck en cas d'écart                                                                                                                                                                                                                         |
+| Fichiers générés                    | Jamais versionnés (`contracts/generated/`, `*.generated.ts`, `gateway/wrangler.jsonc`) : `npm run gen`                                                                                                                                                                                                             |
+| `package-lock.json`                 | Ne jamais le résoudre à la main : `git checkout --theirs package-lock.json && npm install`, puis commit                                                                                                                                                                                                            |
+| Documentation                       | Un fichier par fonctionnalité (`docs/features/F-xxx-….md`) et par décision structurante (`docs/adr/NNNN-….md`) ; les index ne reçoivent que des lignes ajoutées                                                                                                                                                    |
+| Décisions                           | Une ligne par décision dans [docs/decisions.md](docs/decisions.md), statut à jour ; jamais réécrire une décision validée                                                                                                                                                                                           |
+| Numéros F-xxx / ADR / D-xx          | F-xxx = numéro de l'issue GitHub ; ADR et D-xx : le suivant, la seconde PR renumérote en cas de collision                                                                                                                                                                                                          |
+| Dossier `apps/web/android/`         | Modifié seulement par la personne propriétaire de la zone Android ; ne jamais committer `app/src/main/assets/public` (généré)                                                                                                                                                                                      |
+| `HANDOFF.md`                        | Chacun ne touche que ses propres lignes ; on supprime ce qui est terminé                                                                                                                                                                                                                                           |
+
+## Décisions
+
+Avant de s'appuyer sur un choix, vérifier son statut dans [docs/decisions.md](docs/decisions.md) : seuls `🔒` et `✅` font foi. Proposer une décision = PR avec le label `decision` ; elle est validée en point d'équipe ou par l'approbation du porteur ou de deux membres.
 
 ## Avant d'ouvrir la PR
 
 ```bash
-npm run lint && npm run typecheck && npm test
+npm run lint && npm run typecheck && npm test   # + npm run check:workers si gateway/ ou services/ change
 ```
 
 Et tester sur au moins un vrai appareil ou une cible émulée (voir [docs/testing.md](docs/testing.md)).

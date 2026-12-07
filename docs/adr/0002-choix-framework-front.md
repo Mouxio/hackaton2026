@@ -1,6 +1,6 @@
 # 0002 — Choix du framework front
 
-- Statut : Proposée
+- Statut : ❓ À décider ([D-22](../decisions.md#à-décider))
 - Date : TODO
 - Décideurs : TODO
 
@@ -24,4 +24,4 @@ TODO
 
 ## Conséquences
 
-TODO : migration du squelette (`src/main.ts`), plugin Vite à ajouter, conventions de composants.
+TODO : migration du squelette (`apps/web/src/main.ts`), plugin Vite à ajouter, conventions de composants.

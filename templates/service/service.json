@@ -1,0 +1,4 @@
+{
+  "$comment": "Cible du gateway pour /api/__NAME__/*. worker = Worker de ce dossier ; url = service hébergé ailleurs (Fly.io…), tout langage. Voir docs/api.md.",
+  "worker": "hackathon-__NAME__"
+}

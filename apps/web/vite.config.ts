@@ -1,7 +1,7 @@
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import pkg from './package.json' with { type: 'json' };
+// Version unique du projet : celle du package.json racine (tag de release).
+import pkg from '../../package.json' with { type: 'json' };
 
 export default defineConfig({
   // Hébergement sous un sous-chemin : BASE_PATH=/app/ ; l'APK et le dev local servent sous /.
@@ -39,7 +39,8 @@ export default defineConfig({
       },
     }),
   ],
-  test: {
-    include: ['src/**/*.test.ts'],
+  server: {
+    // npm run dev:api sert le gateway et les services sur 8787.
+    proxy: { '/api': 'http://localhost:8787' },
   },
 });

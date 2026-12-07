@@ -1,15 +1,18 @@
 {
+  // Gateway et services (Cloudflare Workers) : un seul projet TypeScript, sans fichier par service.
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": []
+    "types": ["@cloudflare/workers-types"]
   },
-  "include": ["index.ts", "../worker-configuration.d.ts"]
+  "include": ["gateway/src", "services/*/src"]
 }

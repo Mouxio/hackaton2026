@@ -1,8 +1,12 @@
 # Données et API
 
-> Propriétaire : TODO · Dernière revue : TODO
+> Propriétaire : TODO · Dernière revue : 2026-12-07 · Statuts : [registre des décisions](decisions.md)
+
+Nos propres API sont décrites dans [api.md](api.md). Cette page couvre les données et API **externes** que nos services consomment.
 
 ## Sources de données
+
+Toutes à l'état de piste tant que `❓ D-25` n'est pas tranchée.
 
 | Source                                                                                     | Contenu                          | Format        | Accès / licence                  | Fraîcheur | Utilisée par |
 | ------------------------------------------------------------------------------------------ | -------------------------------- | ------------- | -------------------------------- | --------- | ------------ |
@@ -15,11 +19,12 @@
 | ---- | ----- | ---------------- | ----- | -------------- |
 | TODO |       |                  |       |                |
 
-Les clés ne sont jamais committées : voir [security-privacy.md](security-privacy.md). Une clé utilisée côté client (dans le JS de l'app) est publique par nature : la restreindre par domaine / application.
+Les clés ne sont jamais committées : voir [security-privacy.md](security-privacy.md). Elles vivent dans les secrets du Worker du service qui les utilise.
 
-## CORS et hors ligne
+## Accès aux API externes
 
-- Une API sans en-têtes CORS ne peut pas être appelée depuis la PWA : prévoir un proxy.
+- Le front n'appelle pas d'API externe directement : un service de `services/` le fait, avec ses clés en secret Worker, et expose un contrat à nous (`✅ D-10`). Plus de problème de CORS ni de clé exposée dans l'app.
+- Stockage côté serveur : `❓ D-23`.
 - Données nécessaires hors ligne : TODO (précache, IndexedDB).
 
 ## Jeu de données de démo

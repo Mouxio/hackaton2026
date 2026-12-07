@@ -13,7 +13,7 @@ updates:
         exclude-patterns: ['@capacitor/*']
         update-types: [minor, patch]
   - package-ecosystem: gradle
-    directory: /android
+    directory: /apps/web/android
     schedule:
       interval: monthly
   - package-ecosystem: github-actions

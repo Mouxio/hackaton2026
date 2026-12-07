@@ -1,0 +1,9 @@
+{
+  "name": "@hackathon/contracts",
+  "private": true,
+  "type": "module",
+  "description": "Types TypeScript g\u00e9n\u00e9r\u00e9s depuis les contrats OpenAPI (npm run gen).",
+  "exports": {
+    "./*": "./generated/*.ts"
+  }
+}

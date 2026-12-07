@@ -1,6 +1,7 @@
 import './style.css';
 import { currentSignals, detectRuntime, isIos, type Runtime } from './platform';
 import { onInstallAvailable } from './install';
+import { fetchGreeting } from './features/hello/hello';
 
 const RUNTIME_LABEL: Record<Runtime, string> = {
   'android-apk': 'APK Android',
@@ -26,6 +27,10 @@ app.innerHTML = `
         <dt>Version</dt><dd data-testid="version">${__APP_VERSION__}</dd>
       </dl>
     </section>
+    <section class="card">
+      <h2>API</h2>
+      <p>Réponse du service <code>hello</code> : <span data-testid="api"></span></p>
+    </section>
     <section class="card" id="install" hidden>
       <h2>Installer l'application</h2>
       <p id="install-hint"></p>
@@ -42,6 +47,18 @@ const renderNetwork = () => {
 window.addEventListener('online', renderNetwork);
 window.addEventListener('offline', renderNetwork);
 renderNetwork();
+
+const api = app.querySelector<HTMLElement>('[data-testid="api"]')!;
+fetchGreeting('TransDev').then(
+  (message) => {
+    api.textContent = message;
+    api.className = 'ok';
+  },
+  () => {
+    api.textContent = 'injoignable';
+    api.className = 'warn';
+  },
+);
 
 if (runtime === 'browser') {
   const section = app.querySelector<HTMLElement>('#install')!;

@@ -1,7 +1,9 @@
 dist
 dev-dist
-android
+apps/web/android
 node_modules
 package-lock.json
-worker-configuration.d.ts
 .wrangler
+contracts/generated
+*.generated.ts
+gateway/wrangler.jsonc

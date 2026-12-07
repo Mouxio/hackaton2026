@@ -12,6 +12,7 @@ En tant que membre de l'équipe, je veux une application installable sur Android
 - [x] Un tag `vX.Y.Z` publie une release avec APK/AAB signés et la web app zippée.
 - [x] La web app expose un manifeste installable, des icônes iOS, et fonctionne hors ligne (service worker).
 - [x] L'écran d'accueil indique le mode d'exécution (APK, web app installée, navigateur), l'état réseau et la version.
+- [x] L'écran d'accueil affiche la réponse du service `hello` via le gateway (chaîne API-first de bout en bout).
 - [x] Sur iOS dans Safari, l'app explique comment l'ajouter à l'écran d'accueil ; sur Android, un bouton « Installer » apparaît quand Chrome le permet.
 
 ## Comportement par cible
@@ -24,4 +25,4 @@ En tant que membre de l'équipe, je veux une application installable sur Android
 
 ## Tests
 
-`src/platform.test.ts` (détection de la cible) ; recette manuelle de [testing.md](../testing.md).
+`apps/web/src/platform.test.ts` (détection de la cible), `services/hello/src/index.test.ts`, `gateway/src/mock.test.ts` ; recette manuelle de [testing.md](../testing.md).

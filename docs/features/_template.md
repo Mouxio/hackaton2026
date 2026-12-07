@@ -16,7 +16,15 @@ TODO : écrans, enchaînement, lien Figma ou captures dans `docs/assets/`.
 
 ## Données et API
 
-TODO : données lues/écrites, API appelées (référencer [data-and-apis.md](../data-and-apis.md)).
+| Service | Contrat                        | Routes utilisées | État (`mock` / `worker` / `url`) |
+| ------- | ------------------------------ | ---------------- | -------------------------------- |
+|         | `contracts/<nom>.openapi.yaml` |                  |                                  |
+
+Le contrat est mergé avant le code ([api.md](../api.md#flux)). Données externes : [data-and-apis.md](../data-and-apis.md).
+
+## Décisions
+
+Décisions du [registre](../decisions.md) dont dépend cette fiche (`✅ D-xx`) et questions qu'elle attend (`❓ D-xx`).
 
 ## Comportement par cible
 

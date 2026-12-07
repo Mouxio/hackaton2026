@@ -1,6 +1,6 @@
 # 0001 — Une base web, deux livrables
 
-- Statut : Acceptée
+- Statut : ✅ Validée ([D-07, D-08](../decisions.md#validées))
 - Date : 2026-12-07
 - Décideurs : @R-luiz
 
@@ -17,7 +17,7 @@ Il faut un APK installable sur Android et une application utilisable sur iOS san
 
 ## Décision
 
-Option 4. Contrat : `npm run build` produit un site statique dans `dist/`, consommé à la fois par l'hébergement web et par `cap sync android`.
+Option 4. Contrat : `npm run build` produit un site statique dans `apps/web/dist/`, consommé à la fois par l'hébergement web et par `cap sync android`.
 
 ## Conséquences
 

@@ -6,48 +6,55 @@
   "engines": {
     "node": ">=22"
   },
+  "workspaces": [
+    "apps/*",
+    "contracts",
+    "gateway",
+    "services/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "typecheck": "wrangler types && tsc --noEmit && tsc --noEmit -p worker",
-    "lint": "eslint .",
+    "dev": "npm run dev -w @hackathon/web",
+    "dev:api": "node scripts/dev-api.mjs",
+    "gen": "node scripts/gen.mjs",
+    "build": "npm run gen && npm run build -w @hackathon/web",
+    "lint": "eslint . && node scripts/lint-contracts.mjs",
+    "typecheck": "npm run gen && tsc -p apps/web && tsc -p tsconfig.workers.json",
+    "test": "npm run gen && vitest run",
     "format": "prettier --write .",
-    "test": "vitest run",
-    "android:sync": "vite build && cap sync android",
-    "android:open": "cap open android",
-    "android:assets": "capacitor-assets generate --android",
-    "prepare": "simple-git-hooks",
-    "cf:types": "wrangler types",
-    "cf:dev": "vite build && wrangler dev",
-    "deploy": "vite build && wrangler deploy"
+    "new:service": "node scripts/new-service.mjs",
+    "check:workers": "node scripts/deploy.mjs --dry-run",
+    "deploy": "node scripts/deploy.mjs",
+    "android:sync": "npm run android:sync -w @hackathon/web",
+    "android:open": "npm run android:open -w @hackathon/web",
+    "android:assets": "npm run android:assets -w @hackathon/web",
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^9.1.0",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@eslint/js": "^10.0.1",
+    "@redocly/cli": "^2.87.0",
     "@types/node": "^26.6.11",
-    "@vite-pwa/assets-generator": "^2.0.0",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "lint-staged": "^17.7.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.1",
-    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.171.1"
-  },
-  "dependencies": {
-    "@capacitor/android": "^9.1.0",
-    "@capacitor/core": "^9.1.0"
+    "wrangler": "^4.171.1",
+    "yaml": "^2.9.1"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
     "*.{ts,js,json,css,html,md,yml,yaml}": "prettier --write --ignore-unknown"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

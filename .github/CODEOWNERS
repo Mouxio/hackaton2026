@@ -1,6 +1,10 @@
-# Relecteurs demandés automatiquement sur chaque PR, par zone.
-# Remplacer/compléter avec les identifiants GitHub de l'équipe (voir docs/team.md).
+# Relecteurs demandés automatiquement sur chaque PR, par zone (la dernière règle qui correspond gagne).
+# Compléter avec les identifiants GitHub de l'équipe (voir docs/team.md) : un propriétaire par service.
 *                   @R-luiz
 /.github/           @R-luiz
-/android/           @R-luiz
 /docs/              @R-luiz
+# Contrats d'API : relus par le producteur ET un consommateur (front) avant implémentation.
+/contracts/         @R-luiz
+/gateway/           @R-luiz
+/apps/web/          @R-luiz
+# /services/<nom>/  @proprietaire

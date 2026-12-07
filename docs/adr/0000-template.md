@@ -1,6 +1,6 @@
 # NNNN — Titre
 
-- Statut : Proposée | Acceptée | Remplacée par NNNN | Abandonnée
+- Statut : 🟡 Proposée | ✅ Validée | ♻️ Remplacée par NNNN | ❌ Écartée (mêmes statuts que [decisions.md](../decisions.md), avec l'identifiant D-xx)
 - Date : AAAA-MM-JJ
 - Décideurs : @…
 

@@ -5,12 +5,13 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   {
     ignores: [
-      'dist',
-      'dev-dist',
-      'android',
-      'node_modules',
-      '.wrangler',
-      'worker-configuration.d.ts',
+      '**/dist',
+      '**/dev-dist',
+      'apps/web/android',
+      '**/node_modules',
+      '**/.wrangler',
+      'contracts/generated',
+      '**/*.generated.ts',
     ],
   },
   js.configs.recommended,

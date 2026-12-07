@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: hello
+  version: 0.1.0
+  description: Service d'exemple, modèle des services suivants.
+# Aucune authentification tant que la décision n'est pas prise (docs/decisions.md).
+security: []
+servers:
+  - url: /api/hello
+paths:
+  /greeting:
+    get:
+      operationId: getGreeting
+      summary: Saluer quelqu'un
+      parameters:
+        - name: name
+          in: query
+          required: false
+          description: Prénom à saluer (50 caractères max.).
+          schema:
+            type: string
+            maxLength: 50
+          example: TransDev
+      responses:
+        '200':
+          description: Salutation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Greeting'
+              example:
+                message: Bonjour TransDev !
+                service: hello
+        '400':
+          description: Paramètre invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: invalid_name
+                message: 50 caractères maximum.
+components:
+  schemas:
+    Greeting:
+      type: object
+      required: [message, service]
+      properties:
+        message:
+          type: string
+        service:
+          type: string
+    Error:
+      type: object
+      description: Format d'erreur commun à tous les services.
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: Code stable, en snake_case.
+        message:
+          type: string
+          description: Explication lisible.

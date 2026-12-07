@@ -11,4 +11,7 @@ dev-dist/
 *.log
 .wrangler/
 .dev.vars*
-worker-configuration.d.ts
+# Généré par npm run gen
+contracts/generated/
+*.generated.ts
+gateway/wrangler.jsonc

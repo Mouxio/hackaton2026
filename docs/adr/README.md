@@ -1,10 +1,13 @@
 # Décisions d'architecture (ADR)
 
-Une décision structurante = un fichier `NNNN-titre-court.md` copié depuis [`0000-template.md`](0000-template.md). Une décision acceptée ne se modifie plus : une nouvelle ADR la remplace (statut `Remplacée par NNNN`).
+Une décision structurante = un fichier `NNNN-titre-court.md` copié depuis [`0000-template.md`](0000-template.md), **et** une ligne dans le [registre des décisions](../decisions.md), qui donne son statut. L'ADR garde le raisonnement (contexte, options, conséquences).
+
+Une décision validée ne se modifie plus : une nouvelle ADR la remplace (statut `♻️ Remplacée par NNNN`).
 
 Pour éviter deux ADR avec le même numéro, ouvrir la PR en brouillon dès la création du fichier ; en cas de collision, la seconde PR renumérote.
 
-| N°                                          | Décision                                           | Statut   |
-| ------------------------------------------- | -------------------------------------------------- | -------- |
-| [0001](0001-une-base-web-deux-livrables.md) | Une base web, deux livrables (APK Capacitor + PWA) | Acceptée |
-| [0002](0002-choix-framework-front.md)       | Choix du framework front                           | Proposée |
+| N°                                          | Décision                                           | Statut       | Registre   |
+| ------------------------------------------- | -------------------------------------------------- | ------------ | ---------- |
+| [0001](0001-une-base-web-deux-livrables.md) | Une base web, deux livrables (APK Capacitor + PWA) | ✅ Validée   | D-07, D-08 |
+| [0002](0002-choix-framework-front.md)       | Choix du framework front                           | ❓ À décider | D-22       |
+| [0003](0003-api-first-microservices.md)     | API-first et microservices                         | ✅ Validée   | D-10, D-11 |

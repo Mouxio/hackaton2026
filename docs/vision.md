@@ -1,6 +1,6 @@
 # Vision
 
-> Propriétaire : TODO · Dernière revue : TODO
+> Propriétaire : TODO · Dernière revue : 2026-12-07 · Statut : `❓ D-20` (tout ce qui suit est à décider)
 
 ## Contexte
 

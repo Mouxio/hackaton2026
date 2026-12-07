@@ -1,0 +1,5 @@
+# Règles de lint des contrats (npm run lint). Doc : https://redocly.com/docs/cli/rules
+extends:
+  - recommended
+rules:
+  info-license: off

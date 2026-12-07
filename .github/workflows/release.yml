@@ -41,9 +41,10 @@ jobs:
         env:
           APP_VERSION: ${{ env.VERSION }}
       - name: Archiver la web app
-        run: cd dist && zip -qr "../hackathon-transdev-web-$VERSION.zip" .
+        run: cd apps/web/dist && zip -qr "$GITHUB_WORKSPACE/hackathon-transdev-web-$VERSION.zip" .
 
       - run: npx cap sync android
+        working-directory: apps/web
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -62,7 +63,7 @@ jobs:
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Build APK + AAB signés
-        working-directory: android
+        working-directory: apps/web/android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -72,9 +73,9 @@ jobs:
       - name: Vérifier la signature et renommer
         run: |
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
-          cp android/app/build/outputs/apk/release/app-release.apk "hackathon-transdev-$VERSION.apk"
-          cp android/app/build/outputs/bundle/release/app-release.aab "hackathon-transdev-$VERSION.aab"
+          "$APKSIGNER" verify --print-certs apps/web/android/app/build/outputs/apk/release/app-release.apk
+          cp apps/web/android/app/build/outputs/apk/release/app-release.apk "hackathon-transdev-$VERSION.apk"
+          cp apps/web/android/app/build/outputs/bundle/release/app-release.aab "hackathon-transdev-$VERSION.aab"
 
       - name: Publier la release GitHub
         env:

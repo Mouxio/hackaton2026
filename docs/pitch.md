@@ -1,6 +1,6 @@
 # Pitch et démo
 
-> Propriétaire : TODO · Dernière revue : TODO
+> Propriétaire : TODO · Dernière revue : 2026-12-07
 
 ## Pitch (TODO : durée imposée)
 
