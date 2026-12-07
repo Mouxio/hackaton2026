@@ -2,10 +2,10 @@
 
 Application mobile livrée sous deux formes à partir d'une seule base de code web :
 
-| Livrable          | Cible                                 | Installation                                                                                       |
-| ----------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **APK Android**   | Android 8+ (API 26)                   | Télécharger l'APK de la [dernière release](../../releases/latest), autoriser « sources inconnues » |
-| **Web app (PWA)** | Android (Chrome) + iOS (Safari 16.4+) | Ouvrir l'URL, puis « Installer » (Android) ou Partager → « Sur l'écran d'accueil » (iOS)           |
+| Livrable          | Cible                                 | Installation                                                                                                                    |
+| ----------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **APK Android**   | Android 8+ (API 26)                   | Télécharger l'APK de la [dernière release](../../releases/latest), autoriser « sources inconnues »                              |
+| **Web app (PWA)** | Android (Chrome) + iOS (Safari 16.4+) | Ouvrir https://r-luiz.github.io/Hackathon-TransDev/, puis « Installer » (Android) ou Partager → « Sur l'écran d'accueil » (iOS) |
 
 La stack front n'est pas encore choisie ([ADR 0002](docs/adr/0002-choix-framework-front.md)) : le squelette actuel est en TypeScript sans framework, et tout framework qui produit un site statique dans `dist/` s'y branche sans toucher à la CI.
 
@@ -31,11 +31,11 @@ Détails : [docs/development.md](docs/development.md).
 
 ## CI/CD
 
-| Workflow                                 | Déclencheur                              | Produit                                                                                                   |
-| ---------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [CI](.github/workflows/ci.yml)           | PR et push sur `main` (hors docs seules) | Lint, types, tests unitaires, build web ; APK debug en parallèle ; artefacts `web-app` et `app-debug-apk` |
-| [Release](.github/workflows/release.yml) | Tag `vX.Y.Z`                             | Release GitHub : APK + AAB signés, zip de la web app                                                      |
-| [Pages](.github/workflows/pages.yml)     | Push sur `main` (opt-in `PAGES_ENABLED`) | Web app hébergée sur GitHub Pages                                                                         |
+| Workflow                                 | Déclencheur                                     | Produit                                                                                                   |
+| ---------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [CI](.github/workflows/ci.yml)           | PR et push sur `main` (hors docs seules)        | Lint, types, tests unitaires, build web ; APK debug en parallèle ; artefacts `web-app` et `app-debug-apk` |
+| [Release](.github/workflows/release.yml) | Tag `vX.Y.Z`                                    | Release GitHub : APK + AAB signés, zip de la web app                                                      |
+| [Pages](.github/workflows/pages.yml)     | Push sur `main` (variable `PAGES_ENABLED=true`) | Web app en ligne : https://r-luiz.github.io/Hackathon-TransDev/                                           |
 
 Détails : [docs/deployment.md](docs/deployment.md).
 

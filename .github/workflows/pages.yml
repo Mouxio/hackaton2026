@@ -1,7 +1,7 @@
 name: Deploy web app (GitHub Pages)
 
-# Opt-in : définir la variable de dépôt PAGES_ENABLED=true (Settings → Variables) une fois
-# GitHub Pages disponible (dépôt public, ou plan Pro/Team pour un dépôt privé).
+# Actif tant que la variable de dépôt PAGES_ENABLED vaut true (Settings → Variables).
+# Le site publié est public, même si le dépôt est privé.
 on:
   push:
     branches: [main]

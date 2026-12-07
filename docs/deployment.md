@@ -8,7 +8,7 @@
 | ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : lint + types + tests unitaires + build web · build APK debug             | Artefacts `web-app`, `app-debug-apk` (14 j)    |
 | `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, APK + AAB release signés, vérification `apksigner` | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
-| `pages.yml`   | push `main`, manuel                                          | build web avec `BASE_PATH`                                                                   | GitHub Pages (opt-in)                          |
+| `pages.yml`   | push `main`, manuel                                          | build web avec `BASE_PATH`                                                                   | https://r-luiz.github.io/Hackathon-TransDev/   |
 
 ## Publier une version
 
@@ -53,6 +53,8 @@ gh secret set ANDROID_KEY_PASSWORD
 ## Héberger la web app
 
 La PWA doit être servie en **HTTPS** pour être installable et fonctionner hors ligne.
+
+En place : GitHub Pages, https://r-luiz.github.io/Hackathon-TransDev/, redéployé à chaque push sur `main`. Le site est **public** même si le dépôt est privé : ne rien y embarquer de confidentiel. Désactiver : variable `PAGES_ENABLED` à `false`.
 
 | Option                              | Condition                             | Mise en place                                                                             |
 | ----------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
