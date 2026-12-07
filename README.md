@@ -60,4 +60,4 @@ Détails : [docs/deployment.md](docs/deployment.md).
 
 ## Travailler à plusieurs
 
-Lire [CONTRIBUTING.md](CONTRIBUTING.md) avant la première PR. Toute la documentation projet est dans [docs/](docs/README.md). Agents IA : [AGENTS.md](AGENTS.md), puis [HANDOFF.md](HANDOFF.md).
+Première fois ? Le [guide express](docs/guide-debutant.md) explique pas à pas comment pousser son code, passer la CI et voir le résultat en ligne. Lire ensuite [CONTRIBUTING.md](CONTRIBUTING.md) avant la première PR. Toute la documentation projet est dans [docs/](docs/README.md). Agents IA : [AGENTS.md](AGENTS.md), puis [HANDOFF.md](HANDOFF.md).

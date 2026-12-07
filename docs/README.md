@@ -20,6 +20,7 @@ Point d'entrée de toute la documentation. Chaque page indique son **propriétai
 | [development.md](development.md)           | Installer, lancer, déboguer sur appareil                                              |
 | [testing.md](testing.md)                   | Stratégie de test, appareils, recette                                                 |
 | [deployment.md](deployment.md)             | CI/CD, versions, signature Android, hébergement de la web app                         |
+| [guide-debutant.md](guide-debutant.md)     | Guide express : branche, PR, CI, merge et déploiement, pas à pas                      |
 | [team.md](team.md)                         | Équipe, rôles, zones de responsabilité, rituels                                       |
 | [pitch.md](pitch.md)                       | Démo, pitch, checklist du jour J                                                      |
 | [glossary.md](glossary.md)                 | Vocabulaire métier et technique                                                       |
