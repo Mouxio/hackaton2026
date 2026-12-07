@@ -55,19 +55,19 @@ flowchart LR
 
 ## Organisation du dépôt
 
-| Chemin                         | Contenu                                                                                                       | Règle                                     |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `apps/app/src/app/`            | Écrans : une route Expo Router par fichier (`_layout.tsx` = coquille)                                         | Annoncer les changements de `_layout.tsx` |
-| `apps/app/src/features/<nom>/` | Code d'une fonctionnalité (composants, logique, tests)                                                        | Une personne propriétaire par dossier     |
-| `apps/app/src/shared/`         | Code partagé du front (client API, UI de base, utilitaires)                                                   | Changements signalés à l'équipe           |
-| `apps/app/app.config.ts`       | Configuration Expo : nom, icônes, identifiant Android, plugins                                                | Changements signalés à l'équipe           |
-| `apps/app/public/`, `assets/`  | Fichiers de la version web (manifeste, icônes), icônes et splash de l'APK (sources SVG dans `assets/source/`) |                                           |
-| `apps/app/plugins/`            | Config plugins Expo (modifient le projet Android généré)                                                      | Voir [deployment.md](deployment.md)       |
-| `contracts/`                   | Contrats OpenAPI, règles de lint ; `generated/` est produit                                                   | Relus par producteur + consommateur       |
-| `gateway/`                     | Worker public : routage, CORS, simulation, docs                                                               | Changements signalés à l'équipe           |
-| `services/<nom>/`              | Un service : `service.json`, code, tests, configuration                                                       | Une personne propriétaire par service     |
-| `templates/service/`           | Modèle copié par `npm run new:service`                                                                        |                                           |
-| `scripts/`                     | Génération, déploiement, création de service                                                                  |                                           |
+| Chemin                         | Contenu                                                                                                                    | Règle                                     |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `apps/app/src/app/`            | Écrans : une route Expo Router par fichier (`_layout.tsx` = coquille)                                                      | Annoncer les changements de `_layout.tsx` |
+| `apps/app/src/features/<nom>/` | Code d'une fonctionnalité (composants, logique, tests)                                                                     | Une personne propriétaire par dossier     |
+| `apps/app/src/shared/`         | Code partagé du front (client API, UI de base, utilitaires)                                                                | Changements signalés à l'équipe           |
+| `apps/app/app.config.ts`       | Configuration Expo : nom, icônes, identifiant Android, plugins                                                             | Changements signalés à l'équipe           |
+| `apps/app/public/`, `assets/`  | Fichiers de la version web (manifeste, icônes), icônes et splash de l'APK (logos officiels Transdev dans `assets/source/`) |                                           |
+| `apps/app/plugins/`            | Config plugins Expo (modifient le projet Android généré)                                                                   | Voir [deployment.md](deployment.md)       |
+| `contracts/`                   | Contrats OpenAPI, règles de lint ; `generated/` est produit                                                                | Relus par producteur + consommateur       |
+| `gateway/`                     | Worker public : routage, CORS, simulation, docs                                                                            | Changements signalés à l'équipe           |
+| `services/<nom>/`              | Un service : `service.json`, code, tests, configuration                                                                    | Une personne propriétaire par service     |
+| `templates/service/`           | Modèle copié par `npm run new:service`                                                                                     |                                           |
+| `scripts/`                     | Génération, déploiement, création de service                                                                               |                                           |
 
 Routing : Expo Router (fichiers de `src/app/`). Styles : `StyleSheet` de React Native, bibliothèque de composants à choisir (`❓ D-27`). État : `useState` local tant qu'un besoin partagé n'apparaît pas.
 

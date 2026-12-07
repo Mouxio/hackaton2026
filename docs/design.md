@@ -20,14 +20,16 @@ Points d'application :
 
 - Texte blanc sur `#FF0000` : contraste 4,0:1, sous le seuil WCAG AA du texte courant (4,5:1) ; le réserver aux titres et boutons en gras ou en grand, et utiliser `#920024` (9,3:1) pour du texte courant sur fond coloré. Le rouge sur fond sombre `#1E1E1E` donne 4,2:1 : même réserve pour un thème sombre.
 - Verdana est installée sur iOS, Windows et macOS, **pas sur Android** : dans l'APK et dans Chrome Android, il faut embarquer une police (licence à vérifier) ou accepter une police de repli.
-- L'identité actuelle de l'app (`#0b5394`, police système, icônes de `apps/app/assets/source/`) est provisoire et doit passer à la charte.
+- L'icône, le splash, le favicon et l'en-tête utilisent les logos officiels. La police (système) et les styles des composants restent provisoires (`❓ D-27`).
 
-| Élément      | Valeur actuelle                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Couleur      | `#0b5394` (provisoire, `BRAND` dans `apps/app/app.config.ts`)                                                      |
-| Typographie  | Police système (provisoire)                                                                                        |
-| Logo / icône | Sources `apps/app/assets/source/*.svg` ; PNG générés dans `apps/app/assets/` (APK) et `apps/app/public/` (web app) |
-| Maquettes    | TODO : lien Figma                                                                                                  |
+| Élément      | Valeur actuelle                                                                                                                                                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Couleur      | Rouge `#FF0000` (`BRAND` dans `apps/app/app.config.ts`, `colors.brand` dans `apps/app/src/shared/ui.tsx`) : en-tête, couleur de thème ; fond blanc pour l'icône et le splash                                                                                                 |
+| Typographie  | Police système (provisoire)                                                                                                                                                                                                                                                  |
+| Logo / icône | Fichiers officiels dans `apps/app/assets/source/` (symbole SVG, logos Transdev Le Havre rouge et blanc). Icône, icône adaptative, favicon et icônes web : symbole rouge sur blanc ; splash : logo rouge sur blanc ; en-tête : logo blanc sur rouge (`assets/logo-white.png`) |
+| Maquettes    | TODO : lien Figma                                                                                                                                                                                                                                                            |
+
+Régénérer les PNG (`apps/app/assets/`, `apps/app/public/`) depuis `assets/source/` : symbole rendu en SVG puis centré sur un carré blanc, à 56 % de la largeur (50 % sur fond transparent pour l'icône adaptative Android), logos recadrés sur leur contenu. Icône adaptative : le pixel visible le plus éloigné du centre est à 0,28 du côté, dans la zone sûre de rayon 0,306 (33 dp sur 108 dp) ; les coins du rectangle englobant du symbole sont vides, ne pas mesurer sur ce rectangle.
 
 ## Principes mobiles
 

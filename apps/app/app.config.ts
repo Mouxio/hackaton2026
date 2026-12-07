@@ -2,7 +2,10 @@ import type { ExpoConfig } from 'expo/config';
 // Version unique du projet : celle du package.json racine (tag de release).
 import pkg from '../../package.json';
 
-const BRAND = '#0b5394';
+// Charte Transdev (docs/design.md) : rouge des en-têtes ; icônes et splash sur fond blanc
+// (jamais le logo rouge sur fond sombre).
+const BRAND = '#FF0000';
+const ICON_BACKGROUND = '#FFFFFF';
 
 const config: ExpoConfig = {
   name: 'Hackathon TransDev',
@@ -19,7 +22,7 @@ const config: ExpoConfig = {
     versionCode: Number(process.env.ANDROID_VERSION_CODE ?? 1),
     adaptiveIcon: {
       foregroundImage: './assets/android-icon-foreground.png',
-      backgroundColor: BRAND,
+      backgroundColor: ICON_BACKGROUND,
     },
     predictiveBackGestureEnabled: false,
   },
@@ -31,14 +34,14 @@ const config: ExpoConfig = {
     shortName: 'TransDev',
     lang: 'fr',
     themeColor: BRAND,
-    backgroundColor: BRAND,
+    backgroundColor: ICON_BACKGROUND,
   },
   plugins: [
     'expo-router',
     'expo-status-bar',
     [
       'expo-splash-screen',
-      { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: BRAND },
+      { image: './assets/splash-icon.png', imageWidth: 240, backgroundColor: ICON_BACKGROUND },
     ],
     './plugins/with-release-signing.js',
   ],

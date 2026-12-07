@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export const colors = {
-  brand: '#0b5394',
+  brand: '#FF0000',
   background: '#f3f6fa',
   card: '#ffffff',
   text: '#1b2733',
