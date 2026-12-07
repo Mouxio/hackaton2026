@@ -7,7 +7,7 @@
 ## En cours
 
 - @Victor-Le-Roux a accès au dépôt ; @Mouxio et @Cyl-at-42 sont invités (écriture), invitations à accepter. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
-- Sujet officiel reçu le 2026-12-07 (dossier PDF, synthèse dans `docs/vision.md`). À trancher avec Robin avant toute fonctionnalité (consigne : cadrage et infrastructure seulement) : alignement de `✅ D-20` et `🟡 D-21` sur les lots obligatoires O1 à O4 (O1 et O3 non couverts), contenus critiques hors ligne sans serveur, sens de `incidents` et `journeys` (pas de remplacement du PCC, pas de suivi de position), notifications, police Verdana absente d'Android, accès du jury au dépôt privé (`🔒 D-02`).
+- Sujet officiel reçu le 2026-12-07 (dépôt zip : dossier PDF, livrets internes, manuel Mobi Me, logos ; synthèse dans `docs/vision.md`). À trancher avec Robin avant toute fonctionnalité (consigne : cadrage et infrastructure seulement) : alignement de `✅ D-20` et `🟡 D-21` sur les lots obligatoires O1 à O4 (O1 et O3 non couverts), recoupement de `announcements` et `polls` avec Mobi Me (messages, actualités, sondages), contenus critiques hors ligne sans serveur, sens de `incidents` et `journeys` (pas de remplacement du PCC, pas de suivi de position), notifications, police Verdana absente d'Android, accès du jury au dépôt privé (`🔒 D-02`).
 - À trancher avec l'équipe : composants et styles `❓ D-27` (charte : angles droits, Verdana) ; sources de données `❓ D-25` (Transdev ne fournit aucune donnée).
 - Gel des dépôts vendredi 11 décembre à 08h30 : README avec lots traités avant cette heure.
 - `✅ D-35` : Cloudflare Containers exige le plan Workers Paid (5 $/mois) ; vérifier le plan du compte avant le premier service hors TypeScript, sinon Fly.io.

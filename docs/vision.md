@@ -1,6 +1,6 @@
 # Vision
 
-> Propriétaire : @R-luiz · Dernière revue : 2026-12-07 · Source : dossier du sujet `Dossier_Sujet_Hackathon_TDLH_42LH.pdf`, remis le 7 décembre 2026 et non versionné ici · Sujet de l'équipe : `✅ D-20`
+> Propriétaire : @R-luiz · Dernière revue : 2026-12-07 · Source : dépôt du sujet remis le 7 décembre 2026 (dossier PDF, cahier des charges, consignes, charte et logos, livrets internes, manuel Mobi Me), non versionné ici · Sujet de l'équipe : `✅ D-20`
 
 ## Contexte
 
@@ -25,6 +25,21 @@ D'après le sujet, les conducteurs doivent concilier au quotidien :
 | Cadre réglementaire       | Procédures d'exploitation, interdiction du téléphone au volant, signalement des incidents                                                  |
 | Relation voyageurs        | Accueil à bord, imprévus d'exploitation                                                                                                    |
 | Accès à l'information     | Services en ligne, relèves et horaires décalés : tous ne voient pas les affichages des salles de pause ni les outils numériques du groupe  |
+
+## Outils et dispositifs déjà en place
+
+L'app doit les compléter sans les remplacer : c'est un critère du jury. Sources : manuel Mobi Me, Livret d'accueil, Règlement Intérieur 2022 et Rapport RSE 2025-2026 du dépôt du sujet.
+
+| Outil ou dispositif                                                | Ce qu'il couvre déjà                                                                                                                                                                                            |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mobi Me** (app conducteur, compte nominatif ; web, Android, iOS) | Planning et détail des services, **messages de l'exploitation** et notifications, **actualités de l'entreprise**, **sondages**, documents, échanges de service, absences, compteurs, volontariat, liens rapides |
+| Extranet `transdevlehavre.fr`                                      | Actualités de l'entreprise, évènements, plannings, infos pratiques                                                                                                                                              |
+| Affichage sur les sites                                            | Écrans dynamiques (réseau, entreprise, déviations) et affichage papier : c'est ce que les conducteurs en ligne ne voient pas (voir « Problème »)                                                                |
+| Site et app LiA                                                    | Info trafic, itinéraires, horaires temps réel (pour les voyageurs)                                                                                                                                              |
+| PCC                                                                | Seul destinataire des urgences : accident ou incident de circulation signalé par téléphone ou radio (Règlement Intérieur, art. 8)                                                                               |
+| Santé                                                              | Infirmière (consultations confidentielles, permanences sur plusieurs sites), psychologue du travail, assistant social (4S Prévention), ateliers QVT (nutrition, sommeil, stress), CAPA (addictions)             |
+| Sécurité et prévention                                             | Sauveteurs secouristes (liste dans les boîtes à pharmacie), défibrillateurs sur tous les sites, deux préventeurs, causeries sécurité, programme contre les incivilités avec soutien après incident              |
+| Ergonomie                                                          | Cabines renouvelées, formations posture, ergonome, évaluation des postes de conduite, kiné et ostéopathie pendant la semaine santé                                                                              |
 
 ## Utilisateurs cibles
 
@@ -83,7 +98,7 @@ Liste de Robin ; découpage en services proposé (`🟡 D-21`) :
 | Compteur d'incidents                                                          | `incidents`     |
 | Parcours retracé station par station                                          | `journeys`      |
 
-Ces fonctionnalités relèvent surtout des lots facultatifs F1 et F4. Aucune ne couvre encore O1 ni O3 (voir [HANDOFF.md](../HANDOFF.md)).
+Ces fonctionnalités relèvent surtout des lots facultatifs F1 et F4. Aucune ne couvre encore O1 ni O3. Les annonces officielles et les sondages recoupent déjà Mobi Me (voir [HANDOFF.md](../HANDOFF.md)).
 
 ## Objectifs et mesure du succès
 
