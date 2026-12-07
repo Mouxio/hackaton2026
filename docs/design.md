@@ -4,20 +4,20 @@
 
 ## Identité
 
-| Élément            | Valeur                                                         |
-| ------------------ | -------------------------------------------------------------- |
-| Couleur principale | `#0b5394` (💡 provisoire)                                      |
-| Typographie        | Police système (💡 provisoire)                                 |
-| Logo / icône       | `apps/web/public/icon.svg` (PWA), `apps/web/assets/` (Android) |
-| Maquettes          | TODO : lien Figma                                              |
+| Élément            | Valeur                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Couleur principale | `#0b5394` (💡 provisoire)                                                                                          |
+| Typographie        | Police système (💡 provisoire)                                                                                     |
+| Logo / icône       | Sources `apps/app/assets/source/*.svg` ; PNG générés dans `apps/app/assets/` (APK) et `apps/app/public/` (web app) |
+| Maquettes          | TODO : lien Figma                                                                                                  |
 
 TODO : charte TransDev à respecter ? Validation des logos par l'organisateur ?
 
 ## Principes mobiles
 
 - Conçu d'abord pour un téléphone tenu à une main, en portrait.
-- Zones tactiles ≥ 44 × 44 px ; respect des encoches (`env(safe-area-inset-*)`, déjà en place).
-- Thème clair et sombre (`prefers-color-scheme`, déjà en place).
+- Zones tactiles ≥ 44 × 44 px ; respect des encoches (react-native-safe-area-context ; l'en-tête d'Expo Router les gère déjà).
+- Thème clair seul pour l'instant (`userInterfaceStyle: light` dans `app.config.ts`) ; thème sombre à ajouter (`useColorScheme`).
 - États vides, chargement, erreur et hors ligne prévus pour chaque écran.
 
 ## Accessibilité

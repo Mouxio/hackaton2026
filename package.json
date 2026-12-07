@@ -13,20 +13,18 @@
     "services/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @hackathon/web",
+    "dev": "npm run dev -w @hackathon/app",
     "dev:api": "node scripts/dev-api.mjs",
     "gen": "node scripts/gen.mjs",
-    "build": "npm run gen && npm run build -w @hackathon/web",
+    "build": "npm run gen && npm run build -w @hackathon/app",
     "lint": "eslint . && node scripts/lint-contracts.mjs",
-    "typecheck": "npm run gen && tsc -p apps/web && tsc -p tsconfig.workers.json",
+    "typecheck": "npm run gen && tsc -p apps/app && tsc -p tsconfig.workers.json",
     "test": "npm run gen && vitest run",
     "format": "prettier --write .",
     "new:service": "node scripts/new-service.mjs",
     "check:workers": "node scripts/deploy.mjs --dry-run",
     "deploy": "node scripts/deploy.mjs",
-    "android:sync": "npm run android:sync -w @hackathon/web",
-    "android:open": "npm run android:open -w @hackathon/web",
-    "android:assets": "npm run android:assets -w @hackathon/web",
+    "android:prebuild": "npm run android:prebuild -w @hackathon/app",
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
@@ -50,7 +48,7 @@
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
-    "*.{ts,js,json,css,html,md,yml,yaml}": "prettier --write --ignore-unknown"
+    "*.{ts,tsx,js,cjs,json,css,html,md,yml,yaml}": "prettier --write --ignore-unknown"
   },
   "overrides": {
     "openapi-typescript": {

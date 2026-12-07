@@ -11,20 +11,21 @@
 | JDK                  | 21            | Builder l'APK en local (optionnel : la CI le fait) |
 | Android Studio + SDK | récent        | Lancer/déboguer l'APK en local (optionnel)         |
 
-## Web app + API en local
+## App + API en local
 
 ```bash
 npm ci
-npm run dev:api             # terminal 1 : gateway + services sur http://localhost:8787
-npm run dev                 # terminal 2 : web app sur http://localhost:5173, /api relayé vers 8787
-npm run dev -- --host       # variante : accessible depuis un téléphone sur le même Wi-Fi
+npm run dev:api                                        # terminal 1 : gateway + services sur http://localhost:8787
+EXPO_PUBLIC_API_ORIGIN=http://localhost:8787 npm run dev   # terminal 2 : Expo (Metro)
 ```
+
+Dans le terminal d'Expo : `w` ouvre la version web sur http://localhost:8081, le QR code ouvre l'app sur un téléphone avec [Expo Go](https://expo.dev/go) (même Wi-Fi), sans build. Les modifications s'affichent à l'enregistrement.
 
 `npm run dev:api` lance tous les Workers dans un seul process, avec les service bindings comme en production ; les contrats sans service y répondent en simulation. Après une modification de contrat ou de `service.json`, relancer `npm run dev:api` (il exécute `npm run gen`). La documentation des API est sur http://localhost:8787/api/docs.
 
-Sans `npm run dev:api`, la web app fonctionne mais ses appels à `/api` échouent.
+`EXPO_PUBLIC_API_ORIGIN` choisit le gateway appelé ; sans elle, la version web appelle `/api` sur sa propre origine (rien en développement) et l'app sur téléphone appelle l'API en ligne (`https://hackathon.robinluiz.fr`). Le gateway local accepte les appels de http://localhost:8081 (CORS) ; un téléphone ne peut pas joindre `localhost` du PC.
 
-Le service worker n'est actif qu'en build (`npm run build && npm run preview -w @hackathon/web`). Sur téléphone, le service worker et l'installation exigent HTTPS (sauf `localhost`) : utiliser un tunnel (`cloudflared tunnel --url http://localhost:4173`, `ngrok`…) ou l'URL déployée.
+Le service worker n'existe qu'en build : `npm run build`, puis `npm run dev:api` sert `apps/app/dist` sur http://localhost:8787 comme en production (enregistré sur `127.0.0.1`, pas sur `localhost`). Sur téléphone, le service worker et l'installation exigent HTTPS : utiliser un tunnel (`cloudflared tunnel --url http://localhost:8787`, `ngrok`…) ou l'URL déployée.
 
 ## Fichiers générés
 
@@ -41,23 +42,25 @@ Le flux complet est dans [api.md](api.md#flux).
 
 ## Android
 
+Expo Go suffit tant que l'app n'utilise que des modules inclus dans Expo Go. Pour construire l'APK en local (JDK 21 et SDK Android) :
+
 ```bash
-npm run android:sync        # build web + copie dans apps/web/android/
-npm run android:open        # Android Studio → Run sur un émulateur ou un téléphone en débogage USB
+npm run android:prebuild                 # génère apps/app/android/ depuis app.config.ts (non versionné)
+cd apps/app/android && ./gradlew assembleRelease   # → app/build/outputs/apk/release/app-release.apk
 ```
 
-Ou en ligne de commande : `cd apps/web/android && ./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`, installable avec `adb install`.
+Sans keystore configurée, le build release est signé avec la clé debug ; il s'installe avec `adb install`. `npx expo run:android` (dans `apps/app`) compile et lance l'app sur un émulateur ou un téléphone branché, en mode développement.
 
-Sans environnement Android : télécharger l'artefact `app-debug-apk` de la CI (onglet Actions → run → Artifacts).
+Ne jamais modifier `apps/app/android/` à la main : il est régénéré à chaque `prebuild`. Un réglage natif passe par `app.config.ts` ou un config plugin (`apps/app/plugins/`).
 
-L'APK appelle l'API en ligne (`https://hackathon.robinluiz.fr`), pas le serveur local.
+Sans environnement Android : télécharger l'artefact `app-test-apk` de la CI (onglet Actions → run → Artifacts).
 
-Débogage de la WebView : `chrome://inspect` sur le PC, téléphone branché en USB.
+Débogage : `j` dans le terminal d'Expo ouvre les DevTools React Native (app lancée par Expo Go ou `expo run:android`).
 
 ## iOS
 
-Pas de build natif (`✅ D-07`) : la cible iOS est la PWA. Tester dans Safari sur iPhone (via l'URL déployée ou un tunnel HTTPS), puis « Sur l'écran d'accueil ». Débogage : Safari macOS → Développement → [iPhone].
+Pas de build natif (`🟡 D-39`) : la cible iOS est la version web installable. Tester dans Safari sur iPhone (via l'URL déployée ou un tunnel HTTPS), puis « Sur l'écran d'accueil ». Expo Go sur iPhone permet aussi de voir l'app pendant le développement. Débogage web : Safari macOS → Développement → [iPhone].
 
-## Ajouter un plugin natif
+## Ajouter un module natif
 
-`npm i @capacitor/<plugin> -w @hackathon/web` puis `npm run android:sync`, et documenter la permission dans [security-privacy.md](security-privacy.md). Vérifier l'équivalent web pour la PWA.
+`npx expo install <paquet>` dans `apps/app` (il choisit la version compatible avec le SDK Expo), ajouter son config plugin dans `app.config.ts` s'il en a un, et documenter la permission dans [security-privacy.md](security-privacy.md). Vérifier que le module fonctionne sur le web (colonne « Platforms » de sa documentation) ou prévoir une variante `.web.tsx`.

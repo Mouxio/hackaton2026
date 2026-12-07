@@ -10,11 +10,11 @@ POC : la CI reste légère (quelques minutes) et ne bloque que sur ce qui casse 
 | ------------- | --------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Lint + types  | ESLint, TypeScript          | tout le code TypeScript                                       | `npm run lint`, `npm run typecheck`, CI                                       |
 | Contrats      | Redocly ; types générés     | `contracts/*.openapi.yaml`                                    | `npm run lint` ; `npm run typecheck` casse si le code ne suit plus le contrat |
-| Unitaires     | Vitest                      | `apps/web/src`, `gateway/src`, `services/*/src` (`*.test.ts`) | `npm test`, CI                                                                |
+| Unitaires     | Vitest                      | `apps/app/src`, `gateway/src`, `services/*/src` (`*.test.ts`) | `npm test`, CI                                                                |
 | Workers       | `wrangler deploy --dry-run` | `gateway/`, `services/*/`                                     | `npm run check:workers`, CI                                                   |
-| Build Android | Gradle                      | `apps/web/android/`                                           | CI (APK debug à chaque PR)                                                    |
+| Build Android | Expo prebuild + Gradle      | `apps/app/`                                                   | CI (APK de test à chaque PR)                                                  |
 
-Écrire un test unitaire pour la logique non triviale (calculs, transformations de données) et pour chaque route d'un service (appel direct de `fetch`, voir `services/hello/src/index.test.ts`), pas pour l'UI. Le reste se vérifie par la recette ci-dessous.
+Écrire un test unitaire pour la logique non triviale (calculs, transformations de données) et pour chaque route d'un service (appel direct de `fetch`, voir `services/hello/src/index.test.ts`), pas pour l'UI. Vitest ne charge pas React Native : la logique testée vit dans des modules sans import de `react-native` (exemple : `apps/app/src/shared/platform.ts`). Le reste se vérifie par la recette ci-dessous.
 
 ## Appareils de recette
 

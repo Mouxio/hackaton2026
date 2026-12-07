@@ -1,6 +1,6 @@
 dist
-dev-dist
-apps/web/android
+apps/app/android
+.expo
 node_modules
 package-lock.json
 .wrangler

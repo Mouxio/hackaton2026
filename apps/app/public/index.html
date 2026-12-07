@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Hackathon TransDev — application mobile (APK Android + web app installable)"
+    />
+    <meta name="theme-color" content="#0b5394" />
+    <!-- iOS / Safari : web app plein écran une fois ajoutée à l'écran d'accueil -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TransDev" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>%WEB_TITLE%</title>
+    <!-- Style de base recommandé par react-native-web : https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!-- Hors ligne : service worker généré par Workbox au build (npm run build) ; absent en développement. -->
+    <script>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+      }
+    </script>
+  </head>
+
+  <body>
+    <noscript>Activez JavaScript pour utiliser l'application.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

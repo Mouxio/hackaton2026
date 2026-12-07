@@ -1,6 +1,6 @@
 # 0001 — Une base web, deux livrables
 
-- Statut : ✅ Validée ([D-07](../decisions.md#validées)) ; contrat de build 🟡 ([D-08](../decisions.md#proposées))
+- Statut : ♻️ Remplacée par l'[ADR 0002](0002-choix-framework-front.md) ([D-07](../decisions.md#remplacées) → D-22, D-39)
 - Date : 2026-12-07
 - Décideurs : @R-luiz
 

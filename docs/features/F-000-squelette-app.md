@@ -8,7 +8,7 @@ En tant que membre de l'équipe, je veux une application installable sur Android
 
 ## Critères d'acceptation
 
-- [x] La CI produit un APK debug installable à chaque PR.
+- [x] La CI produit un APK de test installable à chaque PR.
 - [x] Un tag `vX.Y.Z` publie une release avec APK/AAB signés et la web app zippée.
 - [x] La web app expose un manifeste installable, des icônes iOS, et fonctionne hors ligne (service worker).
 - [x] L'écran d'accueil indique le mode d'exécution (APK, web app installée, navigateur), l'état réseau et la version.
@@ -17,12 +17,12 @@ En tant que membre de l'équipe, je veux une application installable sur Android
 
 ## Comportement par cible
 
-| Cible       | Particularités                                               |
-| ----------- | ------------------------------------------------------------ |
-| APK Android | Fichiers embarqués dans l'APK, pas de service worker         |
-| PWA Android | Invite d'installation native (`beforeinstallprompt`)         |
-| PWA iOS     | Installation manuelle via Partager ; Safari 16.4+ recommandé |
+| Cible       | Particularités                                                      |
+| ----------- | ------------------------------------------------------------------- |
+| APK Android | React Native, JavaScript embarqué dans l'APK, pas de service worker |
+| PWA Android | Invite d'installation native (`beforeinstallprompt`)                |
+| PWA iOS     | Installation manuelle via Partager ; Safari 16.4+ recommandé        |
 
 ## Tests
 
-`apps/web/src/platform.test.ts` (détection de la cible), `services/hello/src/index.test.ts`, `gateway/src/mock.test.ts` ; recette manuelle de [testing.md](../testing.md).
+`apps/app/src/shared/platform.test.ts` (détection de la cible), `apps/app/src/shared/api.test.ts` (URL de l'API), `services/hello/src/index.test.ts`, `gateway/src/mock.test.ts` ; recette manuelle de [testing.md](../testing.md).

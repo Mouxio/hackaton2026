@@ -1,6 +1,6 @@
 # Instructions pour les agents IA
 
-Projet : application mobile du Hackathon TransDev (APK Android + web app), architecture API-first et microservices. Monorepo npm : `apps/web` (front), `contracts/` (OpenAPI), `gateway/` (Worker public), `services/<nom>/` (microservices).
+Projet : application mobile du Hackathon TransDev (APK Android + web app), architecture API-first et microservices. Monorepo npm : `apps/app` (front React Native / Expo), `contracts/` (OpenAPI), `gateway/` (Worker public), `services/<nom>/` (microservices).
 
 ## Au début de chaque session
 
@@ -18,9 +18,10 @@ Projet : application mobile du Hackathon TransDev (APK Android + web app), archi
 
 - Documentation et interface en français ; code et identifiants en anglais.
 - API-first : le contrat `contracts/<nom>.openapi.yaml` change avant ou avec le code, jamais après ([docs/api.md](docs/api.md)). Nouveau service : `npm run new:service -- <nom>`.
-- Ne jamais versionner les fichiers générés (`npm run gen`).
+- Ne jamais versionner les fichiers générés (`npm run gen`) ni le projet Android `apps/app/android/` (généré par `expo prebuild` : réglages natifs dans `app.config.ts` ou un config plugin).
+- Front : `npx expo install <paquet>` dans `apps/app` (versions compatibles avec le SDK Expo) ; documentation versionnée d'Expo : https://docs.expo.dev/llms.txt.
 - `main` protégée : branche, PR (`gh pr create --fill`), squash merge après approbation de Robin (`✅ D-37`). Conventional Commits. Ne jamais ajouter d'autre personne dans `.github/CODEOWNERS`.
-- Vérifier avant de rendre la main : `npm run lint && npm run typecheck && npm test`, et `npm run check:workers` si `gateway/` ou `services/` change.
+- Vérifier avant de rendre la main : `npm run lint && npm run typecheck && npm test`, `npm run build` si `apps/app/` change, et `npm run check:workers` si `gateway/` ou `services/` change.
 - Déploiement : automatique au merge sur `main` (Workers Builds, `✅ D-19`). `npm run deploy` manuel seulement à la demande de Robin, avec son compte Cloudflare. Ne jamais ajouter de jeton Cloudflare dans GitHub (`❌ D-31`).
 - Ne jamais supprimer un secret Cloudflare ni lancer une migration de base distante sans l'accord explicite de Robin.
 

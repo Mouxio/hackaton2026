@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dev-dist/
 .env
 .env.*
 *.jks
@@ -15,3 +14,8 @@ dev-dist/
 contracts/generated/
 *.generated.ts
 gateway/wrangler.jsonc
+# Expo : dossiers natifs générés (npx expo prebuild), cache et types locaux
+apps/app/android/
+apps/app/ios/
+.expo/
+expo-env.d.ts

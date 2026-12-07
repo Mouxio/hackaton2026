@@ -15,6 +15,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       TAG: ${{ github.ref_name }}
     steps:
@@ -36,15 +37,18 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))" >> "$GITHUB_ENV"
 
-      - name: Build web app
+      - name: Build version web
         run: npm run build
         env:
           APP_VERSION: ${{ env.VERSION }}
-      - name: Archiver la web app
-        run: cd apps/web/dist && zip -qr "$GITHUB_WORKSPACE/hackathon-transdev-web-$VERSION.zip" .
+      - name: Archiver la version web
+        run: cd apps/app/dist && zip -qr "$GITHUB_WORKSPACE/hackathon-transdev-web-$VERSION.zip" .
 
-      - run: npx cap sync android
-        working-directory: apps/web
+      - name: Générer le projet Android (Expo prebuild)
+        run: npm run android:prebuild
+        env:
+          APP_VERSION: ${{ env.VERSION }}
+          ANDROID_VERSION_CODE: ${{ env.VERSION_CODE }}
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -63,19 +67,19 @@ jobs:
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Build APK + AAB signés
-        working-directory: apps/web/android
+        working-directory: apps/app/android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease -PversionCode=$VERSION_CODE -PversionName=$VERSION
+        run: ./gradlew assembleRelease bundleRelease
 
       - name: Vérifier la signature et renommer
         run: |
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          "$APKSIGNER" verify --print-certs apps/web/android/app/build/outputs/apk/release/app-release.apk
-          cp apps/web/android/app/build/outputs/apk/release/app-release.apk "hackathon-transdev-$VERSION.apk"
-          cp apps/web/android/app/build/outputs/bundle/release/app-release.aab "hackathon-transdev-$VERSION.aab"
+          "$APKSIGNER" verify --print-certs apps/app/android/app/build/outputs/apk/release/app-release.apk
+          cp apps/app/android/app/build/outputs/apk/release/app-release.apk "hackathon-transdev-$VERSION.apk"
+          cp apps/app/android/app/build/outputs/bundle/release/app-release.aab "hackathon-transdev-$VERSION.aab"
 
       - name: Publier la release GitHub
         env:

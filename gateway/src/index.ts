@@ -13,13 +13,17 @@ interface Env {
   [binding: string]: Fetcher;
 }
 
-/** Origine de l'APK Capacitor : ses appels à l'API sont cross-origin. */
-const APK_ORIGIN = 'https://localhost';
+/**
+ * Seule origine cross-origin : la version web servie par `npm run dev` (Expo, port 8081) quand elle
+ * appelle un gateway (EXPO_PUBLIC_API_ORIGIN). En production, la version web est servie par le gateway
+ * (même origine) et l'APK React Native n'envoie pas d'en-tête Origin.
+ */
+const DEV_ORIGIN = 'http://localhost:8081';
 
 function withCors(request: Request, response: Response): Response {
-  if (request.headers.get('Origin') !== APK_ORIGIN) return response;
+  if (request.headers.get('Origin') !== DEV_ORIGIN) return response;
   const headers = new Headers(response.headers);
-  headers.set('Access-Control-Allow-Origin', APK_ORIGIN);
+  headers.set('Access-Control-Allow-Origin', DEV_ORIGIN);
   headers.append('Vary', 'Origin');
   return new Response(response.body, { status: response.status, headers });
 }

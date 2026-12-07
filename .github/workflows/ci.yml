@@ -1,7 +1,7 @@
 name: CI
 
-# POC : CI courte et peu contraignante. Deux jobs parallèles (~2-4 min), rien ne tourne pour
-# une modification de documentation seule.
+# POC : CI courte et peu contraignante. Deux jobs parallèles (web ~1 min, APK ~20 min), rien ne
+# tourne pour une modification de documentation seule.
 on:
   push:
     branches: [main]
@@ -37,13 +37,15 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: web-app
-          path: apps/web/dist
+          path: apps/app/dist
           retention-days: 14
 
   android:
-    name: APK Android (debug)
+    # Build release autonome (JS embarqué), signé avec la clé debug d'Expo : installable sans serveur
+    # Metro. Une seule architecture (téléphones arm64) pour garder le job court.
+    name: APK Android (test)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -51,17 +53,22 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run android:sync
+      - name: Générer le projet Android (Expo prebuild)
+        run: |
+          export APP_VERSION="$(node -p "require('./package.json').version")-ci.$ANDROID_VERSION_CODE"
+          npm run android:prebuild
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v6
-      - name: Build debug APK
-        working-directory: apps/web/android
-        run: ./gradlew assembleDebug -PversionCode=${{ github.run_number }} -PversionName="$(node -p "require('../../../package.json').version")-ci.${{ github.run_number }}"
+      - name: Build APK
+        working-directory: apps/app/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
       - uses: actions/upload-artifact@v7
         with:
-          name: app-debug-apk
-          path: apps/web/android/app/build/outputs/apk/debug/*.apk
+          name: app-test-apk
+          path: apps/app/android/app/build/outputs/apk/release/*.apk
           retention-days: 14

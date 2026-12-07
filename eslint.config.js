@@ -6,8 +6,8 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist',
-      '**/dev-dist',
-      'apps/web/android',
+      'apps/app/android',
+      '**/.expo',
       '**/node_modules',
       '**/.wrangler',
       'contracts/generated',
@@ -20,5 +20,11 @@ export default tseslint.config(
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },
+  },
+  {
+    // Fichiers lus par Expo et Workbox en CommonJS.
+    files: ['**/*.cjs', 'apps/app/plugins/**/*.js'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
 );

@@ -4,10 +4,10 @@
 
 ## Pipelines
 
-| Workflow      | Déclencheur                                                  | Étapes                                                                                                            | Sortie                                         |
-| ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : lint (code + contrats) + types + tests + build web + validation des Workers · build APK debug | Artefacts `web-app`, `app-debug-apk` (14 j)    |
-| `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, APK + AAB release signés, vérification `apksigner`                      | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
+| Workflow      | Déclencheur                                                  | Étapes                                                                                                                                        | Sortie                                         |
+| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : lint (code + contrats) + types + tests + build web + validation des Workers · APK de test (Expo prebuild + Gradle, arm64) | Artefacts `web-app`, `app-test-apk` (14 j)     |
+| `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, Expo prebuild, APK + AAB release signés, vérification `apksigner`                                   | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
 
 ## Publier une version
 
@@ -24,12 +24,14 @@ git switch main && git pull
 git tag v0.2.0 && git push origin v0.2.0   # déclenche release.yml
 ```
 
-Version Android : `versionName` = version du `package.json` racine, `versionCode` = `MAJOR*10000 + MINOR*100 + PATCH` (toujours croissant, condition pour qu'Android accepte la mise à jour).
+Version Android : `versionName` = version du `package.json` racine, `versionCode` = `MAJOR*10000 + MINOR*100 + PATCH` (toujours croissant, condition pour qu'Android accepte la mise à jour). La release les passe à `expo prebuild` par `APP_VERSION` et `ANDROID_VERSION_CODE`, lues dans `apps/app/app.config.ts`.
 
 ## Signature Android
 
 - Keystore release : PKCS12, alias `release`, valable 30 ans. L'original est conservé **hors du dépôt** par le propriétaire du projet ; le perdre empêche toute mise à jour de l'app installée (et sur le Play Store).
-- L'APK debug de la CI est signé avec une clé debug éphémère : installer une release par-dessus nécessite de désinstaller d'abord.
+- La signature release est ajoutée au projet Android généré par le config plugin `apps/app/plugins/with-release-signing.js`, qui lit la keystore dans `ANDROID_KEYSTORE_PATH` et les mots de passe dans les variables ci-dessous ; sans `ANDROID_KEYSTORE_PATH`, il garde la clé debug.
+- L'APK de test de la CI est un build release signé avec la clé debug d'Expo : installer une release par-dessus (ou l'inverse) nécessite de désinstaller d'abord.
+- `applicationId` `com.hackathon.transdev` et keystore inchangés depuis l'APK Capacitor (v0.1.0) : une release React Native s'installe par-dessus.
 
 ### Secrets
 
@@ -57,7 +59,7 @@ En place (`🔒 D-06`, `✅ D-11`) : **https://hackathon.robinluiz.fr**, servi p
 
 | Worker               | Rôle                                                                                | URL publique             |
 | -------------------- | ----------------------------------------------------------------------------------- | ------------------------ |
-| `hackathon-transdev` | Gateway : web app (`apps/web/dist`), `/api/health`, `/api/docs`, `/api/<service>/*` | `hackathon.robinluiz.fr` |
+| `hackathon-transdev` | Gateway : web app (`apps/app/dist`), `/api/health`, `/api/docs`, `/api/<service>/*` | `hackathon.robinluiz.fr` |
 | `hackathon-<nom>`    | Un par service de `services/` avec `"worker"` dans `service.json`                   | Aucune (service binding) |
 
 Les fichiers de la web app sont servis sans exécuter de code ; une URL inconnue renvoie `index.html` (routage côté client) ; seules les requêtes `/api/*` passent par le gateway. Les URL `*.workers.dev` et de prévisualisation sont désactivées partout. La PWA a besoin de HTTPS pour s'installer et fonctionner hors ligne : c'est le cas.
@@ -103,7 +105,7 @@ npm run deploy       # gen, build web, chaque service Worker, puis le gateway
 | Service hors TypeScript, hébergé ailleurs | `services/<nom>/service.json` → `{"url": "https://…"}` ; hébergement à choisir        | `✅ D-33`, `❓ D-35`                       |
 | Accès restreint (jury, équipe)            | Cloudflare Access sur le sous-domaine (tableau de bord Zero Trust)                    | `💡 piste` (aujourd'hui public, `✅ D-24`) |
 
-Si la web app est servie sous un sous-chemin (`https://exemple.fr/app/`), builder avec `BASE_PATH=/app/`.
+Si la web app est servie sous un sous-chemin (`https://exemple.fr/app/`), régler `experiments.baseUrl` dans `apps/app/app.config.ts` et les chemins absolus de `apps/app/public/` (`index.html`, `manifest.json`).
 
 ## Play Store (`❓ D-28`)
 
