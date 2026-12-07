@@ -18,7 +18,7 @@ Principe : collecter le minimum, garder sur l'appareil quand c'est possible, pas
 
 Conséquences à garder en tête :
 
-- Votes et sondages : sans compte, une même personne peut voter plusieurs fois (`❓ D-36`).
+- Votes et sondages : sans compte, une même personne peut voter plusieurs fois ; risque accepté pour la démo (`✅ D-36`).
 - Tout ce qui est publié est lisible par n'importe qui sur Internet, pas seulement par les employés Transdev : pas d'information interne confidentielle, de nom de collègue ni de donnée de santé dans la démo.
 - Si l'accès doit être restreint plus tard : 💡 Cloudflare Access sur le sous-domaine (équipe, jury), ou 💡 un service `auth` qui émet des jetons vérifiés par le gateway.
 

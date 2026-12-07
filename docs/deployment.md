@@ -97,16 +97,16 @@ npm run deploy       # gen, build web, chaque service Worker, puis le gateway
 
 ### Faire évoluer
 
-| Besoin                                    | Où                                                                                    | Statut                                     |
-| ----------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Nouvelle API                              | `npm run new:service -- <nom>`, voir [api.md](api.md#flux)                            | `✅ D-10`                                  |
-| Base de données, fichiers, temps réel     | Bindings D1, KV, R2, Durable Objects dans `services/<nom>/wrangler.jsonc`             | `❓ D-23`                                  |
-| Secrets d'un service                      | `npx wrangler secret put NOM -c services/<nom>/wrangler.jsonc` (jamais dans le dépôt) |                                            |
-| Service hors TypeScript, hébergé ailleurs | `services/<nom>/service.json` → `{"url": "https://…"}` ; hébergement à choisir        | `✅ D-33`, `❓ D-35`                       |
-| Accès restreint (jury, équipe)            | Cloudflare Access sur le sous-domaine (tableau de bord Zero Trust)                    | `💡 piste` (aujourd'hui public, `✅ D-24`) |
+| Besoin                                    | Où                                                                                                      | Statut                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Nouvelle API                              | `npm run new:service -- <nom>`, voir [api.md](api.md#flux)                                              | `✅ D-10`                                  |
+| Base de données, fichiers                 | Binding D1 (une base par service) et R2 dans `services/<nom>/wrangler.jsonc`                            | `✅ D-23`                                  |
+| Secrets d'un service                      | `npx wrangler secret put NOM -c services/<nom>/wrangler.jsonc` (jamais dans le dépôt)                   |                                            |
+| Service hors TypeScript, hébergé ailleurs | `services/<nom>/service.json` → `{"url": "https://…"}` ; Cloudflare Containers si gratuit, sinon Fly.io | `✅ D-33`, `✅ D-35`                       |
+| Accès restreint (jury, équipe)            | Cloudflare Access sur le sous-domaine (tableau de bord Zero Trust)                                      | `💡 piste` (aujourd'hui public, `✅ D-24`) |
 
 Si la web app est servie sous un sous-chemin (`https://exemple.fr/app/`), régler `experiments.baseUrl` dans `apps/app/app.config.ts` et les chemins absolus de `apps/app/public/` (`index.html`, `manifest.json`).
 
-## Play Store (`❓ D-28`)
+## Play Store
 
-L'AAB de la release est prêt pour la Play Console (compte développeur payant, fiche, politique de confidentialité).
+Pas de Play Store (`✅ D-28`) : l'APK de la release GitHub suffit. L'AAB reste produit, prêt pour la Play Console si l'on change d'avis (compte développeur payant, fiche, politique de confidentialité).

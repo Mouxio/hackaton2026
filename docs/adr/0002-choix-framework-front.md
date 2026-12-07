@@ -1,6 +1,6 @@
 # 0002 — Choix du framework front
 
-- Statut : ✅ Validée ([D-22](../decisions.md#validées)) ; livrables 🟡 ([D-39](../decisions.md#proposées)), contrat de build 🟡 ([D-08](../decisions.md#proposées)) ; remplace l'[ADR 0001](0001-une-base-web-deux-livrables.md)
+- Statut : ✅ Validée ([D-22](../decisions.md#validées)) ; livrables ✅ ([D-39](../decisions.md#validées)), contrat de build ✅ ([D-08](../decisions.md#validées)) ; remplace l'[ADR 0001](0001-une-base-web-deux-livrables.md)
 - Date : 2026-12-07
 - Décideurs : @R-luiz
 
@@ -23,7 +23,7 @@ Le premier squelette était en TypeScript sans framework (Vite + Capacitor, [ADR
 
 `✅ D-22` : **React Native avec Expo** (SDK 58, Expo Router), validé par Robin le 2026-12-07 (« oui on part sur react native »).
 
-`🟡 D-39` : une seule base de code, deux livrables, sans service payant :
+`✅ D-39` : une seule base de code, deux livrables, sans service payant :
 
 - **APK Android** : la CI génère le projet natif (`expo prebuild`, dossier `android/` non versionné) puis le compile avec Gradle. Pas d'EAS Build (compte Expo, quotas). Même `applicationId` (`com.hackathon.transdev`) et même keystore que l'APK Capacitor : la v0.1.0 installée se met à jour.
 - **iOS et navigateurs** : la version web (`expo export --platform web`, react-native-web) reste installable (manifeste, service worker Workbox) et servie par le gateway. Une app iOS native demanderait un compte Apple Developer payant et TestFlight ou l'App Store.

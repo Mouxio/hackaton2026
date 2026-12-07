@@ -6,10 +6,13 @@
 
 ## En cours
 
-- @Mouxio et @Victor-Le-Roux sont invités (droit d'écriture), invitations à accepter ; 4e membre à définir. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
-- À faire confirmer par Robin : `🟡 D-39` (livrables React Native : APK par prebuild en CI, iOS par la version web), `🟡 D-08` (contrat de build), `🟡 D-34` (TypeScript front et gateway, monorepo), `🟡 D-21` (découpage en services).
-- À trancher : composants et styles `❓ D-27`, stockage `❓ D-23`, sources `❓ D-25`, hébergement hors TypeScript `❓ D-35`, votes sans compte `❓ D-36`.
-- PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5) .
+- @Mouxio et @Victor-Le-Roux ont accès au dépôt ; @Cyl-at-42 est invité (écriture), invitation à accepter. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
+- À faire confirmer par Robin : `🟡 D-21` (découpage en services).
+- À trancher avec l'équipe : composants et styles `❓ D-27` ; sources de données `❓ D-25` (à définir).
+- `✅ D-35` : Cloudflare Containers exige le plan Workers Paid (5 $/mois) ; vérifier le plan du compte avant le premier service hors TypeScript, sinon Fly.io.
+- Release React Native jamais exécutée : au prochain tag, vérifier dans le log que le certificat est `CN=Hackathon TransDev` (pas la clé debug) et installer l'APK par-dessus la v0.1.0 sur un téléphone.
+- Thème sombre perdu à la migration React Native : à refaire avec la charte graphique.
+- PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5).
 
 ## À garder en tête
 

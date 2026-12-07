@@ -59,7 +59,7 @@ Débogage : `j` dans le terminal d'Expo ouvre les DevTools React Native (app lan
 
 ## iOS
 
-Pas de build natif (`🟡 D-39`) : la cible iOS est la version web installable. Tester dans Safari sur iPhone (via l'URL déployée ou un tunnel HTTPS), puis « Sur l'écran d'accueil ». Expo Go sur iPhone permet aussi de voir l'app pendant le développement. Débogage web : Safari macOS → Développement → [iPhone].
+Pas de build natif (`✅ D-39`) : la cible iOS est la version web installable. Tester dans Safari sur iPhone (via l'URL déployée ou un tunnel HTTPS), puis « Sur l'écran d'accueil ». Expo Go sur iPhone permet aussi de voir l'app pendant le développement. Débogage web : Safari macOS → Développement → [iPhone].
 
 ## Ajouter un module natif
 

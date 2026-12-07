@@ -9,7 +9,7 @@
 | TODO | @R-luiz         | TODO | CI/CD, build Android (`apps/app/app.config.ts`, `apps/app/plugins/`), gateway, déploiement |         |
 | TODO | @Mouxio         | TODO | TODO                                                                                       |         |
 | TODO | @Victor-Le-Roux | TODO | TODO                                                                                       |         |
-| TODO | à définir       | TODO | TODO                                                                                       |         |
+| TODO | @Cyl-at-42      | TODO | TODO                                                                                       |         |
 
 Le propriétaire d'une zone relit les PR qui la touchent ; l'approbation qui permet le merge reste celle de @R-luiz (`✅ D-37`). Ne pas ajouter les propriétaires de zone dans `.github/CODEOWNERS` : un code owner, quel qu'il soit, suffirait à débloquer le merge. Zones possibles : un service de `services/` chacun, le front (`apps/app/`), les contrats, le gateway.
 

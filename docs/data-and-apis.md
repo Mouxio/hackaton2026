@@ -24,7 +24,7 @@ Les clés ne sont jamais committées : voir [security-privacy.md](security-priva
 ## Accès aux API externes
 
 - Le front n'appelle pas d'API externe directement : un service de `services/` le fait, avec ses clés en secret Worker, et expose un contrat à nous (`✅ D-10`). Plus de problème de CORS ni de clé exposée dans l'app.
-- Stockage côté serveur : `❓ D-23`.
+- Stockage côté serveur : une base Cloudflare D1 par service, fichiers dans R2 (`✅ D-23`).
 - Données nécessaires hors ligne : TODO (précache, IndexedDB).
 
 ## Jeu de données de démo

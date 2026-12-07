@@ -4,7 +4,7 @@
 
 ## Vue d'ensemble
 
-API-first et microservices (`🔒 D-03`, [ADR 0003](adr/0003-api-first-microservices.md)) ; une base React Native (Expo), deux livrables (`✅ D-22`, `🟡 D-39`, [ADR 0002](adr/0002-choix-framework-front.md)).
+API-first et microservices (`🔒 D-03`, [ADR 0003](adr/0003-api-first-microservices.md)) ; une base React Native (Expo), deux livrables (`✅ D-22`, `✅ D-39`, [ADR 0002](adr/0002-choix-framework-front.md)).
 
 ```mermaid
 flowchart LR
@@ -27,12 +27,12 @@ flowchart LR
 
 | Bloc      | Rôle                                                                                                   | Statut               |
 | --------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
-| App       | Front unique React Native (`apps/app`) : APK Android, version web installable pour Android et iOS      | `✅ D-22`, `🟡 D-39` |
+| App       | Front unique React Native (`apps/app`) : APK Android, version web installable pour Android et iOS      | `✅ D-22`, `✅ D-39` |
 | Gateway   | Seul point d'entrée public : version web, `/api/health`, `/api/docs`, routage `/api/<service>/*`, CORS | `✅ D-11`            |
 | Contrats  | `contracts/<service>.openapi.yaml`, source de vérité de chaque API ; types et routage générés          | `✅ D-10`            |
 | Services  | Un dossier et un propriétaire par service ; Worker TypeScript par défaut, ou URL externe               | `✅ D-11`, `✅ D-33` |
 | Découpage | `announcements`, `posts` (votes), `polls`, `incidents`, `journeys`                                     | `🟡 D-21`            |
-| Données   | Stockage des services : bindings Cloudflare (D1, KV, R2, Durable Objects) ou externe                   | `❓ D-23`            |
+| Données   | Une base D1 par service (seul le service y accède), fichiers dans R2                                   | `✅ D-23`            |
 | Accès     | Public, sans compte                                                                                    | `✅ D-24`            |
 
 Le détail du flux API-first (contrat, simulation, client typé, service) est dans [api.md](api.md).
@@ -47,7 +47,7 @@ flowchart LR
   android -->|gradlew assemble/bundle| apk[APK / AAB Android]
 ```
 
-- **Contrat de build** (`🟡 D-08`) : `npm run build -w @hackathon/app` produit la version web statique dans `apps/app/dist/` (`expo export --platform web`, une seule page), servie par le gateway.
+- **Contrat de build** (`✅ D-08`) : `npm run build -w @hackathon/app` produit la version web statique dans `apps/app/dist/` (`expo export --platform web`, une seule page), servie par le gateway.
 - **APK** : `expo prebuild` génère le projet Android depuis `app.config.ts` et les config plugins ; Gradle le compile avec le JavaScript embarqué. Le dossier `android/` n'est jamais modifié à la main ni versionné : tout passe par `app.config.ts` ou un config plugin (`apps/app/plugins/`, exemple : la signature release).
 - **PWA** : `apps/app/public/` (modèle `index.html`, `manifest.json`, icônes) est copié dans `dist/` ; Workbox (`workbox-config.cjs`) génère ensuite un service worker qui précache l'application, sans jamais répondre à la place de `/api/*`.
 - **Appels d'API** : `serviceClient<paths>('<service>')` (`apps/app/src/shared/runtime.ts`) : relatif dans la version web, absolu (`https://hackathon.robinluiz.fr`) dans l'APK, ou l'origine de `EXPO_PUBLIC_API_ORIGIN` en développement.

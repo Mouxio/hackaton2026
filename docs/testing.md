@@ -4,7 +4,7 @@
 
 ## Automatisés
 
-POC : la CI reste légère (quelques minutes) et ne bloque que sur ce qui casse vraiment (`🔒 D-05`).
+POC : la CI reste légère (quelques minutes) et ne bloque que sur ce qui casse vraiment (`🔒 D-40`).
 
 | Niveau        | Outil                       | Où                                                            | Lancé par                                                                     |
 | ------------- | --------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
