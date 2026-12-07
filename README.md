@@ -2,10 +2,10 @@
 
 Application mobile livrée sous deux formes à partir d'une seule base de code web :
 
-| Livrable          | Cible                                 | Installation                                                                                                                                                                                          |
-| ----------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **APK Android**   | Android 8+ (API 26)                   | Télécharger l'APK de la [dernière release](../../releases/latest), autoriser « sources inconnues »                                                                                                    |
-| **Web app (PWA)** | Android (Chrome) + iOS (Safari 16.4+) | Ouvrir l'URL HTTPS de la web app (hébergement à venir, voir [docs/deployment.md](docs/deployment.md#héberger-la-web-app)), puis « Installer » (Android) ou Partager → « Sur l'écran d'accueil » (iOS) |
+| Livrable          | Cible                                 | Installation                                                                                                      |
+| ----------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **APK Android**   | Android 8+ (API 26)                   | Télécharger l'APK de la [dernière release](../../releases/latest), autoriser « sources inconnues »                |
+| **Web app (PWA)** | Android (Chrome) + iOS (Safari 16.4+) | Ouvrir https://hackathon.robinluiz.fr, puis « Installer » (Android) ou Partager → « Sur l'écran d'accueil » (iOS) |
 
 La stack front n'est pas encore choisie ([ADR 0002](docs/adr/0002-choix-framework-front.md)) : le squelette actuel est en TypeScript sans framework, et tout framework qui produit un site statique dans `dist/` s'y branche sans toucher à la CI.
 
@@ -26,6 +26,8 @@ npm run dev        # http://localhost:5173
 | `npm run android:sync`                                  | Build web + copie dans le projet Android (Capacitor) |
 | `npm run android:open`                                  | Ouvre `android/` dans Android Studio                 |
 | `npm run android:assets`                                | Régénère les icônes Android depuis `assets/`         |
+| `npm run cf:dev`                                        | Build + Worker en local (http://localhost:8787)      |
+| `npm run deploy`                                        | Publie la web app sur https://hackathon.robinluiz.fr |
 
 Détails : [docs/development.md](docs/development.md).
 

@@ -9,3 +9,6 @@ dev-dist/
 .DS_Store
 .idea/
 *.log
+.wrangler/
+.dev.vars*
+worker-configuration.d.ts

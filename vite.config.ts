@@ -34,6 +34,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // /api/* appartient au Worker : le service worker ne doit pas y répondre par index.html.
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

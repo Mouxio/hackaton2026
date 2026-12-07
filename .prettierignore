@@ -3,3 +3,5 @@ dev-dist
 android
 node_modules
 package-lock.json
+worker-configuration.d.ts
+.wrangler
