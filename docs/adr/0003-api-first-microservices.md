@@ -31,4 +31,6 @@ Option 3.
 - Une fonctionnalité commence par une PR de contrat, relue par le producteur et au moins un consommateur ([api.md](../api.md#flux)).
 - Chaque service a son propriétaire, ses tests et son déploiement ; un service peut changer d'hébergement sans toucher au front.
 - Coût : un saut réseau de plus par appel (interne à Cloudflare pour les Workers), et des fichiers générés à régénérer (`npm run gen`, lancé par les scripts qui en ont besoin).
-- Pas encore décidé : stockage ([D-23](../decisions.md#à-décider)), authentification ([D-24](../decisions.md#à-décider)), découpage des services ([D-21](../decisions.md#à-décider)).
+- Langage libre par service ([D-33](../decisions.md#validées)) : le contrat OpenAPI est le seul point commun ; un service hors TypeScript est appelé par URL externe, hébergement à choisir ([D-35](../decisions.md#à-décider)).
+- App et API publiques, sans compte ([D-24](../decisions.md#validées)).
+- Découpage proposé ([D-21](../decisions.md#proposées)) ; stockage pas encore décidé ([D-23](../decisions.md#à-décider)).

@@ -31,17 +31,17 @@ npm run dev:api    # terminal 1 : gateway + services, http://localhost:8787
 npm run dev        # terminal 2 : web app, http://localhost:5173
 ```
 
-| Commande                                                   | Rôle                                                                  |
-| ---------------------------------------------------------- | --------------------------------------------------------------------- |
-| `npm run dev` · `npm run dev:api`                          | Web app (Vite) · gateway et services en local (Wrangler)              |
-| `npm run new:service -- <nom> [--contract-only]`           | Nouveau contrat (et service Worker) : voir [docs/api.md](docs/api.md) |
-| `npm run gen`                                              | Régénère types et routage depuis les contrats (lancé par les scripts) |
-| `npm run build`                                            | Build de production de la web app dans `apps/web/dist/`               |
-| `npm run lint` · `npm run typecheck` · `npm run format`    | Qualité (code et contrats)                                            |
-| `npm test`                                                 | Tests unitaires (Vitest) : web app, gateway, services                 |
-| `npm run check:workers`                                    | Valide la configuration des Workers sans déployer                     |
-| `npm run deploy`                                           | Publie services et gateway sur https://hackathon.robinluiz.fr (Robin) |
-| `npm run android:sync` · `android:open` · `android:assets` | Projet Android : synchroniser, ouvrir dans Android Studio, icônes     |
+| Commande                                                   | Rôle                                                                           |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev` · `npm run dev:api`                          | Web app (Vite) · gateway et services en local (Wrangler)                       |
+| `npm run new:service -- <nom> [--contract-only]`           | Nouveau contrat (et service Worker) : voir [docs/api.md](docs/api.md)          |
+| `npm run gen`                                              | Régénère types et routage depuis les contrats (lancé par les scripts)          |
+| `npm run build`                                            | Build de production de la web app dans `apps/web/dist/`                        |
+| `npm run lint` · `npm run typecheck` · `npm run format`    | Qualité (code et contrats)                                                     |
+| `npm test`                                                 | Tests unitaires (Vitest) : web app, gateway, services                          |
+| `npm run check:workers`                                    | Valide la configuration des Workers sans déployer                              |
+| `npm run deploy`                                           | Déploiement manuel (Robin) ; normalement automatique au merge (Workers Builds) |
+| `npm run android:sync` · `android:open` · `android:assets` | Projet Android : synchroniser, ouvrir dans Android Studio, icônes              |
 
 Détails : [docs/development.md](docs/development.md).
 

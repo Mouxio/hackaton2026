@@ -38,21 +38,21 @@ flowchart LR
    ```
 
 3. **Service** : `npm run new:service -- <nom>` crée `services/<nom>/` (Worker TypeScript, test, configuration). Implémenter les routes du contrat ; les types `components['schemas'][…]` viennent de `@hackathon/contracts/<nom>`.
-4. **Déployer** : `npm run deploy` (Robin, [deployment.md](deployment.md#déployer)). Le gateway passe ce service de `mock` à `worker`.
+4. **Déployer** : automatique au merge, par Workers Builds ([deployment.md](deployment.md#déployer)). Le gateway passe ce service de `mock` à `worker`.
 5. **Faire évoluer** : modifier le contrat d'abord, dans la même PR que le code qui le suit. `npm run typecheck` signale le code qui ne correspond plus.
 
 Service dans un autre langage ou hébergé ailleurs : créer `services/<nom>/service.json` avec `{"url": "https://origine-du-service"}` (le code et son déploiement vivent dans ce dossier) ; le gateway lui transmet `/<chemin>` avec l'en-tête `X-Request-Id`.
 
 ## Conventions
 
-`🟡 D-17` (proposée, à valider) :
+`✅ D-17`, `✅ D-15` :
 
-- Noms de services : minuscules et tirets (`lignes`, `alertes-trafic`), identiques au fichier de contrat et au dossier.
+- Noms de services : anglais, minuscules et tirets (`posts`, `traffic-alerts`), identiques au fichier de contrat et au dossier.
 - JSON en camelCase ; dates en ISO 8601 UTC.
 - Erreurs : statut HTTP adapté et corps `{ "error": "code_snake_case", "message": "explication" }` (schéma `Error` du modèle).
 - Chaque réponse 2xx a un `example` dans le contrat : c'est lui que le gateway renvoie en simulation.
 - Changement incompatible (champ retiré, type changé) : nouveau chemin versionné (`/v2/…`) ou accord explicite des consommateurs dans la PR.
-- Authentification : aucune pour l'instant (`security: []` dans chaque contrat), en attente de `❓ D-24`.
+- Authentification : aucune (`security: []` dans chaque contrat), l'app est publique (`✅ D-24`).
 
 ## Fichiers
 

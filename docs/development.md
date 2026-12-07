@@ -33,8 +33,8 @@ Le service worker n'est actif qu'en build (`npm run build && npm run preview -w 
 ## Créer un service
 
 ```bash
-npm run new:service -- lignes --contract-only   # contrat seul : le gateway le simule
-npm run new:service -- lignes                   # contrat + Worker TypeScript dans services/lignes/
+npm run new:service -- posts --contract-only   # contrat seul : le gateway le simule
+npm run new:service -- posts                   # contrat + Worker TypeScript dans services/posts/
 ```
 
 Le flux complet est dans [api.md](api.md#flux).

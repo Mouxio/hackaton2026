@@ -7,15 +7,16 @@
 ## En cours
 
 - Inviter les 3 collaborateurs sur le dépôt (identifiants GitHub à récupérer), puis compléter `docs/team.md` et `.github/CODEOWNERS`.
-- Faire relire par l'équipe les décisions `✅` posées pendant la mise en place (D-07 à D-16) et les `🟡` (D-17 à D-19).
-- Trancher au kick-off : sujet `❓ D-20`, découpage en services `❓ D-21`, framework `❓ D-22`.
+- Brancher Cloudflare Workers Builds (`✅ D-19`) sur `hackathon-transdev` et `hackathon-hello` (Robin, tableau de bord, réglages dans [docs/deployment.md](docs/deployment.md#déployer)). En attendant, le déploiement reste manuel.
+- À faire confirmer par Robin : `🟡 D-08` (contrat de build), `🟡 D-34` (TypeScript front et gateway, monorepo), `🟡 D-21` (découpage en services).
+- À trancher : framework `❓ D-22`, stockage `❓ D-23`, sources `❓ D-25`, hébergement hors TypeScript `❓ D-35`, votes sans compte `❓ D-36`.
 - PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5) ; #11 et #12 (Gradle, sur `apps/web/android`).
 
 ## À garder en tête
 
 - La keystore de release Android est seulement sur le poste de Robin (`C:/Users/luizr/.android-keystores/`) : la sauvegarder (gestionnaire de mots de passe). La perdre empêche toute mise à jour de l'APK installé.
-- Le compte Cloudflare héberge d'autres sites de Robin : déploiement manuel uniquement, aucun jeton dans GitHub.
-- `npm run deploy` déploie les services avant le gateway : un service binding vers un Worker absent fait échouer le déploiement du gateway.
+- Le compte Cloudflare héberge d'autres sites de Robin : aucun jeton Cloudflare dans GitHub, le déploiement automatique passe par Workers Builds.
+- Un nouveau service doit être déployé avant le gateway (`npm run deploy` le fait dans cet ordre ; avec Workers Builds, relancer le build du gateway) : un service binding vers un Worker absent fait échouer le déploiement du gateway.
 - Dans l'APK, l'app tourne sur `https://localhost` : toujours appeler l'API via `serviceClient` / `apiUrl` (URL absolue), le gateway autorise cette origine.
 - Fichiers générés absents après un clone : ils apparaissent au premier `npm run gen` (lancé par `typecheck`, `test`, `build`, `dev:api`, `deploy`).
 - `openapi-typescript` déclare TypeScript 5 en dépendance : le dépôt force TypeScript 6 (`overrides` dans `package.json`).

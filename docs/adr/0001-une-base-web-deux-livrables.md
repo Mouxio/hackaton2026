@@ -1,6 +1,6 @@
 # 0001 — Une base web, deux livrables
 
-- Statut : ✅ Validée ([D-07, D-08](../decisions.md#validées))
+- Statut : ✅ Validée ([D-07](../decisions.md#validées)) ; contrat de build 🟡 ([D-08](../decisions.md#proposées))
 - Date : 2026-12-07
 - Décideurs : @R-luiz
 

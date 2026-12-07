@@ -21,7 +21,7 @@ Projet : application mobile du Hackathon TransDev (APK Android + web app), archi
 - Ne jamais versionner les fichiers générés (`npm run gen`).
 - `main` protégée : branche, PR (`gh pr create --fill`), squash merge. Conventional Commits.
 - Vérifier avant de rendre la main : `npm run lint && npm run typecheck && npm test`, et `npm run check:workers` si `gateway/` ou `services/` change.
-- Déploiement (`npm run deploy`) : seulement à la demande de Robin, avec son compte Cloudflare. Ne jamais ajouter de jeton Cloudflare dans GitHub (`❌ D-31`).
+- Déploiement : automatique au merge sur `main` (Workers Builds, `✅ D-19`). `npm run deploy` manuel seulement à la demande de Robin, avec son compte Cloudflare. Ne jamais ajouter de jeton Cloudflare dans GitHub (`❌ D-31`).
 - Ne jamais supprimer un secret Cloudflare ni lancer une migration de base distante sans l'accord explicite de Robin.
 
 ## En fin de session

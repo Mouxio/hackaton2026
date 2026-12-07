@@ -30,10 +30,10 @@ flowchart LR
 | Web app   | Front unique (`apps/web`), PWA pour Android et iOS, embarquée dans l'APK par Capacitor             | `✅ D-07`            |
 | Gateway   | Seul point d'entrée public : web app, `/api/health`, `/api/docs`, routage `/api/<service>/*`, CORS | `✅ D-11`            |
 | Contrats  | `contracts/<service>.openapi.yaml`, source de vérité de chaque API ; types et routage générés      | `✅ D-10`            |
-| Services  | Un dossier et un propriétaire par service ; Worker TypeScript par défaut, ou URL externe           | `✅ D-11`, `🟡 D-18` |
-| Découpage | Quels services : selon le sujet                                                                    | `❓ D-21`            |
+| Services  | Un dossier et un propriétaire par service ; Worker TypeScript par défaut, ou URL externe           | `✅ D-11`, `✅ D-33` |
+| Découpage | `announcements`, `posts` (votes), `polls`, `incidents`, `journeys`                                 | `🟡 D-21`            |
 | Données   | Stockage des services : bindings Cloudflare (D1, KV, R2, Durable Objects) ou externe               | `❓ D-23`            |
-| Accès     | Authentification, restriction d'accès                                                              | `❓ D-24`            |
+| Accès     | Public, sans compte                                                                                | `✅ D-24`            |
 
 Le détail du flux API-first (contrat, simulation, client typé, service) est dans [api.md](api.md).
 
@@ -42,12 +42,12 @@ Le détail du flux API-first (contrat, simulation, client typé, service) est da
 ```mermaid
 flowchart LR
   src[apps/web/src + index.html] -->|npm run build| dist[apps/web/dist<br/>site statique + manifeste + service worker]
-  dist -->|npm run deploy : gateway| pwa[hackathon.robinluiz.fr<br/>Android Chrome + iOS Safari]
+  dist -->|Workers Builds : gateway| pwa[hackathon.robinluiz.fr<br/>Android Chrome + iOS Safari]
   dist -->|cap sync android| android[apps/web/android<br/>projet Gradle Capacitor]
   android -->|gradlew assemble/bundle| apk[APK / AAB Android]
 ```
 
-- **Contrat de build** (`✅ D-08`) : le front produit un site statique dans `apps/web/dist/`. Tout framework (ou aucun, `❓ D-22`) respectant ce contrat fonctionne avec la CI, Capacitor et le gateway.
+- **Contrat de build** (`🟡 D-08`) : le front produit un site statique dans `apps/web/dist/`. Tout framework (ou aucun, `❓ D-22`) respectant ce contrat fonctionne avec la CI, Capacitor et le gateway.
 - **APK** : [Capacitor](https://capacitorjs.com/) embarque `apps/web/dist/` dans une WebView Android servie sur `https://localhost` ; les API natives passent par des plugins qui ont un équivalent web.
 - **PWA** : [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) génère le manifeste, les icônes (depuis `apps/web/public/icon.svg`) et un service worker Workbox qui précache l'application, sans jamais répondre à la place de `/api/*`.
 - **Appels d'API** : `serviceClient<paths>('<service>')` (`apps/web/src/shared/api.ts`) : relatif dans la web app, absolu (`https://hackathon.robinluiz.fr`) dans l'APK ; le gateway autorise l'origine de l'APK (CORS).

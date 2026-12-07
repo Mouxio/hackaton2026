@@ -8,10 +8,10 @@ Nos propres API sont décrites dans [api.md](api.md). Cette page couvre les donn
 
 Toutes à l'état de piste tant que `❓ D-25` n'est pas tranchée.
 
-| Source                                                                                     | Contenu                          | Format        | Accès / licence                  | Fraîcheur | Utilisée par |
-| ------------------------------------------------------------------------------------------ | -------------------------------- | ------------- | -------------------------------- | --------- | ------------ |
-| TODO (ex. données fournies par TransDev)                                                   |                                  |               |                                  |           |              |
-| TODO (ex. [transport.data.gouv.fr](https://transport.data.gouv.fr/) — GTFS, GTFS-RT, SIRI) | Horaires théoriques / temps réel | GTFS, GTFS-RT | Licence ouverte / ODbL selon jeu |           |              |
+| Source                                                                                     | Contenu                  | Format        | Accès / licence                  | Fraîcheur | Utilisée par    |
+| ------------------------------------------------------------------------------------------ | ------------------------ | ------------- | -------------------------------- | --------- | --------------- |
+| TODO (ex. informations officielles fournies par Transdev)                                  | Annonces officielles     |               |                                  |           | `announcements` |
+| TODO (ex. [transport.data.gouv.fr](https://transport.data.gouv.fr/) — GTFS, GTFS-RT, SIRI) | Lignes, arrêts, horaires | GTFS, GTFS-RT | Licence ouverte / ODbL selon jeu |           | `journeys`      |
 
 ## API externes
 

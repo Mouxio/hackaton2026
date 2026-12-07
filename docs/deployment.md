@@ -53,7 +53,7 @@ gh secret set ANDROID_KEY_PASSWORD
 
 ## Héberger la web app et les API
 
-En place (`🔒 D-06`, `✅ D-11`) : **https://hackathon.robinluiz.fr**, servi par le gateway, Worker Cloudflare `hackathon-transdev` (compte de Robin, zone `robinluiz.fr`, domaine personnalisé Workers : l'enregistrement DNS est géré par Cloudflare). Le site est public (`❓ D-24`). GitHub Pages n'est pas utilisé (`❌ D-29`).
+En place (`🔒 D-06`, `✅ D-11`) : **https://hackathon.robinluiz.fr**, servi par le gateway, Worker Cloudflare `hackathon-transdev` (compte de Robin, zone `robinluiz.fr`, domaine personnalisé Workers : l'enregistrement DNS est géré par Cloudflare). Le site et les API sont publics, sans compte (`✅ D-24`). GitHub Pages n'est pas utilisé (`❌ D-29`).
 
 | Worker               | Rôle                                                                                | URL publique             |
 | -------------------- | ----------------------------------------------------------------------------------- | ------------------------ |
@@ -64,24 +64,37 @@ Les fichiers de la web app sont servis sans exécuter de code ; une URL inconnue
 
 ### Déployer
 
+`✅ D-19` : chaque merge sur `main` déploie automatiquement, par **Cloudflare Workers Builds**. Cloudflare lit le dépôt avec sa propre autorisation GitHub ; aucun jeton Cloudflare n'est dans GitHub (`❌ D-31`). Chaque Worker a son propre projet Workers Builds connecté au même dépôt (monorepo) :
+
+| Worker               | Répertoire racine | Commande de build | Commande de déploiement                                |
+| -------------------- | ----------------- | ----------------- | ------------------------------------------------------ |
+| `hackathon-transdev` | `/`               | `npm run build`   | `npx wrangler deploy -c gateway/wrangler.jsonc`        |
+| `hackathon-<nom>`    | `/`               | (aucune)          | `npx wrangler deploy -c services/<nom>/wrangler.jsonc` |
+
+Branche de production : `main`. Builds des autres branches : désactivés (pas d'URL de prévisualisation). La version de Node vient de `.nvmrc`. Le suivi de chaque build apparaît dans les checks GitHub du commit.
+
+Mise en place (Robin, tableau de bord Cloudflare, une fois par Worker) : Workers & Pages → le Worker → Settings → Builds → Connect → dépôt `R-luiz/Hackathon-TransDev`, puis les réglages du tableau. Un nouveau service crée son Worker au premier déploiement : le connecter de la même façon.
+
+L'ordre compte : un service binding doit viser un Worker déjà déployé. Pour un nouveau service, si le build du gateway échoue parce que le Worker du service n'existe pas encore, relancer le build du gateway une fois celui du service terminé.
+
+Déploiement manuel, toujours possible depuis le poste de Robin (premier déploiement, dépannage) :
+
 ```bash
 npx wrangler login   # une fois, compte Cloudflare de Robin
 npm run deploy       # gen, build web, chaque service Worker, puis le gateway
 ```
 
-L'ordre compte : un service binding doit viser un Worker déjà déployé. `npm run check:workers` valide toutes les configurations sans rien publier (lancé par la CI).
-
-Le déploiement est manuel, depuis le poste de Robin (`✅ D-12`). La CI ne déploie pas : un jeton Cloudflare en secret GitHub serait utilisable par tout collaborateur ayant le droit d'écrire sur le dépôt, et le compte héberge d'autres sites (`❌ D-31`). Déploiement automatique, si besoin : Cloudflare Workers Builds, sans jeton dans le dépôt (`🟡 D-19`).
+`npm run check:workers` valide toutes les configurations sans rien publier (lancé par la CI).
 
 ### Faire évoluer
 
-| Besoin                                   | Où                                                                                    | Statut    |
-| ---------------------------------------- | ------------------------------------------------------------------------------------- | --------- |
-| Nouvelle API                             | `npm run new:service -- <nom>`, voir [api.md](api.md#flux)                            | `✅ D-10` |
-| Base de données, fichiers, temps réel    | Bindings D1, KV, R2, Durable Objects dans `services/<nom>/wrangler.jsonc`             | `❓ D-23` |
-| Secrets d'un service                     | `npx wrangler secret put NOM -c services/<nom>/wrangler.jsonc` (jamais dans le dépôt) |           |
-| Service hébergé ailleurs (Fly.io, BaaS…) | `services/<nom>/service.json` → `{"url": "https://…"}`                                | `✅ D-11` |
-| Accès restreint (jury, équipe)           | Cloudflare Access sur le sous-domaine (tableau de bord Zero Trust)                    | `💡 D-24` |
+| Besoin                                    | Où                                                                                    | Statut                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Nouvelle API                              | `npm run new:service -- <nom>`, voir [api.md](api.md#flux)                            | `✅ D-10`                                  |
+| Base de données, fichiers, temps réel     | Bindings D1, KV, R2, Durable Objects dans `services/<nom>/wrangler.jsonc`             | `❓ D-23`                                  |
+| Secrets d'un service                      | `npx wrangler secret put NOM -c services/<nom>/wrangler.jsonc` (jamais dans le dépôt) |                                            |
+| Service hors TypeScript, hébergé ailleurs | `services/<nom>/service.json` → `{"url": "https://…"}` ; hébergement à choisir        | `✅ D-33`, `❓ D-35`                       |
+| Accès restreint (jury, équipe)            | Cloudflare Access sur le sous-domaine (tableau de bord Zero Trust)                    | `💡 piste` (aujourd'hui public, `✅ D-24`) |
 
 Si la web app est servie sous un sous-chemin (`https://exemple.fr/app/`), builder avec `BASE_PATH=/app/`.
 

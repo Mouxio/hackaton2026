@@ -4,12 +4,12 @@
 
 ## Jalons
 
-| Date / heure | Jalon                   | Livrable                                                                                                                       |
-| ------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| TODO         | Kick-off                | Sujet (`D-20`), découpage en services (`D-21`) et framework (`D-22`) validés ; premiers contrats en PR ; MVP découpé en issues |
-| TODO         | Point mi-parcours       | Contrats MVP mergés, services déployés, MVP fonctionnel sur `main`, release `v0.x` installable                                 |
-| TODO         | Gel des fonctionnalités | Plus que des correctifs ; répétition de la démo                                                                                |
-| TODO         | Démo finale             | Release finale taguée, appareils de démo installés                                                                             |
+| Date / heure | Jalon                   | Livrable                                                                                                       |
+| ------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| TODO         | Kick-off                | Découpage en services (`D-21`) et framework (`D-22`) validés ; premiers contrats en PR ; MVP découpé en issues |
+| TODO         | Point mi-parcours       | Contrats MVP mergés, services déployés, MVP fonctionnel sur `main`, release `v0.x` installable                 |
+| TODO         | Gel des fonctionnalités | Plus que des correctifs ; répétition de la démo                                                                |
+| TODO         | Démo finale             | Release finale taguée, appareils de démo installés                                                             |
 
 ## MVP
 

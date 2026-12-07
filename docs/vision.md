@@ -1,10 +1,12 @@
 # Vision
 
-> Propriétaire : TODO · Dernière revue : 2026-12-07 · Statut : `❓ D-20` (tout ce qui suit est à décider)
+> Propriétaire : @R-luiz · Dernière revue : 2026-12-07 · Sujet `✅ D-20` ; le reste de la page est à compléter
 
 ## Contexte
 
-TODO : le hackathon (organisateur, thème, dates, lieu), le sujet imposé ou choisi, les contraintes données par TransDev.
+Sujet (`✅ D-20`) : une application de partage d'information entre les conducteurs et les autres employés de Transdev, qui met en avant les informations utiles. Son but : améliorer la santé, la sécurité et le bien-être des professionnels de Transdev.
+
+TODO : le hackathon (organisateur, dates, lieu, contraintes données par Transdev).
 
 ## Problème
 
@@ -12,14 +14,26 @@ TODO : le problème concret, pour qui, aujourd'hui résolu comment, pourquoi c'e
 
 ## Utilisateurs cibles
 
-| Persona                         | Besoin principal | Contexte d'usage (lieu, moment, appareil) |
-| ------------------------------- | ---------------- | ----------------------------------------- |
-| TODO (ex. voyageur occasionnel) |                  |                                           |
-| TODO (ex. conducteur, agent)    |                  |                                           |
+| Persona                | Besoin principal | Contexte d'usage (lieu, moment, appareil) |
+| ---------------------- | ---------------- | ----------------------------------------- |
+| Conducteur             | TODO             | TODO (en service, à la pause, au dépôt)   |
+| Autre employé Transdev | TODO             | TODO                                      |
 
 ## Proposition de valeur
 
 TODO : une phrase. « Pour [qui] qui [besoin], [produit] est [catégorie] qui [bénéfice clé], contrairement à [alternative]. »
+
+## Fonctionnalités envisagées
+
+Liste de Robin ; découpage en services proposé (`🟡 D-21`) :
+
+| Fonctionnalité                                                                | Service         |
+| ----------------------------------------------------------------------------- | --------------- |
+| Page d'affichage des informations officielles                                 | `announcements` |
+| Partage d'information par catégorie, votes façon Reddit pour la mise en avant | `posts`         |
+| Sondages                                                                      | `polls`         |
+| Compteur d'incidents                                                          | `incidents`     |
+| Parcours retracé station par station                                          | `journeys`      |
 
 ## Objectifs et mesure du succès
 

@@ -8,13 +8,21 @@
 | ----------------------- | -------- | ----------------------------- | ----- | ----------- |
 | TODO (ex. position GPS) |          |                               |       |             |
 
+Point de vigilance (`✅ D-20` : santé, sécurité, bien-être) : un signalement d'incident ou un message peut contenir une donnée de santé ou permettre d'identifier une personne. Les données de santé sont une catégorie particulière du RGPD (article 9) : ne pas en demander, et prévoir la modération des contenus partagés.
+
 Principe : collecter le minimum, garder sur l'appareil quand c'est possible, pas de traceur tiers sans consentement.
 
 ## Accès et authentification
 
-`❓ D-24` : aucune authentification aujourd'hui. Le site et `/api/*` sont publics ; chaque contrat le déclare (`security: []`). Pistes : Cloudflare Access sur le sous-domaine (équipe, jury), ou un service `auth` qui émet des jetons vérifiés par le gateway.
+`✅ D-24` : app et API publiques, sans compte ; chaque contrat le déclare (`security: []`).
 
-Les services Worker n'ont pas d'URL publique : seul le gateway peut les appeler (`✅ D-11`). Un service externe (`"url"`) est joignable directement par Internet : à protéger lui-même.
+Conséquences à garder en tête :
+
+- Votes et sondages : sans compte, une même personne peut voter plusieurs fois (`❓ D-36`).
+- Tout ce qui est publié est lisible par n'importe qui sur Internet, pas seulement par les employés Transdev : pas d'information interne confidentielle, de nom de collègue ni de donnée de santé dans la démo.
+- Si l'accès doit être restreint plus tard : 💡 Cloudflare Access sur le sous-domaine (équipe, jury), ou 💡 un service `auth` qui émet des jetons vérifiés par le gateway.
+
+Les services Worker n'ont pas d'URL publique : seul le gateway peut les appeler (`✅ D-11`). Un service externe (`"url"`, langage libre `✅ D-33`) est joignable directement par Internet : à protéger lui-même, par exemple en exigeant un secret partagé que seul le gateway envoie.
 
 ## Permissions demandées
 
@@ -27,7 +35,7 @@ Les services Worker n'ont pas d'URL publique : seul le gateway peut les appeler 
 
 - Jamais dans le code ni dans `.env` committé (`.env*` est ignoré par git).
 - Services : secrets Worker (`npx wrangler secret put NOM -c services/<nom>/wrangler.jsonc`), jamais dans le code ni dans `wrangler.jsonc`.
-- CI : secrets GitHub (Settings → Secrets and variables → Actions), seulement pour la signature Android ; liste dans [deployment.md](deployment.md#secrets). Aucun jeton Cloudflare dans GitHub (`✅ D-12`, `❌ D-31`).
+- CI : secrets GitHub (Settings → Secrets and variables → Actions), seulement pour la signature Android ; liste dans [deployment.md](deployment.md#secrets). Aucun jeton Cloudflare dans GitHub (`✅ D-19`, `❌ D-31`).
 - La keystore Android et son mot de passe ne sont **pas** dans le dépôt.
 
 ## Dépendances
