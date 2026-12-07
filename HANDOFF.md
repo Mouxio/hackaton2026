@@ -14,7 +14,8 @@
 - `✅ D-35` : Cloudflare Containers exige le plan Workers Paid (5 $/mois) ; vérifier le plan du compte avant le premier service hors TypeScript, sinon Fly.io.
 - Release React Native jamais exécutée : au prochain tag, vérifier dans le log que le certificat est `CN=Hackathon TransDev` (pas la clé debug) et installer l'APK par-dessus la v0.1.0 sur un téléphone.
 - Thème sombre perdu à la migration React Native : à refaire avec la charte Transdev (`docs/design.md`).
-- PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5).
+- APK sans reanimated, worklets ni gesture-handler (PR #33) jamais installé sur un téléphone : installer `app-test-apk` du dernier run CI de `main` et ouvrir l'app (navigation, appel `hello`) ; s'il plante au démarrage, retirer le module fautif de `apps/app/react-native.config.js`.
+- Gain de ccache non mesuré : comparer la durée de l'étape « Build APK » du prochain run APK (cache rempli le 2026-12-07) aux ~8 min du premier.
 
 ## À garder en tête
 
@@ -25,4 +26,4 @@
 - Vitest ne charge pas React Native : garder la logique testée dans des modules sans import de `react-native`.
 - L'APK de test de la CI (~10 min, arm64 seul, sans R8) n'est construit en PR que si le natif peut changer (`package.json`, lockfile, `app.config.ts`, `plugins/`, `assets/`, `react-native.config.js`) : en ajouter le chemin dans le job `changes` de `ci.yml` si un autre fichier touche au natif. `react-native.config.js` exclut de l'autolinking reanimated, worklets et gesture-handler (absents du bundle) : les retirer de la liste avant d'en importer un.
 - Fichiers générés absents après un clone : ils apparaissent au premier `npm run gen` (lancé par `typecheck`, `test`, `build`, `dev:api`, `deploy`).
-- `openapi-typescript` déclare TypeScript 5 en dépendance : le dépôt force TypeScript 6 (`overrides` dans `package.json`).
+- `openapi-typescript` déclare TypeScript 5 en dépendance : le dépôt force TypeScript 6 (`overrides` dans `package.json`). TypeScript 7 ignoré par Dependabot (PR #2 fermée) : typescript-eslint n'accepte que TypeScript < 6.1.0.
