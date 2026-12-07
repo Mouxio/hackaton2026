@@ -71,16 +71,16 @@ Toutes ont été confirmées par Robin le 2026-12-07 (questionnaire de cadrage).
 
 ## À décider
 
-| ID   | Question                                                   | Pistes (💡)                                                                                                               | Référence                                     |
-| ---- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| D-22 | Framework UI                                               | Vanilla TS, React, Vue, Svelte, Solid, Angular                                                                            | [ADR 0002](adr/0002-choix-framework-front.md) |
-| D-23 | Stockage des données                                       | D1 (SQL), KV, R2 (fichiers), Durable Objects (temps réel), données statiques                                              | [data-and-apis.md](data-and-apis.md)          |
-| D-25 | Sources de données                                         | Informations officielles fournies par Transdev, lignes et arrêts publics (transport.data.gouv.fr, GTFS) pour les parcours | [data-and-apis.md](data-and-apis.md)          |
-| D-26 | Cartographie (parcours station par station)                | Leaflet, MapLibre GL, liste d'arrêts sans carte                                                                           | [stack.md](stack.md)                          |
-| D-27 | Bibliothèque de composants et de styles                    | Selon D-22                                                                                                                | [stack.md](stack.md)                          |
-| D-28 | Distribution Android au-delà de l'APK                      | Play Store (AAB déjà produit), APK seul                                                                                   | [deployment.md](deployment.md)                |
-| D-35 | Hébergement d'un service écrit hors TypeScript (D-33)      | Cloudflare Containers (même compte, appelé par binding), Fly.io, Render                                                   | [deployment.md](deployment.md)                |
-| D-36 | Limiter les votes et sondages multiples sans compte (D-24) | Identifiant anonyme par appareil, code d'équipe saisi une fois, limite par adresse IP, accepter le risque pour la démo    | [security-privacy.md](security-privacy.md)    |
+| ID   | Question                                                   | Pistes (💡)                                                                                                                                                                              | Référence                                     |
+| ---- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| D-22 | Framework UI                                               | **React Native (Expo), probable selon Robin (2026-12-07)** ; autres pistes : React, Vanilla TS, Vue, Svelte. React Native remettrait en cause D-07 (Capacitor, PWA) et D-30 : voir l'ADR | [ADR 0002](adr/0002-choix-framework-front.md) |
+| D-23 | Stockage des données                                       | D1 (SQL), KV, R2 (fichiers), Durable Objects (temps réel), données statiques                                                                                                             | [data-and-apis.md](data-and-apis.md)          |
+| D-25 | Sources de données                                         | Informations officielles fournies par Transdev, lignes et arrêts publics (transport.data.gouv.fr, GTFS) pour les parcours                                                                | [data-and-apis.md](data-and-apis.md)          |
+| D-26 | Cartographie (parcours station par station)                | Leaflet, MapLibre GL, liste d'arrêts sans carte                                                                                                                                          | [stack.md](stack.md)                          |
+| D-27 | Bibliothèque de composants et de styles                    | Selon D-22                                                                                                                                                                               | [stack.md](stack.md)                          |
+| D-28 | Distribution Android au-delà de l'APK                      | Play Store (AAB déjà produit), APK seul                                                                                                                                                  | [deployment.md](deployment.md)                |
+| D-35 | Hébergement d'un service écrit hors TypeScript (D-33)      | Cloudflare Containers (même compte, appelé par binding), Fly.io, Render                                                                                                                  | [deployment.md](deployment.md)                |
+| D-36 | Limiter les votes et sondages multiples sans compte (D-24) | Identifiant anonyme par appareil, code d'équipe saisi une fois, limite par adresse IP, accepter le risque pour la démo                                                                   | [security-privacy.md](security-privacy.md)    |
 
 ## Remplacées
 
@@ -92,9 +92,9 @@ Toutes ont été confirmées par Robin le 2026-12-07 (questionnaire de cadrage).
 
 ## Écartées
 
-| ID   | Option                                              | Motif                                                                                                           | Date       |
-| ---- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------- |
-| D-29 | GitHub Pages pour la web app                        | Le site serait public alors que le dépôt est privé                                                              | 2026-12-07 |
-| D-30 | Applications natives séparées, React Native/Flutter | Double effort ou stack imposée, iOS exigerait l'App Store ([ADR 0001](adr/0001-une-base-web-deux-livrables.md)) | 2026-12-07 |
-| D-31 | Jeton Cloudflare en secret GitHub                   | Utilisable par tout collaborateur ayant accès en écriture ; le compte héberge d'autres sites de Robin           | 2026-12-07 |
-| D-32 | Tests E2E et contrôle de formatage en CI            | POC : CI courte (D-05) ; le formatage est fait par le hook de commit                                            | 2026-12-07 |
+| ID   | Option                                              | Motif                                                                                                                                                                                         | Date       |
+| ---- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| D-29 | GitHub Pages pour la web app                        | Le site serait public alors que le dépôt est privé                                                                                                                                            | 2026-12-07 |
+| D-30 | Applications natives séparées, React Native/Flutter | Remise en question : Robin envisage React Native (`❓ D-22`). Motif initial : double effort ou stack imposée, iOS exigerait l'App Store ([ADR 0001](adr/0001-une-base-web-deux-livrables.md)) | 2026-12-07 |
+| D-31 | Jeton Cloudflare en secret GitHub                   | Utilisable par tout collaborateur ayant accès en écriture ; le compte héberge d'autres sites de Robin                                                                                         | 2026-12-07 |
+| D-32 | Tests E2E et contrôle de formatage en CI            | POC : CI courte (D-05) ; le formatage est fait par le hook de commit                                                                                                                          | 2026-12-07 |
