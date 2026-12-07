@@ -45,7 +45,7 @@ Service dans un autre langage ou hébergé ailleurs : créer `services/<nom>/ser
 
 ## Conventions
 
-`✅ D-17`, `✅ D-15` :
+`✅ D-17`, `✅ D-38` :
 
 - Noms de services : anglais, minuscules et tirets (`posts`, `traffic-alerts`), identiques au fichier de contrat et au dossier.
 - JSON en camelCase ; dates en ISO 8601 UTC.

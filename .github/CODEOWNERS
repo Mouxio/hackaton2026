@@ -1,10 +1,5 @@
-# Relecteurs demandés automatiquement sur chaque PR, par zone (la dernière règle qui correspond gagne).
-# Compléter avec les identifiants GitHub de l'équipe (voir docs/team.md) : un propriétaire par service.
+# Robin seul code owner (D-37, docs/decisions.md) : son approbation est exigée pour merger sur main,
+# car chaque merge est déployé par Workers Builds avec un jeton valable sur tout son compte Cloudflare.
+# Ne pas ajouter d'autre personne ici : n'importe quel code owner suffirait à débloquer le merge.
+# Les propriétaires de zone sont dans docs/team.md.
 *                   @R-luiz
-/.github/           @R-luiz
-/docs/              @R-luiz
-# Contrats d'API : relus par le producteur ET un consommateur (front) avant implémentation.
-/contracts/         @R-luiz
-/gateway/           @R-luiz
-/apps/web/          @R-luiz
-# /services/<nom>/  @proprietaire

@@ -18,7 +18,7 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 2. **Une branche courte** depuis `main` : `feat/12-carte-arrets`, `fix/31-icone-ios`, `docs/…`, `chore/…`, `ci/…` (numéro d'issue inclus).
 3. **Rebase souvent** : `git fetch && git rebase origin/main` au moins à chaque reprise de travail.
 4. **PR petite** (idéalement < 300 lignes, < 1 jour de travail), en brouillon dès le premier push pour rendre le travail visible.
-5. **CI verte**, une relecture conseillée (non bloquante pour garder le rythme), puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement.
+5. **CI verte** et **approbation de @R-luiz** (obligatoire, `✅ D-37` : chaque merge sur `main` est déployé avec un accès au compte Cloudflare de Robin ; un nouveau push après l'approbation la retire), puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement.
 6. `main` est protégée (règle GitHub) : PR obligatoire, pas de push direct ni de `push --force`. Sur sa propre branche, `--force-with-lease` seulement.
 
 ## Messages de commit
@@ -43,7 +43,7 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 
 ## Décisions
 
-Avant de s'appuyer sur un choix, vérifier son statut dans [docs/decisions.md](docs/decisions.md) : seuls `🔒` et `✅` font foi. Proposer une décision = PR avec le label `decision` ; elle est validée en point d'équipe ou par l'approbation du porteur ou de deux membres.
+Avant de s'appuyer sur un choix, vérifier son statut dans [docs/decisions.md](docs/decisions.md) : seuls `🔒` et `✅` font foi. Proposer une décision = PR avec le label `decision` ; elle est validée en point d'équipe ou par l'approbation du porteur.
 
 ## Avant d'ouvrir la PR
 

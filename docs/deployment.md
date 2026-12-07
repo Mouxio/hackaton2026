@@ -71,7 +71,12 @@ Les fichiers de la web app sont servis sans exécuter de code ; une URL inconnue
 | `hackathon-transdev` | `/`               | `npm run build`   | `npx wrangler deploy -c gateway/wrangler.jsonc`        |
 | `hackathon-<nom>`    | `/`               | (aucune)          | `npx wrangler deploy -c services/<nom>/wrangler.jsonc` |
 
-Branche de production : `main`. Builds des autres branches : désactivés (pas d'URL de prévisualisation). La version de Node vient de `.nvmrc`. Le suivi de chaque build apparaît dans les checks GitHub du commit.
+Branche de production : `main`. Builds des autres branches : **désactivés, obligatoirement**.
+
+Sécurité : Cloudflare crée pour ces builds un jeton qui a « Workers Scripts (edit) » sur tout le compte et « Workers Routes (edit) » sur toutes les zones ; le build exécute le code du dépôt (`npm run build`, scripts, Wrangler) avec ce jeton. Du code non relu pourrait donc modifier les autres Workers de Robin. D'où deux règles :
+
+- tout merge sur `main` exige l'approbation de Robin (`✅ D-37`) : ruleset GitHub (une approbation, celle d'un code owner, après le dernier push) et `.github/CODEOWNERS` qui désigne Robin seul ;
+- aucun build sur les autres branches, que tous les collaborateurs peuvent pousser. La version de Node vient de `.nvmrc`. Le suivi de chaque build apparaît dans les checks GitHub du commit.
 
 Mise en place (Robin, tableau de bord Cloudflare, une fois par Worker) : Workers & Pages → le Worker → Settings → Builds → Connect → dépôt `R-luiz/Hackathon-TransDev`, puis les réglages du tableau. Un nouveau service crée son Worker au premier déploiement : le connecter de la même façon.
 

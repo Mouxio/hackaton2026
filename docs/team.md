@@ -11,7 +11,7 @@
 | TODO | @Victor-Le-Roux | TODO | TODO                                             |         |
 | TODO | à définir       | TODO | TODO                                             |         |
 
-Le propriétaire d'une zone relit les PR qui la touchent (reporter les identifiants dans `.github/CODEOWNERS`). Zones possibles : un service de `services/` chacun, le front (`apps/web/`), les contrats, le gateway.
+Le propriétaire d'une zone relit les PR qui la touchent ; l'approbation qui permet le merge reste celle de @R-luiz (`✅ D-37`). Ne pas ajouter les propriétaires de zone dans `.github/CODEOWNERS` : un code owner, quel qu'il soit, suffirait à débloquer le merge. Zones possibles : un service de `services/` chacun, le front (`apps/web/`), les contrats, le gateway.
 
 ## Rôles suggérés
 
