@@ -78,7 +78,9 @@ Sécurité : Cloudflare crée pour ces builds un jeton qui a « Workers Scripts 
 - tout merge sur `main` exige l'approbation de Robin (`✅ D-37`) : ruleset GitHub (une approbation, celle d'un code owner, après le dernier push) et `.github/CODEOWNERS` qui désigne Robin seul ;
 - aucun build sur les autres branches, que tous les collaborateurs peuvent pousser. La version de Node vient de `.nvmrc`. Le suivi de chaque build apparaît dans les checks GitHub du commit.
 
-Mise en place (Robin, tableau de bord Cloudflare, une fois par Worker) : Workers & Pages → le Worker → Settings → Builds → Connect → dépôt `R-luiz/Hackathon-TransDev`, puis les réglages du tableau. Un nouveau service crée son Worker au premier déploiement : le connecter de la même façon.
+Branché le 2026-12-07 sur `hackathon-transdev` et `hackathon-hello` ; les deux utilisent le même jeton de build, « Workers Builds - hackathon ». Un nouveau service crée son Worker au premier déploiement : le connecter ensuite (Robin, tableau de bord Cloudflare) : Workers & Pages → le Worker → Settings → Builds → Connect → dépôt `R-luiz/Hackathon-TransDev`, branche `main`, les réglages du tableau, « Enable Preview builds » décoché, jeton « Workers Builds - hackathon » (Advanced settings).
+
+Si la liste des branches reste vide (erreur Cloudflare 8000011, « internal issue with your Cloudflare Pages Git installation ») : dans « Git account », choisir « New GitHub connection », puis enregistrer la page GitHub de l'app sans rien changer. Cela relie l'installation existante au compte Cloudflare ; ne pas désinstaller l'app, elle sert aux autres dépôts de Robin.
 
 L'ordre compte : un service binding doit viser un Worker déjà déployé. Pour un nouveau service, si le build du gateway échoue parce que le Worker du service n'existe pas encore, relancer le build du gateway une fois celui du service terminé.
 
