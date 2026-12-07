@@ -12,10 +12,15 @@
 
 ## Publier une version
 
+`main` n'accepte que des PR : la version est montée par PR, puis le tag est posé sur `main`.
+
 ```bash
+git switch -c chore/release-0.2.0 origin/main
+npm version minor --no-git-tag-version   # ou patch / major : met à jour package.json + lock
+git commit -am "chore: release v0.2.0" && git push -u origin HEAD
+# … PR mergée …
 git switch main && git pull
-npm version minor          # ou patch / major : met à jour package.json, commit + tag vX.Y.Z
-git push --follow-tags
+git tag v0.2.0 && git push origin v0.2.0   # déclenche release.yml
 ```
 
 Version Android : `versionName` = version du `package.json`, `versionCode` = `MAJOR*10000 + MINOR*100 + PATCH` (toujours croissant, condition pour qu'Android accepte la mise à jour).

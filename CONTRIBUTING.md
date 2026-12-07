@@ -18,8 +18,8 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 2. **Une branche courte** depuis `main` : `feat/12-carte-arrets`, `fix/31-icone-ios`, `docs/…`, `chore/…`, `ci/…` (numéro d'issue inclus).
 3. **Rebase souvent** : `git fetch && git rebase origin/main` au moins à chaque reprise de travail.
 4. **PR petite** (idéalement < 300 lignes, < 1 jour de travail), en brouillon dès le premier push pour rendre le travail visible.
-5. **CI verte + 1 relecture**, puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement.
-6. Jamais de push direct sur `main`, jamais de `push --force` sur une branche partagée (`--force-with-lease` sur sa propre branche seulement).
+5. **CI verte**, une relecture conseillée (non bloquante pour garder le rythme), puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement.
+6. `main` est protégée (règle GitHub) : PR obligatoire, pas de push direct ni de `push --force`. Sur sa propre branche, `--force-with-lease` seulement.
 
 ## Messages de commit
 

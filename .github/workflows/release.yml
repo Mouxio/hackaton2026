@@ -1,6 +1,6 @@
 name: Release
 
-# Déclenchée par un tag vX.Y.Z créé avec `npm version patch|minor|major` puis `git push --follow-tags`.
+# Déclenchée par un tag vX.Y.Z posé sur main après la PR de montée de version (docs/deployment.md).
 on:
   push:
     tags: ['v*.*.*']
@@ -29,7 +29,7 @@ jobs:
         run: |
           VERSION="$(node -p "require('./package.json').version")"
           if [ "v$VERSION" != "$TAG" ]; then
-            echo "::error::Le tag $TAG ne correspond pas à package.json ($VERSION). Utiliser npm version."
+            echo "::error::Le tag $TAG ne correspond pas à package.json ($VERSION). Voir docs/deployment.md."
             exit 1
           fi
           IFS=. read -r MAJOR MINOR PATCH <<< "${VERSION%%-*}"
