@@ -6,7 +6,7 @@
 
 ## En cours
 
-- Inviter les 3 collaborateurs sur le dépôt (identifiants GitHub à récupérer), puis compléter `docs/team.md` et `.github/CODEOWNERS`.
+- @Mouxio et @Victor-Le-Roux sont invités (droit d'écriture), invitations à accepter ; 4e membre à définir. Ensuite : attribuer les zones dans `docs/team.md` et `.github/CODEOWNERS`.
 - Brancher Cloudflare Workers Builds (`✅ D-19`) sur `hackathon-transdev` et `hackathon-hello` (Robin, tableau de bord, réglages dans [docs/deployment.md](docs/deployment.md#déployer)). En attendant, le déploiement reste manuel.
 - À faire confirmer par Robin : `🟡 D-08` (contrat de build), `🟡 D-34` (TypeScript front et gateway, monorepo), `🟡 D-21` (découpage en services).
 - À trancher : framework `❓ D-22`, stockage `❓ D-23`, sources `❓ D-25`, hébergement hors TypeScript `❓ D-35`, votes sans compte `❓ D-36`.

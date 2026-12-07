@@ -4,12 +4,12 @@
 
 ## Membres
 
-| Nom  | GitHub  | Rôle | Zone de responsabilité                           | Contact |
-| ---- | ------- | ---- | ------------------------------------------------ | ------- |
-| TODO | @R-luiz | TODO | CI/CD, `apps/web/android/`, gateway, déploiement |         |
-| TODO | @…      | TODO | TODO                                             |         |
-| TODO | @…      | TODO | TODO                                             |         |
-| TODO | @…      | TODO | TODO                                             |         |
+| Nom  | GitHub          | Rôle | Zone de responsabilité                           | Contact |
+| ---- | --------------- | ---- | ------------------------------------------------ | ------- |
+| TODO | @R-luiz         | TODO | CI/CD, `apps/web/android/`, gateway, déploiement |         |
+| TODO | @Mouxio         | TODO | TODO                                             |         |
+| TODO | @Victor-Le-Roux | TODO | TODO                                             |         |
+| TODO | à définir       | TODO | TODO                                             |         |
 
 Le propriétaire d'une zone relit les PR qui la touchent (reporter les identifiants dans `.github/CODEOWNERS`). Zones possibles : un service de `services/` chacun, le front (`apps/web/`), les contrats, le gateway.
 
