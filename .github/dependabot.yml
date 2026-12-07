@@ -33,6 +33,15 @@ updates:
             '@types/react',
           ]
         update-types: [minor, patch]
+    # Versions fixées par le SDK Expo (bundledNativeModules.json) : elles ne bougent qu'avec un
+    # changement de SDK, par `npx expo install --fix`.
+    ignore:
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
+      - dependency-name: react-native-safe-area-context
+      - dependency-name: react-native-screens
+      - dependency-name: react-native-web
   - package-ecosystem: github-actions
     directory: /
     schedule:

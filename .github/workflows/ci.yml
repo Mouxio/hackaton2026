@@ -29,6 +29,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Versions alignées sur le SDK Expo
+        run: npx expo install --check
+        working-directory: apps/app
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
