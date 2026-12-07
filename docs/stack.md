@@ -16,14 +16,14 @@
 
 ## À décider
 
-| Sujet                               | Options                                                                  | Statut | ADR                                       |
-| ----------------------------------- | ------------------------------------------------------------------------ | ------ | ----------------------------------------- |
-| Framework UI                        | Aucun (vanilla), React, Vue, Svelte, Solid, Angular…                     | Ouvert | [0002](adr/0002-choix-framework-front.md) |
-| Bibliothèque de composants / styles | TODO                                                                     | Ouvert |                                           |
-| Gestion d'état / données            | TODO                                                                     | Ouvert |                                           |
-| Back-end / BaaS                     | Aucun, Supabase, Firebase, API dédiée…                                   | Ouvert |                                           |
-| Cartographie (si besoin)            | Leaflet, MapLibre GL…                                                    | Ouvert |                                           |
-| Hébergement de la web app           | GitHub Pages (en place) ; alternatives Cloudflare Pages, Netlify, Vercel | Choisi |                                           |
+| Sujet                               | Options                                               | Statut | ADR                                       |
+| ----------------------------------- | ----------------------------------------------------- | ------ | ----------------------------------------- |
+| Framework UI                        | Aucun (vanilla), React, Vue, Svelte, Solid, Angular…  | Ouvert | [0002](adr/0002-choix-framework-front.md) |
+| Bibliothèque de composants / styles | TODO                                                  | Ouvert |                                           |
+| Gestion d'état / données            | TODO                                                  | Ouvert |                                           |
+| Back-end / BaaS                     | Aucun, Supabase, Firebase, API dédiée…                | Ouvert |                                           |
+| Cartographie (si besoin)            | Leaflet, MapLibre GL…                                 | Ouvert |                                           |
+| Hébergement de la web app           | Cloudflare (Pages / Workers), Fly.io, Netlify, Vercel | Ouvert |                                           |
 
 ## Critères de choix
 

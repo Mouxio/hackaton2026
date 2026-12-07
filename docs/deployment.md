@@ -8,7 +8,6 @@
 | ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : lint + types + tests unitaires + build web · build APK debug             | Artefacts `web-app`, `app-debug-apk` (14 j)    |
 | `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, APK + AAB release signés, vérification `apksigner` | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
-| `pages.yml`   | push `main`, manuel                                          | build web avec `BASE_PATH`                                                                   | https://r-luiz.github.io/Hackathon-TransDev/   |
 
 ## Publier une version
 
@@ -54,13 +53,16 @@ gh secret set ANDROID_KEY_PASSWORD
 
 La PWA doit être servie en **HTTPS** pour être installable et fonctionner hors ligne.
 
-En place : GitHub Pages, https://r-luiz.github.io/Hackathon-TransDev/, redéployé à chaque push sur `main`. Le site est **public** même si le dépôt est privé : ne rien y embarquer de confidentiel. Désactiver : variable `PAGES_ENABLED` à `false`.
+Hébergement prévu sur un service externe (Cloudflare, Fly.io…), pas encore en place. GitHub Pages n'est pas utilisé : son site serait public alors que le dépôt est privé.
 
-| Option                              | Condition                             | Mise en place                                                                             |
-| ----------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
-| GitHub Pages                        | Dépôt public, ou plan GitHub Pro/Team | Settings → Pages → Source « GitHub Actions », puis variable de dépôt `PAGES_ENABLED=true` |
-| Cloudflare Pages / Netlify / Vercel | Compte gratuit                        | Brancher le dépôt, commande `npm run build`, dossier `dist`                               |
-| Zip de la release                   | —                                     | Décompresser sur n'importe quel serveur statique HTTPS                                    |
+| Option                                   | Type                                    | Mise en place                                                                      |
+| ---------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| Cloudflare Pages / Workers static assets | Statique, CDN                           | Brancher le dépôt (ou `wrangler deploy`), commande `npm run build`, dossier `dist` |
+| Fly.io                                   | Conteneur (utile si un back-end arrive) | Image servant `dist/` (ex. Caddy/nginx), `fly deploy`                              |
+| Netlify / Vercel                         | Statique                                | Brancher le dépôt, commande `npm run build`, dossier `dist`                        |
+| Zip de la release                        | Manuel                                  | Décompresser sur n'importe quel serveur statique HTTPS                             |
+
+Choix à tracer dans un ADR, puis ajouter ici l'URL et les secrets de déploiement.
 
 Si le site est servi sous un sous-chemin (`https://exemple.fr/app/`), builder avec `BASE_PATH=/app/`.
 

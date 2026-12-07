@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig({
-  // GitHub Pages sert le site sous /<repo>/ ; l'APK et le dev local sous /.
+  // Hébergement sous un sous-chemin : BASE_PATH=/app/ ; l'APK et le dev local servent sous /.
   base: process.env.BASE_PATH ?? '/',
   define: {
     __APP_VERSION__: JSON.stringify(process.env.APP_VERSION ?? pkg.version),

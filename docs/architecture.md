@@ -7,7 +7,7 @@
 ```mermaid
 flowchart LR
   src[Code web<br/>src/ + index.html] -->|npm run build| dist[dist/<br/>site statique + manifeste + service worker]
-  dist -->|GitHub Pages / hébergeur HTTPS| pwa[Web app<br/>Android Chrome + iOS Safari]
+  dist -->|hébergeur HTTPS : Cloudflare, Fly.io…| pwa[Web app<br/>Android Chrome + iOS Safari]
   dist -->|cap sync android| android[android/<br/>projet Gradle Capacitor]
   android -->|gradlew assemble/bundle| apk[APK / AAB Android]
 ```
