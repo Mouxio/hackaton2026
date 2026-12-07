@@ -42,6 +42,9 @@ updates:
       - dependency-name: react-native-safe-area-context
       - dependency-name: react-native-screens
       - dependency-name: react-native-web
+      # typescript-eslint n'accepte que TypeScript < 6.1.0 : monter la majeure quand il la déclare.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
