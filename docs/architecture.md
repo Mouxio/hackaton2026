@@ -36,7 +36,7 @@ TODO : compléter quand la stack front est choisie (routing, état, styles).
 
 Hébergement : Worker Cloudflare sur https://hackathon.robinluiz.fr, qui sert `dist/` et exécute du code pour `/api/*` (seule route serveur pour l'instant : `/api/health`). Base de données, BaaS ou back-end externe : à décider, à tracer dans un ADR ; les options sont dans [deployment.md](deployment.md#faire-évoluer-spec-ouverte).
 
-Dans l'APK, l'app tourne sur `https://localhost` : un appel relatif à `/api/…` n'atteint pas le Worker. Appeler `https://hackathon.robinluiz.fr/api/…` en absolu et autoriser cette origine (CORS) côté Worker quand la première vraie route arrive.
+Appeler l'API via `apiUrl('/api/…')` (`src/shared/api.ts`) : relatif dans la web app, absolu (`https://hackathon.robinluiz.fr`) dans l'APK, qui tourne sur `https://localhost`. Le Worker autorise cette origine (CORS) sur `/api/*`.
 
 ## Contraintes par plateforme
 

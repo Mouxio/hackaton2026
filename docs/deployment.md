@@ -55,10 +55,10 @@ La PWA doit être servie en **HTTPS** pour être installable et fonctionner hors
 
 En place : **https://hackathon.robinluiz.fr**, servi par le Worker Cloudflare `hackathon-transdev` (compte de Robin, zone `robinluiz.fr`, domaine personnalisé Workers : l'enregistrement DNS est géré par Cloudflare). Le site est public. GitHub Pages n'est pas utilisé.
 
-| Fichier           | Rôle                                                                            |
-| ----------------- | ------------------------------------------------------------------------------- |
-| `wrangler.jsonc`  | Nom du Worker, domaine, dossier `dist/` servi, routes `/api/*` confiées au code |
-| `worker/index.ts` | Code serveur : `/api/health` répond `{"status":"ok"}`, les autres `/api/*` 404  |
+| Fichier           | Rôle                                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `wrangler.jsonc`  | Nom du Worker, domaine, dossier `dist/` servi, routes `/api/*` confiées au code                                            |
+| `worker/index.ts` | Code serveur : `/api/health` répond `{"status":"ok"}`, les autres `/api/*` 404 ; CORS ouvert à l'APK (`https://localhost`) |
 
 Comportement : les fichiers de `dist/` sont servis directement ; une URL inconnue renvoie `index.html` (routage côté client possible) ; seules les requêtes `/api/*` exécutent le Worker. Les URL `*.workers.dev` et de prévisualisation sont désactivées.
 
