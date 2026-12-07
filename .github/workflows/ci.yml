@@ -1,13 +1,13 @@
 name: CI
 
-# POC : CI courte et peu contraignante. Deux jobs parallèles (web ~1 min, APK ~20 min), rien ne
-# tourne pour une modification de documentation seule.
+# POC : CI courte et peu contraignante. Le job « Fichiers modifiés » décide de ce qui tourne :
+# rien pour une modification de documentation seule, le job web (~1 min) pour du code, l'APK
+# seulement si le natif peut changer (dépendances, config Expo, assets) et à chaque push sur main.
+# Les trois jobs sont des checks obligatoires de main : un job sauté compte comme réussi.
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md']
   pull_request:
-    paths-ignore: ['docs/**', '**.md']
   workflow_dispatch:
 
 concurrency:
@@ -18,8 +18,42 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Fichiers modifiés
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+      native: ${{ steps.diff.outputs.native }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            printf 'code=true\nnative=true\n' | tee -a "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files="$(git diff --name-only "$BASE...$HEAD")"
+          printf '%s\n' "$files"
+          code=false
+          native=false
+          if grep -vqE '^docs/|\.md$' <<< "$files"; then code=true; fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            native=$code
+          elif grep -qE '^(package(-lock)?\.json|\.nvmrc|\.github/workflows/ci\.yml|apps/app/(package\.json|app\.config\.ts|react-native\.config\.js|plugins/|assets/))' <<< "$files"; then
+            native=true
+          fi
+          printf 'code=%s\nnative=%s\n' "$code" "$native" | tee -a "$GITHUB_OUTPUT"
+
   web:
     name: Web (lint, types, tests, build)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -36,6 +70,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Erreurs de bundle propres à Android, quand le job APK est sauté.
+      - name: Bundle JS Android
+        run: npx expo export --platform android --output-dir "$RUNNER_TEMP/android-bundle"
+        working-directory: apps/app
       - run: npm run check:workers
       - uses: actions/upload-artifact@v7
         with:
@@ -45,8 +83,11 @@ jobs:
 
   android:
     # Build release autonome (JS embarqué), signé avec la clé debug d'Expo : installable sans serveur
-    # Metro. Une seule architecture (téléphones arm64) pour garder le job court.
+    # Metro. Pour garder le job court : une seule architecture (téléphones arm64), pas de R8 ni de
+    # compression PNG (la release les garde), C++ mis en cache par ccache (cache écrit depuis main).
     name: APK Android (test)
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -67,9 +108,20 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v6
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: android-arm64
+          save: ${{ github.ref == 'refs/heads/main' }}
       - name: Build APK
         working-directory: apps/app/android
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: >-
+          ./gradlew assembleRelease
+          -PreactNativeArchitectures=arm64-v8a
+          -Pandroid.enableMinifyInReleaseBuilds=false
+          -Pandroid.enablePngCrunchInReleaseBuilds=false
       - uses: actions/upload-artifact@v7
         with:
           name: app-test-apk

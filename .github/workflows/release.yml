@@ -54,6 +54,11 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v6
+      # Reprend le cache C++ arm64 écrit par la CI sur main ; les autres architectures compilent.
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: android-arm64
+          save: false
 
       - name: Restaurer la keystore de signature
         env:
@@ -69,6 +74,8 @@ jobs:
       - name: Build APK + AAB signés
         working-directory: apps/app/android
         env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}

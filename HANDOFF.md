@@ -23,6 +23,6 @@
 - Un nouveau service doit être déployé avant le gateway (`npm run deploy` le fait dans cet ordre ; avec Workers Builds, relancer le build du gateway) : un service binding vers un Worker absent fait échouer le déploiement du gateway.
 - Toujours appeler l'API via `serviceClient` (`apps/app/src/shared/runtime.ts`) : URL absolue dans l'APK, relative dans la version web.
 - Vitest ne charge pas React Native : garder la logique testée dans des modules sans import de `react-native`.
-- Le build APK de la CI compile du code natif (~20 min) : l'APK de test ne contient que l'architecture arm64.
+- L'APK de test de la CI (~10 min, arm64 seul, sans R8) n'est construit en PR que si le natif peut changer (`package.json`, lockfile, `app.config.ts`, `plugins/`, `assets/`, `react-native.config.js`) : en ajouter le chemin dans le job `changes` de `ci.yml` si un autre fichier touche au natif. `react-native.config.js` exclut de l'autolinking reanimated, worklets et gesture-handler (absents du bundle) : les retirer de la liste avant d'en importer un.
 - Fichiers générés absents après un clone : ils apparaissent au premier `npm run gen` (lancé par `typecheck`, `test`, `build`, `dev:api`, `deploy`).
 - `openapi-typescript` déclare TypeScript 5 en dépendance : le dépôt force TypeScript 6 (`overrides` dans `package.json`).

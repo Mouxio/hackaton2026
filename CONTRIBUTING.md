@@ -18,7 +18,7 @@ npm ci                             # installe aussi le hook pre-commit (formatag
 2. **Une branche courte** depuis `main` : `feat/12-carte-arrets`, `fix/31-icone-ios`, `docs/…`, `chore/…`, `ci/…` (numéro d'issue inclus).
 3. **Rebase souvent** : `git fetch && git rebase origin/main` au moins à chaque reprise de travail.
 4. **PR petite** (idéalement < 300 lignes, < 1 jour de travail), en brouillon dès le premier push pour rendre le travail visible.
-5. **CI verte** et **approbation de @R-luiz** (obligatoire, `✅ D-37` : chaque merge sur `main` est déployé avec un accès au compte Cloudflare de Robin ; un nouveau push après l'approbation la retire), puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement.
+5. **CI verte** et **approbation de @R-luiz** (obligatoire, `✅ D-37` : chaque merge sur `main` est déployé avec un accès au compte Cloudflare de Robin ; un nouveau push après l'approbation la retire), puis **Squash and merge** (seule méthode activée) ; la branche est supprimée automatiquement. Pour ne pas attendre : `gh pr merge --auto --squash` (ou **Enable auto-merge**) merge la PR dès que les deux conditions sont réunies.
 6. `main` est protégée (règle GitHub) : PR obligatoire, pas de push direct ni de `push --force`. Sur sa propre branche, `--force-with-lease` seulement.
 
 ## Messages de commit

@@ -63,21 +63,22 @@ Décrire en une ou deux phrases ce que fait la PR, et comment la tester.
 
 Dès que la PR est ouverte, GitHub lance automatiquement des vérifications (onglet **Checks** de la PR, ou les pastilles en bas de la page) :
 
-| Vérification                        | Ce qu'elle contrôle                                         | Durée     |
-| ----------------------------------- | ----------------------------------------------------------- | --------- |
-| **Web (lint, types, tests, build)** | Style du code, types TypeScript, tests, build de la web app | 1 à 2 min |
-| **APK Android (test)**              | L'app Android se construit                                  | ~ 20 min  |
+| Vérification                        | Ce qu'elle contrôle                                                                                    | Durée     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ | --------- |
+| **Fichiers modifiés**               | Quelles vérifications lancer selon les fichiers de la PR                                               | ~ 10 s    |
+| **Web (lint, types, tests, build)** | Style du code, types TypeScript, tests, build de la web app                                            | 1 à 2 min |
+| **APK Android (test)**              | L'app Android se construit (seulement si la PR touche aux dépendances, à la config Expo ou aux images) | ~ 10 min  |
 
 - ✅ vert : tout va bien.
 - ❌ rouge : cliquer sur **Details**, descendre jusqu'à l'étape en rouge et lire le message d'erreur. Corriger sur son PC, puis `git add .`, `git commit`, `git push` : la CI se relance toute seule.
-- Une PR qui ne touche que de la documentation (`docs/`, fichiers `.md`) ne lance pas la CI.
+- Une PR qui ne touche que de la documentation (`docs/`, fichiers `.md`) ne lance que la vérification **Fichiers modifiés** ; les autres apparaissent comme sautées (« skipped »), ce qui compte comme réussi.
 
 Bonus : une fois la CI verte, l'APK de test se télécharge dans l'onglet **Actions** → le run → **Artifacts** → `app-test-apk`.
 
 ## 6. Approbation et merge
 
 1. Prévenir Robin que la PR est prête. Son approbation est obligatoire : sans elle, GitHub bloque le merge.
-2. Une fois la PR approuvée **et** la CI verte, cliquer **Squash and merge** (le seul bouton proposé).
+2. Une fois la PR approuvée **et** la CI verte, cliquer **Squash and merge** (le seul bouton proposé). Ou, dès l'ouverture, **Enable auto-merge** : GitHub merge tout seul quand les deux conditions sont réunies.
 3. Attention : pousser un nouveau commit **après** l'approbation l'annule. Il faut redemander une validation.
 
 ## 7. Le déploiement

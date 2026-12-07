@@ -51,10 +51,10 @@ Détails : [docs/development.md](docs/development.md).
 
 ## CI/CD
 
-| Workflow                                 | Déclencheur                              | Produit                                                                                                                                                                      |
-| ---------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [CI](.github/workflows/ci.yml)           | PR et push sur `main` (hors docs seules) | Versions alignées sur le SDK Expo, lint (code, contrats), types, tests, build web, validation des Workers ; APK de test en parallèle ; artefacts `web-app` et `app-test-apk` |
-| [Release](.github/workflows/release.yml) | Tag `vX.Y.Z`                             | Release GitHub : APK + AAB signés, zip de la web app                                                                                                                         |
+| Workflow                                 | Déclencheur           | Produit                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [CI](.github/workflows/ci.yml)           | PR et push sur `main` | Selon les fichiers modifiés : rien pour la doc seule ; versions alignées sur le SDK Expo, lint (code, contrats), types, tests, build web, bundle Android, validation des Workers pour du code ; APK de test si le natif peut changer et sur `main` ; artefacts `web-app` et `app-test-apk` |
+| [Release](.github/workflows/release.yml) | Tag `vX.Y.Z`          | Release GitHub : APK + AAB signés, zip de la web app                                                                                                                                                                                                                                       |
 
 Détails : [docs/deployment.md](docs/deployment.md).
 

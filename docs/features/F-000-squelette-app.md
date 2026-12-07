@@ -8,7 +8,7 @@ En tant que membre de l'équipe, je veux une application installable sur Android
 
 ## Critères d'acceptation
 
-- [x] La CI produit un APK de test installable à chaque PR.
+- [x] La CI produit un APK de test installable (PR qui touchent au natif, push sur `main`).
 - [x] Un tag `vX.Y.Z` publie une release avec APK/AAB signés et la web app zippée.
 - [x] La web app expose un manifeste installable, des icônes iOS, et fonctionne hors ligne (service worker).
 - [x] L'écran d'accueil indique le mode d'exécution (APK, web app installée, navigateur), l'état réseau et la version.
