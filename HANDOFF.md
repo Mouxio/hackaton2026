@@ -9,7 +9,7 @@
 - Inviter les 3 collaborateurs sur le dépôt (identifiants GitHub à récupérer), puis compléter `docs/team.md` et `.github/CODEOWNERS`.
 - Faire relire par l'équipe les décisions `✅` posées pendant la mise en place (D-07 à D-16) et les `🟡` (D-17 à D-19).
 - Trancher au kick-off : sujet `❓ D-20`, découpage en services `❓ D-21`, framework `❓ D-22`.
-- PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5) ; #1 et #3 visent l'ancien chemin `/android`, à fermer (Dependabot les recrée sur `apps/web/android`).
+- PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5) ; #11 et #12 (Gradle, sur `apps/web/android`).
 
 ## À garder en tête
 
