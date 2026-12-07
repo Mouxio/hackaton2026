@@ -4,14 +4,29 @@
 
 Nos propres API sont décrites dans [api.md](api.md). Cette page couvre les données et API **externes** que nos services consomment.
 
+## Cadre du sujet
+
+- Transdev ne fournit **ni accès à ses données internes ni jeu de données simulées**. L'app doit fonctionner avec des données conçues et embarquées par l'équipe, complétables par l'Open Data ([vision.md](vision.md#contraintes-du-sujet)).
+- Les contenus critiques (fiches de sécurité O2, fiches techniques O3, contacts des sites) doivent être accessibles **sans réseau**.
+- Aucune donnée personnelle réelle ([security-privacy.md](security-privacy.md)).
+
 ## Sources de données
 
-Toutes à l'état de piste tant que `❓ D-25` n'est pas tranchée.
+Toutes à l'état de piste tant que `❓ D-25` n'est pas tranchée. Les sources ci-dessous sont celles que liste le dossier du sujet (section 4).
 
-| Source                                                                                     | Contenu                  | Format        | Accès / licence                  | Fraîcheur | Utilisée par    |
-| ------------------------------------------------------------------------------------------ | ------------------------ | ------------- | -------------------------------- | --------- | --------------- |
-| TODO (ex. informations officielles fournies par Transdev)                                  | Annonces officielles     |               |                                  |           | `announcements` |
-| TODO (ex. [transport.data.gouv.fr](https://transport.data.gouv.fr/) — GTFS, GTFS-RT, SIRI) | Lignes, arrêts, horaires | GTFS, GTFS-RT | Licence ouverte / ODbL selon jeu |           | `journeys`      |
+| Source                                                                                                                                                    | Contenu                                                                                                    | Format              | Utilisable pour                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------- |
+| Contenus rédigés par l'équipe                                                                                                                             | Fiches santé, sécurité, gestes métier, contacts des sites, actualités fictives                             | À définir, embarqué | O1, O2, O3, F1                          |
+| Documents du dépôt du sujet : Livret d'accueil, Règlement Intérieur 2022, Rapport RSE 2025-2026, Rapport d'activité LiA 2025, plan du réseau (sept. 2026) | Sites d'exploitation, dispositifs santé et secours, règles en conduite, lignes et arrêts                   | PDF                 | Matière des fiches, contacts des sites  |
+| [transport.data.gouv.fr — réseau LiA](https://transport.data.gouv.fr/datasets/reseau-de-transport-en-commun-lia-gtfs-siri)                                | Lignes, arrêts, horaires théoriques et temps réel                                                          | GTFS, GTFS-RT, SIRI | Lignes et arrêts, points de vigilance   |
+| [SIRI LiA](https://opendata.siri.transports-lia.fr/Documentation.html)                                                                                    | `GeneralMessage` (perturbations), `StopMonitoring`, `LinesDiscovery`, `StopPointsDiscovery`, `CheckStatus` | SIRI (XML)          | Messages d'exploitation, arrêts         |
+| [Open-Meteo](https://open-meteo.com/), [Météo-France Open Data](https://meteo.data.gouv.fr/)                                                              | Météo, vigilance du département 76                                                                         | JSON                | Hydratation, conseils météo (O1)        |
+| [ARS Normandie (RSS)](https://normandie.ars.sante.fr/rss.xml)                                                                                             | Alertes sanitaires régionales (canicule, grand froid)                                                      | RSS                 | O1                                      |
+| INRS (transport de voyageurs, horaires atypiques, TMS), Ameli, Sécurité routière (angles morts, visibilité)                                               | Références santé et prévention                                                                             | Pages web           | Matière des fiches et quiz (O1, O2, F2) |
+| Info Trafic LiA, réseaux sociaux LiA, LinkedIn Transdev Le Havre                                                                                          | Actualités du réseau et de l'entreprise                                                                    | Pages web           | Fil d'actualités (F1)                   |
+| OpenStreetMap, Leaflet, Nominatim                                                                                                                         | Cartes, géocodage                                                                                          | Tuiles, JSON        | Pas de carte au MVP (`✅ D-26`)         |
+
+Licences, quotas et fraîcheur : à vérifier pour chaque source retenue.
 
 ## API externes
 
@@ -25,8 +40,8 @@ Les clés ne sont jamais committées : voir [security-privacy.md](security-priva
 
 - Le front n'appelle pas d'API externe directement : un service de `services/` le fait, avec ses clés en secret Worker, et expose un contrat à nous (`✅ D-10`). Plus de problème de CORS ni de clé exposée dans l'app.
 - Stockage côté serveur : une base Cloudflare D1 par service, fichiers dans R2 (`✅ D-23`).
-- Données nécessaires hors ligne : TODO (précache, IndexedDB).
+- Données nécessaires hors ligne : TODO (contenus embarqués dans l'app, précache, stockage local).
 
 ## Jeu de données de démo
 
-TODO : données locales de secours pour la démo si les API tombent.
+TODO : données embarquées de secours pour la démo si les API tombent.

@@ -2,6 +2,15 @@
 
 > Propriétaire : TODO · Dernière revue : 2026-12-07 · Statuts : [registre des décisions](decisions.md)
 
+## Exigences du sujet (Privacy by Design)
+
+Critère du jury « Éthique, réglementation et confidentialité » ([vision.md](vision.md#critères-du-jury)) :
+
+- **aucune donnée personnelle réelle** dans l'application ;
+- les données de **bien-être, de santé ou d'auto-évaluation restent sur l'appareil** : jamais envoyées à un service ni stockées dans D1 ;
+- **aucun contrôle ni notation du conducteur**, aucun suivi médical, aucune surveillance ;
+- aucune clé d'API ni aucun secret en clair dans le dépôt.
+
 ## Données personnelles (RGPD)
 
 | Donnée                  | Finalité | Stockage (appareil / serveur) | Durée | Base légale |

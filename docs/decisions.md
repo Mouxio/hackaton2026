@@ -78,10 +78,10 @@ Toutes ont été confirmées par Robin le 2026-12-07 : questionnaire de cadrage,
 
 ## À décider
 
-| ID   | Question                                | Pistes (💡)                                                                                                               | Référence                            |
-| ---- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| D-25 | Sources de données                      | Informations officielles fournies par Transdev, lignes et arrêts publics (transport.data.gouv.fr, GTFS) pour les parcours | [data-and-apis.md](data-and-apis.md) |
-| D-27 | Bibliothèque de composants et de styles | `StyleSheet` de React Native (actuel), React Native Paper, Tamagui, NativeWind (Tailwind) ; compatibles react-native-web  | [stack.md](stack.md)                 |
+| ID   | Question                                | Pistes (💡)                                                                                                                                                                                            | Référence                            |
+| ---- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| D-25 | Sources de données                      | Transdev ne fournit aucune donnée (dossier du sujet) : contenus rédigés et embarqués par l'équipe ; Open Data listé par le sujet : GTFS et SIRI LiA, Open-Meteo, Météo-France, ARS Normandie           | [data-and-apis.md](data-and-apis.md) |
+| D-27 | Bibliothèque de composants et de styles | `StyleSheet` de React Native (actuel), React Native Paper, Tamagui, NativeWind (Tailwind) ; compatibles react-native-web ; la charte Transdev impose angles droits et Verdana ([design.md](design.md)) | [stack.md](stack.md)                 |
 
 ## Remplacées
 

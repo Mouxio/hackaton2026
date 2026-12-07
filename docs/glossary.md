@@ -22,4 +22,30 @@
 | Service worker  | Script du navigateur qui met en cache l'app et permet le hors ligne (sans rapport avec les services d'API) |
 | Simulation      | Réponse du gateway tirée des exemples du contrat, tant que le service n'existe pas (`X-Mock`)              |
 | Worker          | Programme exécuté par Cloudflare au plus près de l'utilisateur                                             |
-| TODO            | Termes métier TransDev                                                                                     |
+
+## Métier (réseau LiA)
+
+Termes tirés du glossaire du dossier du sujet (Livret d'accueil LiA, Règlement Intérieur 2022, Rapport RSE 2025-2026).
+
+| Terme       | Définition                                                                                    |
+| ----------- | --------------------------------------------------------------------------------------------- |
+| Battement   | Pause planifiée au terminus entre deux courses, qui absorbe les retards                       |
+| CAPA        | Cellule d'aide et de prévention des addictions, indépendante et confidentielle                |
+| CMT         | Centre de Maintenance Tramway (Grand Hameau) : atelier et remisage des rames                  |
+| DT          | Dépôt Toulouzan : atelier et dépôt bus                                                        |
+| EPI         | Équipement de protection individuelle (ex. gilet haute visibilité obligatoire sur les dépôts) |
+| GNV         | Gaz naturel pour véhicules, carburant d'une partie des bus                                    |
+| LiA         | Lignes de l'Agglomération Havraise, marque du réseau de transport public                      |
+| Mobi Me     | Application interne où les conducteurs consultent leurs services                              |
+| PCC         | Poste de commandement centralisé : régule le trafic et coordonne les urgences                 |
+| PDS         | Prise de service : début de vacation (pointage, récupération du véhicule, contrôles)          |
+| PMR / UFR   | Personne à mobilité réduite / usager en fauteuil roulant (déploiement de la rampe)            |
+| QSE         | Qualité, sécurité, environnement : démarche et service de prévention des risques              |
+| Sabrage     | Franchissement d'un aiguillage de tramway mal positionné (incident critique)                  |
+| SAE / SAEIV | Système d'aide à l'exploitation et à l'information voyageurs (suivi des véhicules)            |
+| SIRI        | Norme européenne d'échange de données temps réel, utilisée par l'Open Data LiA                |
+| SST         | Sauveteur secouriste du travail                                                               |
+| STUP        | Dépistage de stupéfiants par test salivaire (Règlement Intérieur, art. 7)                     |
+| TAD         | Transport à la demande (FiLBus, FlexiLiA, MobiFiL)                                            |
+| TDLH        | Transdev Le Havre, exploitant du réseau LiA                                                   |
+| TMS         | Troubles musculo-squelettiques (gestes répétitifs, postures)                                  |

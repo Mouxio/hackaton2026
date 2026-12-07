@@ -7,11 +7,12 @@
 ## En cours
 
 - @Victor-Le-Roux a accès au dépôt ; @Mouxio et @Cyl-at-42 sont invités (écriture), invitations à accepter. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
-- À faire confirmer par Robin : `🟡 D-21` (découpage en services).
-- À trancher avec l'équipe : composants et styles `❓ D-27` ; sources de données `❓ D-25` (à définir).
+- Sujet officiel reçu le 2026-12-07 (dossier PDF, synthèse dans `docs/vision.md`). À trancher avec Robin avant toute fonctionnalité (consigne : cadrage et infrastructure seulement) : alignement de `✅ D-20` et `🟡 D-21` sur les lots obligatoires O1 à O4 (O1 et O3 non couverts), contenus critiques hors ligne sans serveur, sens de `incidents` et `journeys` (pas de remplacement du PCC, pas de suivi de position), notifications, police Verdana absente d'Android, accès du jury au dépôt privé (`🔒 D-02`).
+- À trancher avec l'équipe : composants et styles `❓ D-27` (charte : angles droits, Verdana) ; sources de données `❓ D-25` (Transdev ne fournit aucune donnée).
+- Gel des dépôts vendredi 11 décembre à 08h30 : README avec lots traités avant cette heure.
 - `✅ D-35` : Cloudflare Containers exige le plan Workers Paid (5 $/mois) ; vérifier le plan du compte avant le premier service hors TypeScript, sinon Fly.io.
 - Release React Native jamais exécutée : au prochain tag, vérifier dans le log que le certificat est `CN=Hackathon TransDev` (pas la clé debug) et installer l'APK par-dessus la v0.1.0 sur un téléphone.
-- Thème sombre perdu à la migration React Native : à refaire avec la charte graphique.
+- Thème sombre perdu à la migration React Native : à refaire avec la charte Transdev (`docs/design.md`).
 - PR Dependabot ouvertes : #2 (TypeScript 7, majeure : vérifier d'abord la compatibilité d'openapi-typescript, qui déclare TypeScript 5).
 
 ## À garder en tête

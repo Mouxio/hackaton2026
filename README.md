@@ -1,5 +1,9 @@
 # Hackathon TransDev
 
+Projet du Hackathon Innovation & Sécurité de Transdev Le Havre (réseau LiA) et de l'École 42 Le Havre (7–11 décembre 2026) : une application de santé et de sécurité au travail pour les conducteurs ([sujet et attendus](docs/vision.md)).
+
+**Lots traités** : TODO avant le gel des dépôts (vendredi 11 décembre, 08h30) ; le sujet exige ici la présentation, les lots traités, les choix techniques et la procédure de lancement.
+
 Application mobile livrée sous deux formes à partir d'une seule base de code React Native (Expo) :
 
 | Livrable          | Cible                                 | Installation                                                                                                      |
