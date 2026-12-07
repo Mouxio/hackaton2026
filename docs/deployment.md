@@ -4,10 +4,10 @@
 
 ## Pipelines
 
-| Workflow      | Déclencheur                                                  | Étapes                                                                                                                                        | Sortie                                         |
-| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : lint (code + contrats) + types + tests + build web + validation des Workers · APK de test (Expo prebuild + Gradle, arm64) | Artefacts `web-app`, `app-test-apk` (14 j)     |
-| `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, Expo prebuild, APK + AAB release signés, vérification `apksigner`                                   | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
+| Workflow      | Déclencheur                                                  | Étapes                                                                                                                                                                            | Sortie                                         |
+| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `ci.yml`      | PR, push `main` ; ignoré si seuls `docs/` ou `*.md` changent | 2 jobs parallèles : versions alignées sur le SDK Expo + lint (code + contrats) + types + tests + build web + validation des Workers · APK de test (Expo prebuild + Gradle, arm64) | Artefacts `web-app`, `app-test-apk` (14 j)     |
+| `release.yml` | tag `vX.Y.Z`                                                 | contrôle tag = `package.json`, build web, Expo prebuild, APK + AAB release signés, vérification `apksigner`                                                                       | Release GitHub avec `.apk`, `.aab`, `-web.zip` |
 
 ## Publier une version
 

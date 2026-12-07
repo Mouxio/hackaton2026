@@ -8,6 +8,7 @@ POC : la CI reste légère (quelques minutes) et ne bloque que sur ce qui casse 
 
 | Niveau        | Outil                       | Où                                                            | Lancé par                                                                     |
 | ------------- | --------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Versions Expo | `expo install --check`      | `apps/app/package.json`                                       | CI (`npx expo install --check` dans `apps/app`)                               |
 | Lint + types  | ESLint, TypeScript          | tout le code TypeScript                                       | `npm run lint`, `npm run typecheck`, CI                                       |
 | Contrats      | Redocly ; types générés     | `contracts/*.openapi.yaml`                                    | `npm run lint` ; `npm run typecheck` casse si le code ne suit plus le contrat |
 | Unitaires     | Vitest                      | `apps/app/src`, `gateway/src`, `services/*/src` (`*.test.ts`) | `npm test`, CI                                                                |

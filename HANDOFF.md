@@ -6,7 +6,7 @@
 
 ## En cours
 
-- @Mouxio et @Victor-Le-Roux ont accès au dépôt ; @Cyl-at-42 est invité (écriture), invitation à accepter. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
+- @Victor-Le-Roux a accès au dépôt ; @Mouxio et @Cyl-at-42 sont invités (écriture), invitations à accepter. Ensuite : attribuer les zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
 - À faire confirmer par Robin : `🟡 D-21` (découpage en services).
 - À trancher avec l'équipe : composants et styles `❓ D-27` ; sources de données `❓ D-25` (à définir).
 - `✅ D-35` : Cloudflare Containers exige le plan Workers Paid (5 $/mois) ; vérifier le plan du compte avant le premier service hors TypeScript, sinon Fly.io.

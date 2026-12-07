@@ -40,4 +40,4 @@
 
 ## Versions
 
-Node 24 (`.nvmrc`), JDK 21 (Android), Expo SDK 58 (React Native 0.88, React 19.3) ; minSdk et targetSdk sont ceux du SDK Expo. Les dépendances sont mises à jour par Dependabot ; les paquets Expo et React Native se montent ensemble (`npx expo install --fix` dans `apps/app`).
+Node 24 (`.nvmrc`), JDK 21 (Android), Expo SDK 58 (React Native 0.88, React 19.3) ; minSdk et targetSdk sont ceux du SDK Expo. Les dépendances sont mises à jour par Dependabot, sauf celles dont le SDK Expo fixe la version (react, react-dom, react-native, react-native-screens, react-native-safe-area-context, react-native-web) : elles changent avec le SDK, par `npx expo install --fix` dans `apps/app`. La CI échoue si une version sort de celles du SDK (`npx expo install --check`).
