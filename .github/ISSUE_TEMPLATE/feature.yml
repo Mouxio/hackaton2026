@@ -1,0 +1,31 @@
+name: Fonctionnalité
+description: Proposer ou découper une fonctionnalité
+labels: ['type:feature']
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Récit utilisateur
+      placeholder: En tant que …, je veux … afin de …
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      placeholder: '- [ ] …'
+    validations:
+      required: true
+  - type: checkboxes
+    id: targets
+    attributes:
+      label: Cibles
+      options:
+        - label: APK Android
+        - label: Web app Android
+        - label: Web app iOS
+  - type: input
+    id: doc
+    attributes:
+      label: Fiche fonctionnalité
+      placeholder: docs/features/F-xxx-nom.md

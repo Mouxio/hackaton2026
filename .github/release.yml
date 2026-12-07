@@ -1,0 +1,13 @@
+# Catégories des notes de release générées automatiquement.
+changelog:
+  exclude:
+    authors: [dependabot]
+  categories:
+    - title: Fonctionnalités
+      labels: ['type:feature']
+    - title: Corrections
+      labels: ['type:bug']
+    - title: Documentation
+      labels: ['type:docs']
+    - title: Autres changements
+      labels: ['*']

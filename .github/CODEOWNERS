@@ -1,0 +1,6 @@
+# Relecteurs demandés automatiquement sur chaque PR, par zone.
+# Remplacer/compléter avec les identifiants GitHub de l'équipe (voir docs/team.md).
+*                   @R-luiz
+/.github/           @R-luiz
+/android/           @R-luiz
+/docs/              @R-luiz

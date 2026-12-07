@@ -1,0 +1,43 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import pkg from './package.json' with { type: 'json' };
+
+export default defineConfig({
+  // GitHub Pages sert le site sous /<repo>/ ; l'APK et le dev local sous /.
+  base: process.env.BASE_PATH ?? '/',
+  define: {
+    __APP_VERSION__: JSON.stringify(process.env.APP_VERSION ?? pkg.version),
+  },
+  plugins: [
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: false,
+      pwaAssets: {
+        image: 'public/icon.svg',
+        preset: 'minimal-2023',
+        includeHtmlHeadLinks: true,
+        overrideManifestIcons: true,
+      },
+      manifest: {
+        id: './',
+        name: 'Hackathon TransDev',
+        short_name: 'TransDev',
+        description: 'Application mobile Hackathon TransDev',
+        lang: 'fr',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        theme_color: '#0b5394',
+        background_color: '#0b5394',
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+      },
+    }),
+  ],
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
+});
