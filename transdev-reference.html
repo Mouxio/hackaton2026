@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transdev — Prototype de référence</title>
+<style>
+:root{--red:#c91b3a;--green:#26866b;--bg:#f5f5f3;--white:#fff;--text:#222;--muted:#777;--soft-green:#e8efeb;--radius:14px;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#e5e5e5}*{box-sizing:border-box}body{margin:0;display:flex;justify-content:center;min-height:100dvh;padding:24px 12px}button{font:inherit;cursor:pointer;border:0;text-align:left;background:none;color:inherit}button:focus-visible{outline:2px solid var(--red);outline-offset:3px}.phone{width:326px;max-width:100%;border:7px solid #242424;border-radius:32px;overflow:hidden;background:var(--bg);align-self:flex-start;display:flex;flex-direction:column;min-height:620px;box-shadow:0 12px 40px #0001}.status,.header{display:flex;align-items:center;justify-content:space-between;background:white;padding:12px}.status{font-size:11px;padding-bottom:5px}.status-icons{display:flex;gap:5px}.header{padding-top:10px;padding-bottom:13px}.wordmark{font-size:25px;font-weight:800;letter-spacing:-1px;color:#d11939}.icon{width:22px;height:22px;flex-shrink:0;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.small{width:14px;height:14px}.large{width:27px;height:27px}main{padding:12px;min-height:440px;flex:1;display:flex;flex-direction:column;gap:12px}h1,h2,p{margin:0}h1{font-size:25px;line-height:1.18;letter-spacing:-.65px}h2{font-size:16px;line-height:1.3}p{font-size:13px;line-height:1.45}.muted{color:var(--muted);font-size:11px;line-height:1.4}.intro{display:grid;gap:5px}.intro p{color:#555}.hero{background:var(--red);color:white;border-radius:18px;padding:17px 16px;display:flex;align-items:center;gap:12px;width:100%}.hero-content{display:grid;gap:8px;flex:1}.hero h2{font-size:18px}.hero p{font-size:13px}.section-title{display:flex;justify-content:space-between;align-items:center}.link{color:var(--red);font-size:11px;padding:4px 0}.card{background:white;border-radius:var(--radius);padding:12px;width:100%;display:grid;gap:8px}.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.stack{display:grid;gap:4px}.green{color:var(--green)}.red{color:var(--red)}.gray{color:#888}.card strong{font-size:13px}.safety{background:var(--soft-green);color:#213e32;gap:9px}.safety .eyebrow{font-size:11px;font-weight:600;color:var(--green)}.safety button{color:var(--green);font-size:13px;padding:0}.tile{background:var(--soft-green);color:var(--green);border-radius:8px;padding:11px}.category{border:1px solid white;min-height:48px}.category.selected{background:#fbe4e9;border-color:var(--red)}.category .grow{font-size:13px}.badge{width:max-content;border-radius:5px;font-size:11px;padding:3px 7px;background:#e8efeb;color:var(--green)}.badge.pending{background:#fff0d6;color:#985900}.timeline{display:grid;gap:13px}.timeline .icon{width:19px;height:19px}.nav{background:white;display:flex;justify-content:space-around;padding:12px 7px 7px;gap:4px;border-top:1px solid #eee}.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#777;font-size:10px;padding:2px}.nav button.active{color:var(--red)}.nav .icon{width:24px;height:24px}.home-indicator{background:white;display:flex;justify-content:center;padding:8px}.home-indicator span{width:85px;height:4px;border-radius:10px;background:#222}.hidden{display:none!important}@media(max-width:480px){body{padding:0;background:var(--bg)}.phone{width:100%;max-width:480px;border:0;border-radius:0;min-height:100dvh;box-shadow:none}.status,.home-indicator{display:none}main{padding:16px}.nav{position:sticky;bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<!-- Référence autonome : aucun paquet, aucun serveur, aucune ressource distante. Le mot-symbole est un substitut au logo officiel. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 22 3-2c4-3 6-7 6-11V5l-9-3-9 3v4c0 5 3 10 9 13z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="message" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM12 6v8M8 10h8"/></symbol>
+<symbol id="clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h6"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M6 16a4 4 0 1 1 0-8 6 6 0 0 1 11-2 5 5 0 0 1 1 10M8 19v.1m4-2v.1m4 2v.1M12 22v.1"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10z"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="m12 22 3-2c4-3 6-7 6-11V5l-9-3-9 3v4c0 5 3 10 9 13zM12 8v5m0 3v.1"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M4 12h16M8 20v2m8-2v2M8 16h.1m8 0h.1"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><path d="M4 22V3h16v19M2 22h20M8 7h1m6 0h1M8 11h1m6 0h1M8 15h1m6 0h1M10 22v-4h4v4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM9 21h6"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.1"/></symbol>
+<symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="6" width="19" height="12" rx="2"/><path d="M23 10v4M5 9h13v6H5z"/></symbol>
+</svg>
+<div class="phone">
+<div class="status"><span>08:42</span><span class="status-icons"><svg class="icon small"><use href="#wifi"/></svg><svg class="icon small"><use href="#battery"/></svg></span></div>
+<header class="header"><span class="wordmark">transdev</span><svg class="icon" aria-label="Notifications"><use href="#bell"/></svg></header>
+<main id="content"></main>
+<nav class="nav" aria-label="Navigation principale"></nav><div class="home-indicator"><span></span></div>
+</div>
+<script>
+const icon=(name,cls='')=>`<svg aria-hidden="true" class="icon ${cls}"><use href="#${name}"/></svg>`;
+const tabs=[['Accueil','house'],['Prévention','shield'],['Signaler','plus'],['Suivi','clipboard']];
+let tab=0,selected=-1;
+const content=document.querySelector('#content'),nav=document.querySelector('.nav');
+function go(n){tab=n;selected=-1;render()}
+function render(){
+nav.innerHTML=tabs.map(([label,i],n)=>`<button class="${tab===n?'active':''}" ${tab===n?'aria-current="page"':''} onclick="go(${n})">${icon(i)}${label}</button>`).join('');
+if(tab===0)content.innerHTML=`<div class="intro"><span class="muted">LUNDI 7 DÉCEMBRE</span><h1>Bonjour, Thomas.</h1><p>Ensemble, améliorons notre quotidien.</p></div>
+<button class="hero" onclick="go(2)"><span class="hero-content">${icon('message','large')}<h2>Une difficulté sur le terrain ?</h2><p>Faites-nous en part.</p></span>${icon('arrow','large')}</button>
+<div class="section-title"><h2>Vos remontées</h2><button class="link" onclick="go(3)">Tout voir</button></div>
+<button class="card row" onclick="go(3)">${icon('check','green large')}<span class="grow stack"><strong>Éclairage du dépôt</strong><span class="muted green" style="color:var(--green)">Résolu · Intervention terminée</span></span>${icon('chevron','gray')}</button>
+<section class="card safety"><div class="row green">${icon('shield')}<span class="eyebrow">LE RÉFLEXE SÉCU</span></div><h2>Vigilance : chaussées glissantes</h2><button onclick="go(1)">Consulter les conseils →</button></section>`;
+if(tab===1)content.innerHTML=`<h1>Prévention</h1><p style="color:#666">Les bons réflexes du quotidien.</p>`+[['Chaussées glissantes','Conduite hivernale','snow'],['Prévenir les agressions','Sécurité des conducteurs','shield'],['Fatigue et vigilance','Santé au travail','moon']].map(([t,s,i])=>`<div class="card row"><span class="tile">${icon(i,'large')}</span><span class="grow stack"><strong>${t}</strong><span class="muted">${s}</span></span></div>`).join('');
+if(tab===2)content.innerHTML=`<h1>Faire une remontée</h1><p style="color:#666">Quel problème rencontrez-vous ?</p>`+[['Risque de sécurité','alert'],['Matériel et véhicule','bus'],['Infrastructure','building'],['Organisation du travail','users'],["Suggestion d'amélioration",'bulb']].map(([t,i],n)=>`<button class="card row category ${selected===n?'selected':''}" aria-pressed="${selected===n}" onclick="selected=${n};render()">${icon(i,'red')}<span class="grow">${t}</span>${icon(selected===n?'check':'chevron','gray')}</button>`).join('')+`<span class="muted">Sélection de catégorie, pour illustration.</span>`;
+if(tab===3)content.innerHTML=`<h1>Mes remontées</h1><p style="color:#666">Suivez les réponses apportées à vos signalements.</p><section class="card" style="gap:12px"><span class="badge">Résolu</span><h2>Éclairage du dépôt</h2><div class="timeline">${[['Signalement transmis','2 décembre'],['Service technique informé','3 décembre'],['Intervention planifiée','4 décembre'],['Éclairage réparé','7 décembre']].map(([t,d])=>`<div class="row">${icon('check','green')}<span class="grow stack"><p>${t}</p><span class="muted">${d}</span></span></div>`).join('')}</div></section><section class="card"><span class="badge pending">En cours</span><strong>Visibilité à l'arrêt République</strong><span class="muted">Service exploitation saisi.</span></section>`;
+}
+render();
+</script>
+</body></html>
