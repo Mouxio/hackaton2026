@@ -26,7 +26,26 @@ import triangle_alert from '../../assets/icons/triangle-alert.png';
 import clipboard_check from '../../assets/icons/clipboard-check.png';
 import home_filled from '../../assets/icons/home-filled.png';
 
+import nurse from '../../assets/icons/nurse.png';
+import brain from '../../assets/icons/brain.png';
+import stretch from '../../assets/icons/stretch.png';
+import eye_off from '../../assets/icons/eye-off.png';
+import person from '../../assets/icons/person.png';
+import more from '../../assets/icons/more.png';
+import send from '../../assets/icons/send.png';
+import heart_pulse from '../../assets/icons/heart-pulse.png';
+import chat from '../../assets/icons/chat.png';
+
 const icons = {
+  nurse: nurse,
+  brain: brain,
+  stretch: stretch,
+  'eye-off': eye_off,
+  person: person,
+  more: more,
+  send: send,
+  'heart-pulse': heart_pulse,
+  chat: chat,
   'assistant-bubble': assistant_bubble,
   settings: settings,
   'triangle-alert': triangle_alert,

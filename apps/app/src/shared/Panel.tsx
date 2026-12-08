@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type TextStyle,
+} from 'react-native';
 import { Copy, colors, ui } from './ui';
 
 export function Panel({
   title,
+  headingStyle,
   children,
   onClose,
 }: {
   title: string;
+  headingStyle?: StyleProp<TextStyle>;
   children: ReactNode;
   onClose: () => void;
 }) {
@@ -16,7 +26,7 @@ export function Panel({
       <View style={styles.backdrop}>
         <View accessibilityViewIsModal style={styles.panel}>
           <View style={styles.header}>
-            <Copy role="heading" aria-level={2} style={[ui.heading, ui.grow]}>
+            <Copy role="heading" aria-level={2} style={[ui.heading, ui.grow, headingStyle]}>
               {title}
             </Copy>
             <Pressable

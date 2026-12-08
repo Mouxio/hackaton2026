@@ -1,5 +1,5 @@
-import { View } from 'react-native';
-import { Copy } from '../../shared/ui';
+import { Pressable, View } from 'react-native';
+import { Copy, ui } from '../../shared/ui';
 import { PublicationItem } from '../publications/PublicationItem';
 import type { Publication, PublicationSource } from '../publications/types';
 import { homeMetrics as metrics, homeStyles as styles } from './homeStyles';
@@ -9,10 +9,11 @@ type Props = {
   status: PublicationSource['status'];
   width: number;
   compact: boolean;
+  onViewAll: () => void;
   onSelect: (id: string) => void;
 };
 
-export function NewsSection({ items, status, width, compact, onSelect }: Props) {
+export function NewsSection({ items, status, width, compact, onSelect, onViewAll }: Props) {
   const imageWidth = (width - metrics.gutter * 2) * metrics.imageWidthFraction;
   const emptyMessage = {
     loading: 'Chargement des actualités…',
@@ -22,9 +23,14 @@ export function NewsSection({ items, status, width, compact, onSelect }: Props) 
 
   return (
     <View style={[styles.news, compact && styles.newsCompact]}>
-      <Copy role="heading" aria-level={2} style={styles.sectionTitle}>
-        Actualités
-      </Copy>
+      <View style={[ui.row, ui.between]}>
+        <Copy role="heading" aria-level={2} style={styles.sectionTitle}>
+          Actualités
+        </Copy>
+        <Pressable accessibilityRole="button" onPress={onViewAll} style={ui.button}>
+          <Copy style={[ui.link, ui.bold]}>Toutes les actualités</Copy>
+        </Pressable>
+      </View>
       <View style={styles.newsList}>
         {items.map((item, index) => (
           <PublicationItem

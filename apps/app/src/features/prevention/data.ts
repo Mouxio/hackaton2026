@@ -53,3 +53,68 @@ export const healthReminders: { title: string; description: string; icon: IconNa
     icon: 'moon',
   },
 ];
+
+export const depotTip = {
+  id: 'depot',
+  category: 'Sécurité au dépôt',
+  title: 'Vigilance au dépôt',
+  icon: 'shield-check',
+  description: 'Gardons les voies de circulation dégagées.',
+} as const;
+
+export type PreventionResource = {
+  id: string;
+  title: string;
+  icon: IconName;
+  details: readonly { title: string; description: string }[];
+};
+
+export type ResourceGroup = {
+  title: string;
+  resources: readonly PreventionResource[];
+};
+
+// Les compléments de prévention doivent être validés par les personnes compétentes.
+export const resourceGroups: readonly ResourceGroup[] = [
+  {
+    title: 'Santé et bien-être',
+    resources: [
+      {
+        id: 'fatigue',
+        title: 'Fatigue et sommeil',
+        icon: 'moon',
+        details: [tips[2], healthReminders[2]],
+      },
+      {
+        id: 'stress',
+        title: 'Stress et santé mentale',
+        icon: 'brain',
+        details: [
+          {
+            title: 'En parler',
+            description:
+              'Si une situation au travail vous pèse, rapprochez-vous du service de santé au travail ou d’une personne de confiance.',
+          },
+        ],
+      },
+      {
+        id: 'postures',
+        title: 'Postures et gestes',
+        icon: 'stretch',
+        details: [healthReminders[0], healthReminders[1]],
+      },
+    ],
+  },
+  {
+    title: 'Sécurité au travail',
+    resources: [
+      {
+        id: 'aggression',
+        title: 'Prévention des agressions',
+        icon: 'shield-alert',
+        details: [tips[1]],
+      },
+      { id: 'depot', title: 'Sécurité au dépôt', icon: 'bus-front', details: [depotTip, tips[0]] },
+    ],
+  },
+];
