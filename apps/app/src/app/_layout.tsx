@@ -9,7 +9,7 @@ import { useInstallation } from '../features/hello/Diagnostics';
 import { NurseConversationProvider } from '../features/nurse/NurseConversationProvider';
 import { notifications } from '../features/reports/data';
 import { Panel } from '../shared/Panel';
-import { ReportProvider } from '../features/reports/ReportState';
+import { LocalReportProvider } from '../features/reports/ReportState';
 import { LocalPublicationProvider } from '../features/publications/PublicationState';
 import { VoteProvider } from '../features/publications/VoteState';
 import { Icon, type IconName } from '../shared/Icon';
@@ -41,7 +41,7 @@ export default function RootLayout() {
         style={styles.shell}
         onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
       >
-        <ReportProvider>
+        <LocalReportProvider>
           <LocalPublicationProvider>
             <VoteProvider>
               <NurseConversationProvider>
@@ -116,7 +116,10 @@ export default function RootLayout() {
                     onClose={() => setHeaderPanel(undefined)}
                     onReport={(id) => {
                       setHeaderPanel(undefined);
-                      router.navigate({ pathname: '/tracking', params: { reportId: id } });
+                      router.navigate({
+                        pathname: '/tracking',
+                        params: { reportId: id, focusRequest: String(Date.now()) },
+                      });
                     }}
                   />
                 )}
@@ -128,7 +131,7 @@ export default function RootLayout() {
               </NurseConversationProvider>
             </VoteProvider>
           </LocalPublicationProvider>
-        </ReportProvider>
+        </LocalReportProvider>
       </View>
     </SafeAreaView>
   );

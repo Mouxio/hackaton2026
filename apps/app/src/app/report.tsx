@@ -1,1 +1,1 @@
-export { ReportForm as default } from '../features/reports/ReportForm';
+export { ReportScreen as default } from '../features/reports/ReportScreen';

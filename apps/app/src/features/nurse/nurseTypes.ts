@@ -1,4 +1,5 @@
-export type PrivacyMode = 'anonymous' | 'identified';
+import type { PrivacyMode } from '../../shared/privacy';
+export type { PrivacyMode } from '../../shared/privacy';
 
 export type MessagingCapabilities = {
   available: boolean;

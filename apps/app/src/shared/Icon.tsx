@@ -36,7 +36,10 @@ import send from '../../assets/icons/send.png';
 import heart_pulse from '../../assets/icons/heart-pulse.png';
 import chat from '../../assets/icons/chat.png';
 
+import collision from '../../assets/icons/collision.png';
+
 const icons = {
+  collision,
   nurse: nurse,
   brain: brain,
   stretch: stretch,
