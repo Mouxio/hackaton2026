@@ -1,23 +1,56 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Icon } from '../../shared/Icon';
 import { colors, Copy, Page, PageHeading, ui } from '../../shared/ui';
 import { ReportCard } from './ReportCard';
 import { useReports } from './ReportState';
 
 export function Tracking({ reportId, confirmation }: { reportId?: string; confirmation: boolean }) {
-  const { reports } = useReports();
+  const source = useReports();
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const positioned = useRef(false);
+  const { reports, status } = source;
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState(false);
   const [expandedId, setExpandedId] = useState(
     reportId ?? reports.find((report) => report.status === 'resolved')?.id,
   );
 
+  async function refresh() {
+    if (refreshing) return;
+    setRefreshing(true);
+    setError(false);
+    try {
+      await source.refresh();
+    } catch {
+      setError(true);
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
   return (
-    <Page>
+    <Page scrollRef={scroll}>
       <PageHeading
         title="Mes remontées"
         intro="Suivez les réponses apportées à vos signalements."
       />
-      {confirmation && reports.some((report) => report.id === reportId) && (
+      {status === 'loading' && (
+        <Copy accessibilityLiveRegion="polite">Chargement des remontées…</Copy>
+      )}
+      {(status === 'error' || error) && <Copy role="alert">Impossible d’actualiser le suivi.</Copy>}
+      {!source.simulated && (
+        <Pressable
+          accessibilityRole="button"
+          disabled={refreshing}
+          onPress={refresh}
+          style={ui.button}
+        >
+          <Copy style={ui.link}>{refreshing ? 'Actualisation…' : 'Actualiser le suivi'}</Copy>
+        </Pressable>
+      )}
+      {status === 'ready' && !reports.length && <Copy>Aucune remontée.</Copy>}
+      {confirmation && reportId && source.get(reportId)?.simulated && (
         <View style={[ui.row, styles.confirmation]}>
           <Icon name="circle-check" size={21} color={colors.ok} />
           <Copy style={[ui.grow, styles.message]} accessibilityLiveRegion="polite">
@@ -26,12 +59,27 @@ export function Tracking({ reportId, confirmation }: { reportId?: string; confir
         </View>
       )}
       {reports.map((report) => (
-        <ReportCard
+        <View
           key={report.id}
-          report={report}
-          expanded={report.id === expandedId}
-          onSelect={() => setExpandedId(expandedId === report.id ? undefined : report.id)}
-        />
+          onLayout={
+            report.id === reportId
+              ? ({ nativeEvent }) => {
+                  if (positioned.current) return;
+                  positioned.current = true;
+                  const y = nativeEvent.layout.y;
+                  requestAnimationFrame(() =>
+                    scroll.current?.scrollTo({ y: Math.max(0, y - 12), animated: false }),
+                  );
+                }
+              : undefined
+          }
+        >
+          <ReportCard
+            report={report}
+            expanded={report.id === expandedId}
+            onSelect={() => setExpandedId(expandedId === report.id ? undefined : report.id)}
+          />
+        </View>
       ))}
     </Page>
   );

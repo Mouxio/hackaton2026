@@ -1,27 +1,4 @@
-export type Category = {
-  id: 'safety' | 'vehicle' | 'infrastructure' | 'work' | 'idea';
-  label: string;
-  service: string;
-};
-export type ReportStatus = 'received' | 'progress' | 'resolved';
-export type TimelineEntry = { title: string; date: string; description?: string };
-export type Report = {
-  id: string;
-  category: Category['id'];
-  title: string;
-  description: string;
-  status: ReportStatus;
-  service: string;
-  timeline: TimelineEntry[];
-};
-
-export const categories: Category[] = [
-  { id: 'safety', label: 'Risque de sécurité', service: 'Prévention & sécurité' },
-  { id: 'vehicle', label: 'Matériel et véhicule', service: 'Maintenance' },
-  { id: 'infrastructure', label: 'Infrastructure', service: 'Service technique' },
-  { id: 'work', label: 'Organisation du travail', service: 'Exploitation' },
-  { id: 'idea', label: 'Suggestion d’amélioration', service: 'Exploitation' },
-];
+import type { Report } from './reportTypes';
 
 export const statuses = {
   received: 'Reçu',

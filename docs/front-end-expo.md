@@ -64,3 +64,5 @@ git diff --stat origin/main...HEAD
 ```
 
 Cette branche part du `main` collectif. La référence visuelle est `origin/front-end` au commit `1dba82c`. La recette locale reprend `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`, puis le parcours Accueil → Signaler → Suivi, l’ouverture d’un conseil et le soutien d’une actualité depuis les deux écrans. Voir [CONTRIBUTING.md](../CONTRIBUTING.md) pour la revue et l’intégration.
+
+Le formulaire Signaler et son fournisseur sont décrits dans le [guide de raccordement des signalements](report-integration.md).

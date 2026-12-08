@@ -1,5 +1,5 @@
 import { useIsFocused } from 'expo-router';
-import type { PropsWithChildren } from 'react';
+import type { ComponentRef, PropsWithChildren, Ref } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type TextProps } from 'react-native';
 
 export const colors = {
@@ -44,10 +44,14 @@ export function Copy({ style, ...props }: TextProps) {
   return <Text {...props} style={[ui.text, style]} />;
 }
 
-export function Page({ children }: PropsWithChildren) {
+export function Page({
+  children,
+  scrollRef,
+}: PropsWithChildren<{ scrollRef?: Ref<ComponentRef<typeof ScrollView>> }>) {
   const focused = useIsFocused();
   return (
     <ScrollView
+      ref={scrollRef}
       aria-hidden={!focused}
       accessibilityElementsHidden={!focused}
       importantForAccessibility={focused ? 'auto' : 'no-hide-descendants'}
