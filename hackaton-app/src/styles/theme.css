@@ -1,0 +1,43 @@
+@font-face {
+  font-family: "Verdana locale";
+  src: url("../assets/fonts/VERDANAI.TTF") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --color-brand: #ff0000;
+  --color-action: #920024;
+  --color-text: #1e1e1e;
+  --color-muted: #595959;
+  --color-surface: #fff;
+  --color-background: #f3f3f3;
+  --color-border: #d6d6d6;
+  --color-desktop: #e5e5e5;
+  --color-blue: #0077a3;
+  --color-safety: #175c49;
+  --color-safety-bg: #e8efeb;
+  --color-progress: #805000;
+  --color-progress-bg: #fff0d6;
+  --color-received: #005675;
+  --color-received-bg: #e4f2f7;
+
+  --font-main: Verdana, Geneva, sans-serif;
+  --font-note: "Verdana locale", var(--font-main);
+  --size-small: 0.6875rem;
+  --size-body: 0.8125rem;
+  --size-heading: 1rem;
+  --size-hero: 1.125rem;
+  --size-title: 1.5625rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --radius: 0px;
+  --shadow: 0 12px 40px rgb(0 0 0 / 7%);
+  --transition: 150ms;
+  --tap-size: 44px;
+  --app-width: 480px;
+  --nav-height: 65px;
+}
