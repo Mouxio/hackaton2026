@@ -1,16 +1,10 @@
-import { healthReminders, tips } from '../prevention/data';
+import { depotTip, healthReminders, tips } from '../prevention/data';
 import type { PreventionItem, PreventionSource } from './homeTypes';
 
 const reminders = healthReminders[1];
 
 const homePrevention: readonly PreventionItem[] = [
-  {
-    id: 'depot',
-    category: 'Sécurité au dépôt',
-    title: 'Vigilance au dépôt',
-    icon: 'shield-check',
-    description: 'Gardons les voies de circulation dégagées.',
-  },
+  depotTip,
   { ...tips[0], summary: 'Anticipez les freinages et augmentez vos distances.' },
   {
     ...reminders,

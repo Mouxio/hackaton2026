@@ -1,8 +1,14 @@
-import { Tabs, usePathname } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Header } from '../features/home/Header';
+import { AppHeader } from '../features/shell/AppHeader';
+import { AppSettings } from '../features/shell/AppSettings';
+import { useInstallation } from '../features/hello/Diagnostics';
+import { NurseConversationProvider } from '../features/nurse/NurseConversationProvider';
+import { notifications } from '../features/reports/data';
+import { Panel } from '../shared/Panel';
 import { ReportProvider } from '../features/reports/ReportState';
 import { LocalPublicationProvider } from '../features/publications/PublicationState';
 import { VoteProvider } from '../features/publications/VoteState';
@@ -17,7 +23,11 @@ const tabs: Record<string, { title: string; icon: IconName }> = {
 };
 
 export default function RootLayout() {
-  const pathname = usePathname();
+  const router = useRouter();
+  const installation = useInstallation();
+  const [headerPanel, setHeaderPanel] = useState<'settings' | 'assistant'>();
+  const [unread, setUnread] = useState(notifications.length > 0);
+  const [height, setHeight] = useState(0);
   const { width } = useWindowDimensions();
   const desktop = Platform.OS === 'web' && width > 480;
 
@@ -27,63 +37,95 @@ export default function RootLayout() {
       edges={['top', 'bottom', 'left', 'right']}
     >
       <StatusBar style="dark" />
-      <View style={styles.shell}>
+      <View
+        style={styles.shell}
+        onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
+      >
         <ReportProvider>
           <LocalPublicationProvider>
             <VoteProvider>
-              <View style={pathname === '/' && styles.hidden}>
-                <Header />
-              </View>
-              <Tabs
-                screenOptions={{
-                  headerShown: false,
-                  sceneStyle: { backgroundColor: colors.background },
-                }}
-                tabBar={({ state, emitter, navigateToTab }) => (
-                  <View
-                    style={styles.nav}
-                    accessibilityRole="tablist"
-                    accessibilityLabel="Navigation principale"
-                  >
-                    {state.routes.map((route, index) => {
-                      const tab = tabs[route.name];
-                      if (!tab) return null;
-                      const selected = index === state.index;
-                      return (
-                        <Pressable
-                          key={route.key}
-                          accessibilityRole="tab"
-                          aria-selected={selected}
-                          style={({ pressed }) => [styles.tab, pressed && ui.pressed]}
-                          onPress={() => {
-                            const event = emitter.emit({
-                              type: 'tabPress',
-                              target: route.key,
-                              canPreventDefault: true,
-                            });
-                            if (!selected && !event.defaultPrevented) navigateToTab(route.key);
-                          }}
-                        >
-                          {selected && <View style={styles.indicator} />}
-                          <Icon
-                            name={selected && route.name === 'index' ? 'home-filled' : tab.icon}
-                            size={27}
-                            color={selected ? colors.brand : colors.text}
-                          />
-                          <Copy style={[styles.tabLabel, selected && styles.selectedLabel]}>
-                            {tab.title}
-                          </Copy>
-                        </Pressable>
-                      );
-                    })}
-                  </View>
+              <NurseConversationProvider>
+                <AppHeader
+                  compact={height < 676}
+                  unread={unread}
+                  onSettings={() => {
+                    setUnread(false);
+                    setHeaderPanel('settings');
+                  }}
+                  onAssistant={() => setHeaderPanel('assistant')}
+                />
+                <Tabs
+                  screenOptions={{
+                    headerShown: false,
+                    sceneStyle: { backgroundColor: colors.background },
+                  }}
+                  tabBar={({ state, emitter, navigateToTab }) => (
+                    <View
+                      style={styles.nav}
+                      accessibilityRole="tablist"
+                      accessibilityLabel="Navigation principale"
+                    >
+                      {state.routes.map((route, index) => {
+                        const tab = tabs[route.name];
+                        if (!tab) return null;
+                        const selected =
+                          index === state.index ||
+                          (state.routes[state.index].name === 'publications' &&
+                            route.name === 'index');
+                        return (
+                          <Pressable
+                            key={route.key}
+                            accessibilityRole="tab"
+                            aria-selected={selected}
+                            style={({ pressed }) => [styles.tab, pressed && ui.pressed]}
+                            onPress={() => {
+                              const event = emitter.emit({
+                                type: 'tabPress',
+                                target: route.key,
+                                canPreventDefault: true,
+                              });
+                              if (index !== state.index && !event.defaultPrevented)
+                                navigateToTab(route.key);
+                            }}
+                          >
+                            {selected && <View style={styles.indicator} />}
+                            <Icon
+                              name={selected && route.name === 'index' ? 'home-filled' : tab.icon}
+                              size={27}
+                              color={selected ? colors.brand : colors.text}
+                            />
+                            <Copy style={[styles.tabLabel, selected && styles.selectedLabel]}>
+                              {tab.title}
+                            </Copy>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  )}
+                >
+                  <Tabs.Screen name="index" options={{ title: tabs.index.title }} />
+                  <Tabs.Screen name="prevention" options={{ title: tabs.prevention.title }} />
+                  <Tabs.Screen name="report" options={{ title: tabs.report.title }} />
+                  <Tabs.Screen name="tracking" options={{ title: tabs.tracking.title }} />
+                  <Tabs.Screen name="infirmiere" />
+                  <Tabs.Screen name="publications" />
+                </Tabs>
+                {headerPanel === 'settings' && (
+                  <AppSettings
+                    installation={installation}
+                    onClose={() => setHeaderPanel(undefined)}
+                    onReport={(id) => {
+                      setHeaderPanel(undefined);
+                      router.navigate({ pathname: '/tracking', params: { reportId: id } });
+                    }}
+                  />
                 )}
-              >
-                <Tabs.Screen name="index" options={{ title: tabs.index.title }} />
-                <Tabs.Screen name="prevention" options={{ title: tabs.prevention.title }} />
-                <Tabs.Screen name="report" options={{ title: tabs.report.title }} />
-                <Tabs.Screen name="tracking" options={{ title: tabs.tracking.title }} />
-              </Tabs>
+                {headerPanel === 'assistant' && (
+                  <Panel title="Assistant" onClose={() => setHeaderPanel(undefined)}>
+                    <Copy>L’interface de l’assistant est en préparation.</Copy>
+                  </Panel>
+                )}
+              </NurseConversationProvider>
             </VoteProvider>
           </LocalPublicationProvider>
         </ReportProvider>
@@ -102,7 +144,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     backgroundColor: colors.background,
   },
-  hidden: { display: 'none' },
   nav: {
     flexDirection: 'row',
     backgroundColor: colors.card,

@@ -5,7 +5,7 @@ import { Diagnostics, type useInstallation } from '../hello/Diagnostics';
 import { healthReminders } from '../prevention/data';
 import { notifications } from '../reports/data';
 
-export function HomeSettings({
+export function AppSettings({
   installation,
   onClose,
   onReport,
