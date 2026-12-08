@@ -31,14 +31,14 @@ export const APP_PAGES: AppPage[] = [
     route: '/',
     title: 'Accueil',
     description:
-      "Page d'accueil : accès rapide pour faire une remontée, dernière remontée et son suivi, réflexe sécurité du moment, actualités de l'équipe et, en bas de page, les informations techniques de l'app.",
+      "Page d'accueil : accès rapide pour faire une remontée, dernière remontée et son suivi, réflexe sécurité du moment, actualités de l'équipe et, en bas de page, le bouton « Installation et diagnostic ».",
     available: true,
     elements: [
       {
         id: 'install-app',
-        label: "Installer l'app",
+        label: 'Installation et diagnostic',
         description:
-          "Dans les informations techniques en bas de l'accueil : ajoute l'app à l'écran d'accueil (version web) ou explique comment le faire sur iPhone.",
+          "Bouton « Installation et diagnostic » en bas de l'accueil : l'ouvrir affiche l'installation, qui ajoute l'app à l'écran d'accueil (version web) ou explique comment le faire sur iPhone.",
       },
     ],
   },

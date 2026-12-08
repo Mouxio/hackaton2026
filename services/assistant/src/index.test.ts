@@ -58,9 +58,9 @@ describe('assistant', () => {
         completion('Ouvrez [[/#install-app]] depuis [[/]].[[/admin]][[/#nope]][[/infirmiere]]'),
     });
     expect(await (await chat(question)).json()).toEqual({
-      reply: "Ouvrez « Installer l'app » depuis « Accueil ».",
+      reply: 'Ouvrez « Installation et diagnostic » depuis « Accueil ».',
       links: [
-        { route: '/', element: 'install-app', label: "Installer l'app" },
+        { route: '/', element: 'install-app', label: 'Installation et diagnostic' },
         { route: '/', label: 'Accueil' },
       ],
     });

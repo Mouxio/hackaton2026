@@ -38,12 +38,12 @@ paths:
                 $ref: '#/components/schemas/ChatReply'
               example:
                 reply: >-
-                  Ouvrez « Installer l'app » sur la page d'accueil : le bouton ajoute l'app à
-                  l'écran d'accueil, ou explique comment faire sur iPhone.
+                  Ouvrez « Installation et diagnostic » en bas de l'accueil : l'installation ajoute
+                  l'app à l'écran d'accueil, ou explique comment faire sur iPhone.
                 links:
                   - route: /
                     element: install-app
-                    label: Installer l'app
+                    label: Installation et diagnostic
         '400':
           description: Conversation invalide.
           content:

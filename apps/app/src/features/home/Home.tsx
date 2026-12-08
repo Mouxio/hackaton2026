@@ -99,6 +99,7 @@ export function Home() {
       <Publications preview />
       <Pressable
         accessibilityRole="button"
+        nativeID="install-app"
         aria-expanded={showDiagnostics}
         style={ui.button}
         onPress={() => setShowDiagnostics(!showDiagnostics)}
