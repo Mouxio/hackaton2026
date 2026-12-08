@@ -1,87 +1,120 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Icon } from '../../shared/Icon';
-import { Card, colors, Copy, ui } from '../../shared/ui';
-import { publications, type Publication } from './data';
+import { Panel } from '../../shared/Panel';
+import { Copy, ui } from '../../shared/ui';
+import { PublicationDetail } from './PublicationDetail';
+import { PublicationForm } from './PublicationForm';
+import { PublicationItem } from './PublicationItem';
+import { usePublications } from './PublicationState';
+import { VoteButton } from './VoteButton';
 import { useVotes } from './VoteState';
-import { sortPublications, voteCount, type PublicationOrder } from './votes';
+import { sortPublications, type PublicationOrder } from './votes';
 
-export function VoteButton({ publication }: { publication: Publication }) {
-  const { votes, toggleVote } = useVotes();
-  const active = votes[publication.id] === true;
-  const count = voteCount(publication, votes);
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${active ? 'Retirer mon soutien' : 'Soutenir'} · ${publication.title} · ${count}`}
-      style={({ pressed }) => [
-        ui.row,
-        ui.button,
-        styles.vote,
-        active && styles.active,
-        pressed && ui.pressed,
-      ]}
-      onPress={() => toggleVote(publication.id)}
-    >
-      <Icon name="thumbs-up" size={17} color={colors.action} />
-      <Copy style={[ui.link, active && ui.bold]}>
-        {active ? 'Soutenu' : 'Soutenir'} · {count}
-      </Copy>
-    </Pressable>
-  );
-}
+type PanelState = { kind: 'new' } | { kind: 'detail' | 'edit'; id: string };
 
-export function Publications({ preview = false }: { preview?: boolean }) {
+export function Publications() {
+  const source = usePublications();
   const { votes } = useVotes();
   const [order, setOrder] = useState<PublicationOrder>('recent');
-  const items = sortPublications(publications, order, votes);
+  const [panel, setPanel] = useState<PanelState | null>(null);
+  const items = sortPublications(source.publications, order, votes);
+  const selected = panel && panel.kind !== 'new' ? source.get(panel.id) : undefined;
+  const close = () => setPanel(null);
+
   return (
     <View style={styles.list}>
       <Copy role="heading" aria-level={2} style={ui.heading}>
-        Actualités de démonstration
+        {source.simulated ? 'Actualités de démonstration' : 'Actualités'}
       </Copy>
-      {!preview && (
-        <View
-          style={ui.row}
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Trier les actualités"
-        >
-          <Pressable
-            accessibilityRole="radio"
-            aria-checked={order === 'recent'}
-            style={[ui.button, styles.sort]}
-            onPress={() => setOrder('recent')}
-          >
-            <Copy style={[ui.link, order === 'recent' && ui.bold]}>Plus récentes</Copy>
-          </Pressable>
-          <Pressable
-            accessibilityRole="radio"
-            aria-checked={order === 'popular'}
-            style={[ui.button, styles.sort]}
-            onPress={() => setOrder('popular')}
-          >
-            <Copy style={[ui.link, order === 'popular' && ui.bold]}>Les plus soutenues</Copy>
-          </Pressable>
-        </View>
+      {source.simulated && (
+        <Copy style={ui.muted}>
+          Les changements restent dans cette session et ne sont pas transmis au serveur.
+        </Copy>
       )}
-      {(preview ? items.slice(0, 1) : items).map((publication) => (
-        <Card title={publication.title} key={publication.id}>
-          <Copy>{publication.summary}</Copy>
-          <VoteButton publication={publication} />
-        </Card>
+      {source.canManage && (
+        <Pressable
+          accessibilityRole="button"
+          style={ui.button}
+          onPress={() => setPanel({ kind: 'new' })}
+        >
+          <Copy style={[ui.bold, ui.link]}>Créer une publication</Copy>
+        </Pressable>
+      )}
+      <View style={ui.row} accessibilityRole="radiogroup" accessibilityLabel="Trier les actualités">
+        <Pressable
+          accessibilityRole="radio"
+          aria-checked={order === 'recent'}
+          style={[ui.button, styles.sort]}
+          onPress={() => setOrder('recent')}
+        >
+          <Copy style={[ui.link, order === 'recent' && ui.bold]}>Plus récentes</Copy>
+        </Pressable>
+        <Pressable
+          accessibilityRole="radio"
+          aria-checked={order === 'popular'}
+          style={[ui.button, styles.sort]}
+          onPress={() => setOrder('popular')}
+        >
+          <Copy style={[ui.link, order === 'popular' && ui.bold]}>Les plus soutenues</Copy>
+        </Pressable>
+      </View>
+      {items.map((item) => (
+        <View key={item.id} style={ui.card}>
+          <PublicationItem
+            publication={item}
+            imageWidth={96}
+            compact
+            onPress={() => setPanel({ kind: 'detail', id: item.id })}
+          />
+          <VoteButton publication={item} />
+        </View>
       ))}
+      {items.length === 0 && (
+        <Copy accessibilityLiveRegion="polite">
+          {source.status === 'loading'
+            ? 'Chargement des publications…'
+            : source.status === 'error'
+              ? 'Les publications sont indisponibles.'
+              : 'Aucune publication.'}
+        </Copy>
+      )}
+      {panel?.kind === 'detail' && selected && (
+        <PublicationDetail
+          key={selected.id}
+          publication={selected}
+          simulated={source.simulated}
+          onClose={close}
+          onEdit={source.canManage ? () => setPanel({ kind: 'edit', id: selected.id }) : undefined}
+          onRemove={
+            source.canManage
+              ? async () => {
+                  await source.remove(selected.id);
+                  close();
+                }
+              : undefined
+          }
+        />
+      )}
+      {source.canManage && (panel?.kind === 'new' || (panel?.kind === 'edit' && selected)) && (
+        <Panel
+          title={selected ? 'Modifier la publication' : 'Créer une publication'}
+          onClose={close}
+        >
+          <PublicationForm
+            key={selected?.id ?? 'new'}
+            initial={selected}
+            simulated={source.simulated}
+            illustrations={source.illustrations}
+            onSubmit={async (fields) => {
+              if (selected) await source.update(selected.id, fields);
+              else await source.add(fields);
+              close();
+            }}
+          />
+        </Panel>
+      )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  list: { gap: 8 },
-  vote: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  active: { backgroundColor: colors.okBackground, borderColor: colors.ok },
-  sort: { paddingHorizontal: 6 },
-});
+const styles = StyleSheet.create({ list: { gap: 8 }, sort: { paddingHorizontal: 6 } });

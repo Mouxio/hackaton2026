@@ -20,7 +20,18 @@ import square_plus from '../../assets/icons/square-plus.png';
 import thumbs_up from '../../assets/icons/thumbs-up.png';
 import users from '../../assets/icons/users.png';
 
+import assistant_bubble from '../../assets/icons/assistant-bubble.png';
+import settings from '../../assets/icons/settings.png';
+import triangle_alert from '../../assets/icons/triangle-alert.png';
+import clipboard_check from '../../assets/icons/clipboard-check.png';
+import home_filled from '../../assets/icons/home-filled.png';
+
 const icons = {
+  'assistant-bubble': assistant_bubble,
+  settings: settings,
+  'triangle-alert': triangle_alert,
+  'clipboard-check': clipboard_check,
+  'home-filled': home_filled,
   'arrow-left': arrow_left,
   'arrow-right': arrow_right,
   bell: bell,
