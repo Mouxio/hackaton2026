@@ -1,6 +1,6 @@
 # Sécurité et données personnelles
 
-> Propriétaire : TODO · Dernière revue : 2026-12-07 · Statuts : [registre des décisions](decisions.md)
+> Propriétaire : TODO · Dernière revue : 2026-12-08 · Statuts : [registre des décisions](decisions.md)
 
 ## Exigences du sujet (Privacy by Design)
 
@@ -32,6 +32,15 @@ Conséquences à garder en tête :
 - Si l'accès doit être restreint plus tard : 💡 Cloudflare Access sur le sous-domaine (équipe, jury), ou 💡 un service `auth` qui émet des jetons vérifiés par le gateway.
 
 Les services Worker n'ont pas d'URL publique : seul le gateway peut les appeler (`✅ D-11`). Un service externe (`"url"`, langage libre `✅ D-33`) est joignable directement par Internet : à protéger lui-même, par exemple en exigeant un secret partagé que seul le gateway envoie.
+
+## Chatbot
+
+`✅ D-42` : les messages du chatbot partent chez NVIDIA (via OpenRouter), qui peut les réutiliser pour améliorer ses produits ; ses conditions interdisent d'y envoyer des données personnelles ou de santé.
+
+- Avertissement visible avant la saisie : ni nom, ni information de santé.
+- Prompt système : refuser ces informations et renvoyer vers l'infirmière, la psychologue du travail ou le PCC selon le cas.
+- Aucune conversation stockée côté serveur.
+- Le chatbot ne remplace ni les fiches hors ligne ni l'appel au PCC.
 
 ## Permissions demandées
 

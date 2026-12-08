@@ -11,3 +11,4 @@ Pour éviter deux ADR avec le même numéro, ouvrir la PR en brouillon dès la c
 | [0001](0001-une-base-web-deux-livrables.md) | Une base web, deux livrables (APK Capacitor + PWA)       | ♻️ Remplacée par 0002 | D-07             |
 | [0002](0002-choix-framework-front.md)       | Framework front : React Native (Expo), APK + version web | ✅ Validée            | D-22, D-39, D-08 |
 | [0003](0003-api-first-microservices.md)     | API-first et microservices                               | ✅ Validée            | D-10, D-11       |
+| [0004](0004-chatbot-nemotron-openrouter.md) | Chatbot : Nemotron 3 Ultra gratuit via OpenRouter        | ✅ Validée            | D-42             |
