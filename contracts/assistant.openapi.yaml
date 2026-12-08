@@ -1,0 +1,107 @@
+openapi: 3.1.0
+info:
+  title: assistant
+  version: 0.1.0
+  description: >-
+    Chatbot des conducteurs (✅ D-42) : Nemotron 3 Ultra via OpenRouter, secours NVIDIA build.
+    Les messages partent chez NVIDIA : ni nom, ni donnée de santé. Aucune conversation n'est
+    stockée ; l'app renvoie l'historique à chaque appel. Ne remplace jamais l'appel au PCC.
+# Aucune authentification : l'app est publique (✅ D-24). Appels limités par adresse IP.
+security: []
+servers:
+  - url: /api/assistant
+paths:
+  /chat:
+    post:
+      operationId: postChat
+      summary: Répondre au dernier message de la conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            example:
+              messages:
+                - role: user
+                  content: Un voyageur fait un malaise dans mon bus, que dois-je faire ?
+      responses:
+        '200':
+          description: Réponse de l'assistant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+              example:
+                reply: >-
+                  Arrêtez-vous dès que possible en lieu sûr, serrez le frein et mettez les feux
+                  de détresse. Alertez immédiatement le PCC, qui déclenche les secours. Ne
+                  déplacez pas la personne et restez près d'elle jusqu'à leur arrivée.
+        '400':
+          description: Conversation invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: invalid_messages
+                message: 1 à 20 messages, le dernier venant de l'utilisateur, 2000 caractères maximum chacun.
+        '429':
+          description: Trop de messages envoyés depuis cette adresse ; réessayer dans une minute.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: rate_limited
+                message: Trop de messages, réessayez dans une minute.
+        '503':
+          description: Aucun fournisseur de modèle n'a répondu (quota du jour épuisé ou panne).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: upstream_unavailable
+                message: L'assistant est indisponible pour le moment.
+components:
+  schemas:
+    ChatMessage:
+      type: object
+      required: [role, content]
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    ChatRequest:
+      type: object
+      required: [messages]
+      properties:
+        messages:
+          type: array
+          description: Conversation, du plus ancien au plus récent ; le dernier message vient de l'utilisateur.
+          minItems: 1
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+    ChatReply:
+      type: object
+      required: [reply]
+      properties:
+        reply:
+          type: string
+    Error:
+      type: object
+      description: Format d'erreur commun à tous les services.
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: Code stable, en snake_case.
+        message:
+          type: string
+          description: Explication lisible.

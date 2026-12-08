@@ -16,13 +16,14 @@ flowchart LR
 
 ## Ce qui existe
 
-| URL                           | Rôle                                                                |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `/api/health`                 | État du gateway et mode de chaque service (`worker`, `url`, `mock`) |
-| `/api/docs`                   | Documentation interactive de tous les contrats                      |
-| `/api/<service>/openapi.json` | Contrat du service                                                  |
-| `/api/<service>/<chemin>`     | Transmis au service en `/<chemin>`                                  |
-| `/api/hello/greeting?name=…`  | Service d'exemple `hello`, modèle des suivants                      |
+| URL                           | Rôle                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| `/api/health`                 | État du gateway et mode de chaque service (`worker`, `url`, `mock`)                             |
+| `/api/docs`                   | Documentation interactive de tous les contrats                                                  |
+| `/api/<service>/openapi.json` | Contrat du service                                                                              |
+| `/api/<service>/<chemin>`     | Transmis au service en `/<chemin>`                                                              |
+| `/api/hello/greeting?name=…`  | Service d'exemple `hello`, modèle des suivants                                                  |
+| `/api/assistant/chat`         | Chatbot des conducteurs (`✅ D-42`), voir [services/assistant](../services/assistant/README.md) |
 
 ## Flux
 
