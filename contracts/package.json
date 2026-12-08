@@ -2,8 +2,9 @@
   "name": "@hackathon/contracts",
   "private": true,
   "type": "module",
-  "description": "Types TypeScript g\u00e9n\u00e9r\u00e9s depuis les contrats OpenAPI (npm run gen).",
+  "description": "Types TypeScript générés depuis les contrats OpenAPI (npm run gen) et carte de l'app (app-map.ts).",
   "exports": {
+    "./app-map": "./app-map.ts",
     "./*": "./generated/*.ts"
   }
 }

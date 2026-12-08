@@ -1,8 +1,11 @@
+import { APP_PAGES } from '@hackathon/contracts/app-map';
 import type { components } from '@hackathon/contracts/assistant';
-import { PCC_FIRST, SYSTEM_PROMPT, URGENCY } from './prompt';
+import { SYSTEM_PROMPT } from './prompt';
+import { HEALTH, HEALTH_REPLY, PCC_FIRST, URGENCY, URGENCY_REPLY } from './safety';
 
 type ChatMessage = components['schemas']['ChatMessage'];
 type ChatReply = components['schemas']['ChatReply'];
+type AppLink = components['schemas']['AppLink'];
 type ApiError = components['schemas']['Error'];
 
 export interface Env {
@@ -58,6 +61,50 @@ function parseMessages(body: unknown): ChatMessage[] | null {
   );
   if (!valid || messages[messages.length - 1].role !== 'user') return null;
   return messages.map(({ role, content }: ChatMessage) => ({ role, content }));
+}
+
+/**
+ * Historique envoyé au modèle, sans les échanges de santé : un message repéré par mots-clés, ou suivi
+ * du refus fixe (repéré par le modèle), est retiré avec ce refus. Un message de santé que seul le
+ * modèle repère lui est donc envoyé une fois, jamais aux tours suivants.
+ */
+function withoutHealth(messages: ChatMessage[]): ChatMessage[] {
+  const isHealth = (i: number) =>
+    messages[i]?.role === 'user' &&
+    (HEALTH.test(messages[i].content) || messages[i + 1]?.content === HEALTH_REPLY.reply);
+  return messages.filter((m, i) =>
+    m.role === 'user' ? !isHealth(i) : m.content !== HEALTH_REPLY.reply && !isHealth(i - 1),
+  );
+}
+
+const LINK = /\[\[([^\]\s]+)\]\]/g;
+
+/**
+ * Remplace les liens [[/route#element]] écrits par le modèle par des liens de la carte de l'app ;
+ * un lien hors carte, ou vers une page pas encore disponible, est retiré.
+ */
+function extractLinks(text: string): ChatReply {
+  const links: AppLink[] = [];
+  const reply = text.replace(LINK, (_, target: string) => {
+    const [route, element] = target.split('#');
+    const page = APP_PAGES.find((p) => p.route === route && p.available);
+    const found = element ? page?.elements.find((e) => e.id === element) : undefined;
+    if (page && (!element || found)) {
+      const label = found?.label ?? page.title;
+      if (!links.some((l) => l.route === route && l.element === element)) {
+        links.push(element ? { route, element, label } : { route, label });
+      }
+      return `« ${label} »`;
+    }
+    return '';
+  });
+  return {
+    reply: reply
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/ +([.,])/g, '$1')
+      .trim(),
+    links,
+  };
 }
 
 /** Réponse du fournisseur, ou null s'il échoue (erreur, quota, délai, réponse vide). */
@@ -121,13 +168,19 @@ export default {
       );
     }
 
-    const urgent = messages.some((m) => m.role === 'user' && URGENCY.test(m.content));
+    const last = messages[messages.length - 1].content;
+    if (URGENCY.test(last)) return json<ChatReply>(URGENCY_REPLY);
+    if (HEALTH.test(last)) return json<ChatReply>(HEALTH_REPLY);
+
+    const forwarded = withoutHealth(messages);
+    const urgent = forwarded.some((m) => m.role === 'user' && URGENCY.test(m.content));
     for (const provider of PROVIDERS) {
-      const reply = await complete(provider, env, messages);
-      if (!reply) continue;
-      return json<ChatReply>({
-        reply: urgent && !/\bPCC\b/.test(reply) ? `${PCC_FIRST}\n\n${reply}` : reply,
-      });
+      const text = await complete(provider, env, forwarded);
+      if (!text) continue;
+      if (text.includes('[[sante]]')) return json<ChatReply>(HEALTH_REPLY);
+      const answer = extractLinks(text);
+      if (urgent && !/\bPCC\b/.test(answer.reply)) answer.reply = `${PCC_FIRST}\n\n${answer.reply}`;
+      return json<ChatReply>(answer);
     }
     return json<ApiError>(
       { error: 'upstream_unavailable', message: "L'assistant est indisponible pour le moment." },

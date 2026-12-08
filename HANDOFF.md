@@ -6,6 +6,7 @@
 
 ## En cours
 
+- Assistant (`✅ D-42`, `🟡 D-43`) : service en ligne, front à faire (bulle dans `_layout.tsx`, écran de chat, boutons des liens `links`, `nativeID` des éléments de `contracts/app-map.ts`, bandeau PCC fixe, page `/infirmiere`). Workers Builds pas encore connecté sur `hackathon-assistant` : déployer à la main (`npx wrangler deploy -c services/assistant/wrangler.jsonc`) tant que Robin ne l'a pas fait. Recherche de posts quand `posts` aura son contrat.
 - Branche `front-end` (Maxime Coupy, sans PR) : app Vite + React DOM en JSX dans `hackaton-app/`, sur un historique sans lien avec `main` ; contraire à `✅ D-22` et `✅ D-34`. Maxime repart de `main` (nouvelle branche, pas un simple rebase qui ajouterait un second front) et porte ses écrans (Home, Report, Tracking, Prevention) en React Native dans `apps/app/src/features/`. Il reprend `VERDANAI.TTF`, gardée pour le moment, et le logo noir `Transdev_lehavre_black RVB HD.png`, absent de `apps/app/assets/source/`.
 - Prototype isolé sur `prototype/c3-votes` (Victor-Le-Roux, sans PR) : carte C3 et votes locaux sur des tronçons, à montrer à l'équipe ; l'intégrer demande une nouvelle décision qui remplace « pas de carte au MVP » (`✅ D-26`).
 - @Victor-Le-Roux, @Mouxio et @Cyl-at-42 ont accès au dépôt (écriture). À faire : leur attribuer rôles et zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).

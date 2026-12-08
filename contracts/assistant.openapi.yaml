@@ -1,11 +1,13 @@
 openapi: 3.1.0
 info:
   title: assistant
-  version: 0.1.0
+  version: 0.2.0
   description: >-
-    Chatbot des conducteurs (✅ D-42) : Nemotron 3 Ultra via OpenRouter, secours NVIDIA build.
-    Les messages partent chez NVIDIA : ni nom, ni donnée de santé. Aucune conversation n'est
-    stockée ; l'app renvoie l'historique à chaque appel. Ne remplace jamais l'appel au PCC.
+    Chatbot des conducteurs (✅ D-42, 🟡 D-43) : Nemotron 3 Ultra via OpenRouter, secours NVIDIA
+    build. Il connaît les pages de l'app (contracts/app-map.ts) et renvoie des liens vers elles.
+    Urgence : réponse fixe qui renvoie au PCC. Santé physique, mentale ou médicale : refus fixe et
+    lien vers l'infirmière ; un message repéré par mots-clés n'est pas envoyé au modèle, et aucun échange de santé ne lui est renvoyé aux tours suivants. Aucune conversation
+    n'est stockée ; l'app renvoie l'historique à chaque appel.
 # Aucune authentification : l'app est publique (✅ D-24). Appels limités par adresse IP.
 security: []
 servers:
@@ -24,19 +26,24 @@ paths:
             example:
               messages:
                 - role: user
-                  content: Un voyageur fait un malaise dans mon bus, que dois-je faire ?
+                  content: Comment installer l'app sur mon téléphone ?
       responses:
         '200':
-          description: Réponse de l'assistant.
+          description: >-
+            Réponse de l'assistant. Les liens du texte sont remplacés par le libellé de leur cible
+            entre guillemets ; `links` donne leurs cibles, à afficher en boutons.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ChatReply'
               example:
                 reply: >-
-                  Arrêtez-vous dès que possible en lieu sûr, serrez le frein et mettez les feux
-                  de détresse. Alertez immédiatement le PCC, qui déclenche les secours. Ne
-                  déplacez pas la personne et restez près d'elle jusqu'à leur arrivée.
+                  Ouvrez « Installer l'app » sur la page d'accueil : le bouton ajoute l'app à
+                  l'écran d'accueil, ou explique comment faire sur iPhone.
+                links:
+                  - route: /
+                    element: install-app
+                    label: Installer l'app
         '400':
           description: Conversation invalide.
           content:
@@ -90,9 +97,27 @@ components:
             $ref: '#/components/schemas/ChatMessage'
     ChatReply:
       type: object
-      required: [reply]
+      required: [reply, links]
       properties:
         reply:
+          type: string
+        links:
+          type: array
+          description: Pages ou éléments de l'app cités par la réponse, dans l'ordre du texte.
+          items:
+            $ref: '#/components/schemas/AppLink'
+    AppLink:
+      type: object
+      description: Cible dans l'app, toujours présente dans contracts/app-map.ts.
+      required: [route, label]
+      properties:
+        route:
+          type: string
+          description: Route expo-router.
+        element:
+          type: string
+          description: Élément de la page à mettre en évidence (`nativeID`).
+        label:
           type: string
     Error:
       type: object
