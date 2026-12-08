@@ -1,128 +1,110 @@
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { Diagnostics } from '../hello/Diagnostics';
-import { healthReminders, tips } from '../prevention/data';
-import { Publications } from '../publications/Publications';
-import { ReportCard } from '../reports/ReportCard';
-import { useReports } from '../reports/ReportState';
-import { Icon } from '../../shared/Icon';
-import { colors, Copy, Page, ui } from '../../shared/ui';
+import { useIsFocused, useRouter } from 'expo-router';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { useInstallation } from '../hello/Diagnostics';
+import { Copy, ui } from '../../shared/ui';
+import { HomeHeader } from './HomeHeader';
+import { HomeSettings } from './HomeSettings';
+import { Panel } from '../../shared/Panel';
+import { PublicationDetail } from '../publications/PublicationDetail';
+import { usePublications } from '../publications/PublicationState';
+import { sortPublications } from '../publications/votes';
+import { NewsSection } from './NewsSection';
+import { PreventionCarousel } from './PreventionCarousel';
+import { useHomePrevention } from './homeData';
+import { homeMetrics as metrics, homeStyles as styles } from './homeStyles';
+import type { PreventionItem } from './homeTypes';
+
+type OpenPanel =
+  | { kind: 'settings' | 'assistant' }
+  | { kind: 'news'; id: string }
+  | { kind: 'prevention'; item: PreventionItem };
 
 export function Home() {
   const router = useRouter();
-  const { reports } = useReports();
-  const [showDiagnostics, setShowDiagnostics] = useState(false);
-  const latest = reports[0];
+  const focused = useIsFocused();
+  const { fontScale } = useWindowDimensions();
+  const [layout, setLayout] = useState({ width: 0, height: 0 });
+  const [panel, setPanel] = useState<OpenPanel | null>(null);
+  const installation = useInstallation();
+  const publications = usePublications();
+  const prevention = useHomePrevention();
+  const latest = sortPublications(publications.publications, 'recent', {}).slice(0, 3);
+  const selectedNews = panel?.kind === 'news' ? publications.get(panel.id) : undefined;
+  const compact = layout.height < metrics.compactHeight;
+  const accessibleScroll =
+    layout.height < metrics.fallbackHeight ||
+    layout.width < metrics.fallbackWidth ||
+    fontScale > metrics.fallbackFontScale;
+
+  const content = layout.width > 0 && (
+    <>
+      <HomeHeader
+        compact={compact}
+        onSettings={() => setPanel({ kind: 'settings' })}
+        onAssistant={() => setPanel({ kind: 'assistant' })}
+      />
+      <PreventionCarousel
+        items={prevention.items}
+        status={prevention.status}
+        width={layout.width}
+        compact={compact}
+        onSelect={(item) => setPanel({ kind: 'prevention', item })}
+      />
+      <NewsSection
+        items={latest}
+        status={publications.status}
+        width={layout.width}
+        compact={compact}
+        onSelect={(id) => setPanel({ kind: 'news', id })}
+      />
+    </>
+  );
 
   return (
-    <Page>
-      <View style={styles.welcome}>
-        <Copy style={[ui.muted, ui.small]}>LUNDI 7 DÉCEMBRE</Copy>
-        <Copy style={ui.title} role="heading" aria-level={1}>
-          Bonjour, Thomas.
-        </Copy>
-        <Copy style={ui.muted}>Ensemble, améliorons notre quotidien.</Copy>
-      </View>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => router.navigate('/report')}
-        style={({ pressed }) => [ui.row, styles.hero, pressed && ui.pressed]}
-      >
-        <View style={[ui.grow, ui.header]}>
-          <Icon name="message-square-plus" size={27} color={colors.card} />
-          <Copy style={[ui.heading, styles.heroHeading, styles.onHero]}>
-            Une difficulté sur le terrain ?
-          </Copy>
-          <Copy style={styles.onHero}>Faites-nous en part.</Copy>
+    <View
+      style={[styles.screen, !focused && { display: 'none' }]}
+      aria-hidden={!focused}
+      accessibilityElementsHidden={!focused}
+      importantForAccessibility={focused ? 'auto' : 'no-hide-descendants'}
+      testID="home-screen"
+      onLayout={({ nativeEvent }) => setLayout(nativeEvent.layout)}
+    >
+      {accessibleScroll ? (
+        <ScrollView contentContainerStyle={styles.content}>{content}</ScrollView>
+      ) : (
+        <View style={[styles.screen, styles.content, compact && styles.contentCompact]}>
+          {content}
         </View>
-        <Icon name="arrow-right" size={27} color={colors.card} />
-      </Pressable>
-      <View>
-        <View style={[ui.row, ui.between]}>
-          <Copy style={ui.heading} role="heading" aria-level={2}>
-            Vos remontées
-          </Copy>
-          <Pressable
-            accessibilityRole="button"
-            style={ui.button}
-            onPress={() => router.navigate('/tracking')}
-          >
-            <Copy style={[ui.link, ui.small]}>Tout voir</Copy>
-          </Pressable>
-        </View>
-        {latest && (
-          <ReportCard
-            report={latest}
-            compact
-            onSelect={() =>
-              router.navigate({
-                pathname: '/tracking',
-                params: { reportId: latest.id },
-              })
-            }
-          />
-        )}
-      </View>
-      <View style={styles.safety}>
-        <View style={ui.row}>
-          <Icon name="shield-check" color={colors.ok} />
-          <Copy style={[ui.small, ui.bold, styles.onSafety]}>LE RÉFLEXE SÉCU</Copy>
-        </View>
-        <Copy style={[ui.heading, styles.onSafety]} role="heading" aria-level={2}>
-          Vigilance : {tips[0].title.toLowerCase()}
-        </Copy>
-        <Pressable
-          accessibilityRole="button"
-          style={[ui.row, ui.button, styles.safetyLink]}
-          onPress={() => router.navigate('/prevention')}
-        >
-          <Copy style={styles.onSafety}>Consulter les conseils</Copy>
-          <Icon name="arrow-right" size={15} color={colors.ok} />
-        </Pressable>
-      </View>
-      <View style={ui.header}>
-        <Copy style={ui.heading} role="heading" aria-level={2}>
-          Santé au quotidien
-        </Copy>
-        <Copy style={ui.muted}>Rappels provisoires à consulter à l’arrêt.</Copy>
-        {healthReminders.map((reminder) => (
-          <View key={reminder.title} style={[ui.card, ui.row]}>
-            <Icon name={reminder.icon} color={colors.ok} />
-            <View style={ui.grow}>
-              <Copy style={ui.bold}>{reminder.title}</Copy>
-              <Copy>{reminder.description}</Copy>
-            </View>
-          </View>
-        ))}
-      </View>
-      <Publications preview />
-      <Pressable
-        accessibilityRole="button"
-        nativeID="install-app"
-        aria-expanded={showDiagnostics}
-        style={ui.button}
-        onPress={() => setShowDiagnostics(!showDiagnostics)}
-      >
-        <Copy style={ui.link}>Installation et diagnostic</Copy>
-      </Pressable>
-      <Diagnostics visible={showDiagnostics} />
-    </Page>
+      )}
+      {panel?.kind === 'settings' && (
+        <HomeSettings
+          installation={installation}
+          onClose={() => setPanel(null)}
+          onReport={(id) => {
+            setPanel(null);
+            router.navigate({ pathname: '/tracking', params: { reportId: id } });
+          }}
+        />
+      )}
+      {panel?.kind === 'assistant' && (
+        <Panel title="Assistant" onClose={() => setPanel(null)}>
+          <Copy>L’interface de l’assistant est en préparation.</Copy>
+        </Panel>
+      )}
+      {panel?.kind === 'prevention' && (
+        <Panel title={panel.item.title} onClose={() => setPanel(null)}>
+          <Copy style={ui.bold}>{panel.item.category}</Copy>
+          <Copy>{panel.item.description}</Copy>
+        </Panel>
+      )}
+      {selectedNews && (
+        <PublicationDetail
+          publication={selectedNews}
+          simulated={publications.simulated}
+          onClose={() => setPanel(null)}
+        />
+      )}
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  safetyLink: { alignSelf: 'flex-start' },
-  welcome: { gap: 4 },
-  hero: {
-    padding: 16,
-    gap: 12,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.brand,
-    backgroundColor: colors.action,
-  },
-  heroHeading: { fontSize: 18, lineHeight: 23 },
-  onHero: { color: colors.card },
-  safety: { backgroundColor: colors.okBackground, padding: 12, gap: 8 },
-  onSafety: { color: colors.ok },
-});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { publications } from './data';
+import { initialPublications as publications } from './data';
 import { sortPublications, voteCount } from './votes';
 
 describe('votes de démonstration', () => {
@@ -11,7 +11,11 @@ describe('votes de démonstration', () => {
 
   it('classe par date ou soutien sans modifier les données initiales', () => {
     expect(sortPublications(publications, 'popular', {})[0].id).toBe('breaks');
-    expect(sortPublications(publications, 'recent', {})[0].id).toBe('winter');
-    expect(publications[0].id).toBe('winter');
+    expect(
+      sortPublications(publications, 'recent', {})
+        .slice(0, 3)
+        .map(({ id }) => id),
+    ).toEqual(['holiday-timetables', 'depot-workshop', 'depot-health']);
+    expect(publications[0].id).toBe('holiday-timetables');
   });
 });

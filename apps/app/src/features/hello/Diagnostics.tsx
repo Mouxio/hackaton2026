@@ -40,7 +40,7 @@ function Fact({
   );
 }
 
-function InstallCard({ visible }: { visible: boolean }) {
+export function useInstallation() {
   const [install, setInstall] = useState<(() => Promise<boolean>) | null>(null);
   const [installed, setInstalled] = useState(false);
   const [ios, setIos] = useState(false);
@@ -51,7 +51,12 @@ function InstallCard({ visible }: { visible: boolean }) {
     return onInstallAvailable((open) => setInstall(() => open));
   }, []);
 
-  if (!visible || installed || (!ios && !install)) return null;
+  return { install, ios, installed, setInstalled };
+}
+
+function InstallCard({ installation }: { installation: ReturnType<typeof useInstallation> }) {
+  const { install, ios, installed, setInstalled } = installation;
+  if (installed || (!ios && !install)) return null;
   return (
     <Card title="Installer l'application">
       <Text style={styles.text}>
@@ -72,11 +77,15 @@ function InstallCard({ visible }: { visible: boolean }) {
   );
 }
 
-export function Diagnostics({ visible }: { visible: boolean }) {
+export function Diagnostics({
+  installation,
+}: {
+  installation: ReturnType<typeof useInstallation>;
+}) {
   return (
     <>
-      <InstallCard visible={visible} />
-      {visible && <EnvironmentDetails />}
+      <InstallCard installation={installation} />
+      <EnvironmentDetails />
     </>
   );
 }

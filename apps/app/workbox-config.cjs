@@ -1,7 +1,7 @@
 // Service worker de la version web (hors ligne), généré après `expo export` : npm run build.
 module.exports = {
   globDirectory: 'dist/',
-  globPatterns: ['**/*.{js,css,html,json,png,ico,ttf,woff2}'],
+  globPatterns: ['**/*.{js,css,html,json,png,jpg,ico,ttf,woff2}'],
   swDest: 'dist/sw.js',
   // Les fichiers de _expo/ ont un hash dans leur nom : inutile de les re-vérifier.
   dontCacheBustURLsMatching: /\/_expo\//,

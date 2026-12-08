@@ -1,4 +1,4 @@
-import type { Publication } from './data';
+import type { Publication } from './types';
 
 export type Votes = Record<string, boolean>;
 export type PublicationOrder = 'recent' | 'popular';
@@ -8,7 +8,7 @@ export function voteCount(publication: Publication, votes: Votes) {
 }
 
 export function sortPublications(
-  publications: Publication[],
+  publications: readonly Publication[],
   order: PublicationOrder,
   votes: Votes,
 ) {
