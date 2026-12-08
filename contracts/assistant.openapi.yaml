@@ -3,7 +3,7 @@ info:
   title: assistant
   version: 0.2.0
   description: >-
-    Chatbot des conducteurs (✅ D-42, 🟡 D-43) : Nemotron 3 Ultra via OpenRouter, secours NVIDIA
+    Chatbot des conducteurs (✅ D-42, ✅ D-43) : Nemotron 3 Ultra via OpenRouter, secours NVIDIA
     build. Il connaît les pages de l'app (contracts/app-map.ts) et renvoie des liens vers elles.
     Urgence : réponse fixe qui renvoie au PCC. Santé physique, mentale ou médicale : refus fixe et
     lien vers l'infirmière ; un message repéré par mots-clés n'est pas envoyé au modèle, et aucun échange de santé ne lui est renvoyé aux tours suivants. Aucune conversation

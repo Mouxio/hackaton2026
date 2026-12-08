@@ -1,6 +1,6 @@
 # 0005 — Assistant : connaissance de l'app, liens, santé et urgences
 
-- Statut : 🟡 Proposée (D-43)
+- Statut : ✅ Validée (D-43)
 - Date : 2026-12-08
 - Décideurs : @R-luiz
 

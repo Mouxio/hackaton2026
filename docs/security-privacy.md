@@ -38,7 +38,7 @@ Les services Worker n'ont pas d'URL publique : seul le gateway peut les appeler 
 `✅ D-42` : les messages du chatbot partent chez NVIDIA (via OpenRouter), qui peut les réutiliser pour améliorer ses produits ; ses conditions interdisent d'y envoyer des données personnelles ou de santé.
 
 - Avertissement visible avant la saisie : ni nom, ni information de santé.
-- Santé physique, mentale ou médicale (`🟡 D-43`) : le service repère ces messages par mots-clés et répond par un refus fixe avec un lien vers la page infirmière, sans appeler le modèle. Le modèle signale les cas que les mots-clés ratent, et le service renvoie le même refus : ces messages-là partent une fois chez le fournisseur. Aux tours suivants, tout échange de santé est retiré de l'historique envoyé au modèle.
+- Santé physique, mentale ou médicale (`✅ D-43`) : le service repère ces messages par mots-clés et répond par un refus fixe avec un lien vers la page infirmière, sans appeler le modèle. Le modèle signale les cas que les mots-clés ratent, et le service renvoie le même refus : ces messages-là partent une fois chez le fournisseur. Aux tours suivants, tout échange de santé est retiré de l'historique envoyé au modèle.
 - Urgence : réponse fixe qui renvoie au PCC, sans appel au modèle ni conseil médical.
 - Aucune conversation stockée côté serveur.
 - Le chatbot ne remplace ni les fiches hors ligne ni l'appel au PCC.

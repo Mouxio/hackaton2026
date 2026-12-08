@@ -5,14 +5,14 @@ type ChatReply = components['schemas']['ChatReply'];
 
 /**
  * Urgence en service (voyageur ou conducteur) : réponse fixe, sans appel au modèle ni conseil
- * médical (🟡 D-43). Le PCC déclenche les secours.
+ * médical (✅ D-43). Le PCC déclenche les secours.
  */
 export const URGENCY =
   /malaise|accident|agress(?:ion|[ée]|eur)|bless|incendie|\bau feu\b|(?:prend|pris|en) feu\b|fum[ée]e|inconscient|saign|collision|\barme\b|urgence|\bme menace|menac[ée]s? (?:par|avec|de mort)|mena[çc]ant/i;
 
 /**
  * Santé physique, mentale ou médicale : refus fixe et lien vers l'infirmière. Ces messages ne sont
- * pas envoyés au modèle (🟡 D-43, docs/security-privacy.md#chatbot). Mots précis seulement :
+ * pas envoyés au modèle (✅ D-43, docs/security-privacy.md#chatbot). Mots précis seulement :
  * une question sur l'app (rampe PMR, traitement d'un signalement, contrôle d'alcoolémie) doit
  * atteindre le modèle, qui repère lui-même les cas restants (`[[sante]]`).
  */

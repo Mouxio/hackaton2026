@@ -10,7 +10,7 @@ const describe = (page: AppPage) =>
       ].join('\n')
     : `- page « ${page.title} » (à venir, pas encore de lien) : ${page.description}`;
 
-/** Consignes envoyées au modèle avant la conversation (✅ D-42, 🟡 D-43). */
+/** Consignes envoyées au modèle avant la conversation (✅ D-42, ✅ D-43). */
 export const SYSTEM_PROMPT = `Tu es l'assistant de l'application des conducteurs du réseau LiA (Transdev Le Havre). Tu aides à trouver une information ou une fonctionnalité de l'application.
 Réponds en français, en 3 à 5 phrases courtes.
 

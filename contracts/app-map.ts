@@ -1,5 +1,5 @@
 /**
- * Carte de l'app (🟡 D-43) : les pages et éléments que l'assistant connaît et vers lesquels il peut
+ * Carte de l'app (✅ D-43) : les pages et éléments que l'assistant connaît et vers lesquels il peut
  * envoyer l'utilisateur. Le service assistant en fait ses consignes et n'accepte que ces liens ; le
  * front s'en sert pour ouvrir la page et mettre l'élément en évidence (`nativeID` = `id`).
  *
@@ -31,16 +31,40 @@ export const APP_PAGES: AppPage[] = [
     route: '/',
     title: 'Accueil',
     description:
-      "Page d'accueil : état de l'app et installation sur l'écran d'accueil du téléphone.",
+      "Page d'accueil : accès rapide pour faire une remontée, dernière remontée et son suivi, réflexe sécurité du moment, actualités de l'équipe et, en bas de page, les informations techniques de l'app.",
     available: true,
     elements: [
       {
         id: 'install-app',
         label: "Installer l'app",
         description:
-          "Ajoute l'app à l'écran d'accueil (version web) ou explique comment le faire sur iPhone.",
+          "Dans les informations techniques en bas de l'accueil : ajoute l'app à l'écran d'accueil (version web) ou explique comment le faire sur iPhone.",
       },
     ],
+  },
+  {
+    route: '/prevention',
+    title: 'Prévention',
+    description:
+      "Bons réflexes du quotidien (conduite hivernale, prévention des agressions, vigilance) et actualités de l'équipe, triables par date ou par soutiens, que l'on peut soutenir.",
+    available: true,
+    elements: [],
+  },
+  {
+    route: '/report',
+    title: 'Signaler',
+    description:
+      "Faire une remontée au service concerné : risque de sécurité, matériel et véhicule, infrastructure, organisation du travail ou suggestion d'amélioration, avec un titre et une description. Ne remplace pas l'appel au PCC en cas d'urgence.",
+    available: true,
+    elements: [],
+  },
+  {
+    route: '/tracking',
+    title: 'Suivi',
+    description:
+      'Mes remontées : leur état (reçu, en cours, résolu), le service qui les traite et les étapes de leur traitement.',
+    available: true,
+    elements: [],
   },
   {
     route: NURSE_ROUTE,

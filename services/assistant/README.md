@@ -5,7 +5,7 @@
 - Propriétaire : à compléter
 - Décision : `✅ D-42`, [ADR 0004](../../docs/adr/0004-chatbot-nemotron-openrouter.md) ; règles de confidentialité : [security-privacy.md](../../docs/security-privacy.md#chatbot)
 
-Le service essaie Nemotron 3 Ultra gratuit via OpenRouter, puis le même modèle via NVIDIA build si OpenRouter échoue (quota du jour, panne, plus de 12 s). Il ne stocke aucune conversation et ne journalise que le statut des fournisseurs, jamais le contenu des messages. Il limite chaque adresse IP à 10 messages par minute. Les consignes données au modèle sont dans [`src/prompt.ts`](src/prompt.ts), construites depuis la carte de l'app [`contracts/app-map.ts`](../../contracts/app-map.ts) (`🟡 D-43`, [ADR 0005](../../docs/adr/0005-assistant-app-sante.md)) : une nouvelle page y est ajoutée pour que l'assistant la connaisse et puisse y envoyer.
+Le service essaie Nemotron 3 Ultra gratuit via OpenRouter, puis le même modèle via NVIDIA build si OpenRouter échoue (quota du jour, panne, plus de 12 s). Il ne stocke aucune conversation et ne journalise que le statut des fournisseurs, jamais le contenu des messages. Il limite chaque adresse IP à 10 messages par minute. Les consignes données au modèle sont dans [`src/prompt.ts`](src/prompt.ts), construites depuis la carte de l'app [`contracts/app-map.ts`](../../contracts/app-map.ts) (`✅ D-43`, [ADR 0005](../../docs/adr/0005-assistant-app-sante.md)) : une nouvelle page y est ajoutée pour que l'assistant la connaisse et puisse y envoyer.
 
 Règles fixes, dans [`src/safety.ts`](src/safety.ts) :
 
