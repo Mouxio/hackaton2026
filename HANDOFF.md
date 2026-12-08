@@ -2,10 +2,12 @@
 
 > Ne contient que le travail **en cours** et ce qu'il faut **garder en tête**. Tout ce qui est terminé est supprimé (historique : git et PR ; décisions : [docs/decisions.md](docs/decisions.md)). Règles : [AGENTS.md](AGENTS.md#en-fin-de-session).
 >
-> Dernière mise à jour : 2026-12-07
+> Dernière mise à jour : 2026-12-08
 
 ## En cours
 
+- Branche `front-end` (Maxime Coupy, sans PR) : app Vite + React DOM en JSX dans `hackaton-app/`, sur un historique sans lien avec `main` ; contraire à `✅ D-22` et `✅ D-34`. Maxime repart de `main` (nouvelle branche, pas un simple rebase qui ajouterait un second front) et porte ses écrans (Home, Report, Tracking, Prevention) en React Native dans `apps/app/src/features/`. Il reprend `VERDANAI.TTF`, gardée pour le moment, et le logo noir `Transdev_lehavre_black RVB HD.png`, absent de `apps/app/assets/source/`.
+- Prototype isolé sur `prototype/c3-votes` (Victor-Le-Roux, sans PR) : carte C3 et votes locaux sur des tronçons, à montrer à l'équipe ; l'intégrer demande une nouvelle décision qui remplace « pas de carte au MVP » (`✅ D-26`).
 - @Victor-Le-Roux, @Mouxio et @Cyl-at-42 ont accès au dépôt (écriture). À faire : leur attribuer rôles et zones dans `docs/team.md` (pas dans `.github/CODEOWNERS`, voir `✅ D-37`).
 - Sujet officiel reçu le 2026-12-07 (dépôt zip : dossier PDF, livrets internes, manuel Mobi Me, logos ; synthèse dans `docs/vision.md`). À trancher avec Robin avant toute fonctionnalité (consigne : cadrage et infrastructure seulement) : alignement de `✅ D-20` et `🟡 D-21` sur les lots obligatoires O1 à O4 (O1 et O3 non couverts), recoupement de `announcements` et `polls` avec Mobi Me (messages, actualités, sondages), contenus critiques hors ligne sans serveur, sens de `incidents` et `journeys` (pas de remplacement du PCC, pas de suivi de position), notifications, police Verdana absente d'Android, accès du jury au dépôt privé (`🔒 D-02`).
 - À trancher avec l'équipe : composants et styles `❓ D-27` (charte : angles droits, Verdana) ; sources de données `❓ D-25` (Transdev ne fournit aucune donnée).
