@@ -1,123 +1,53 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import logo from './assets/logos/tra_symbol_rgb.svg'
-import './App.css'
+import Header from './components/Header'
+import BottomNav from './components/BottomNav'
+import Home from './pages/Home'
+import Prevention from './pages/Prevention'
+import Report from './pages/Report'
+import Tracking from './pages/Tracking'
+import { categories, driver, notifications, tips } from './data/mockData'
+import { createReport, getReports } from './services/api'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [page, setPage] = useState('home')
+  const [reports, setReports] = useState(getReports)
+  const [expandedId, setExpandedId] = useState(() => reports.find((report) => report.status === 'resolved')?.id)
+  const [confirmation, setConfirmation] = useState(false)
+
+  function navigate(nextPage) {
+    if (nextPage === page) return
+    setPage(nextPage)
+    setConfirmation(false)
+    requestAnimationFrame(() => {
+      document.querySelector('main h1')?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    })
+  }
+
+  function openReport(id) {
+    setExpandedId(id)
+    navigate('tracking')
+  }
+
+  function submitReport(fields) {
+    const report = createReport(fields)
+    setReports((previous) => [report, ...previous])
+    openReport(report.id)
+    setConfirmation(true)
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={logo} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header notifications={notifications} onOpenReport={openReport} />
+      <main>
+        {page === 'home' && <Home driver={driver} reports={reports} tip={tips[0]}
+          onNavigate={navigate} onOpenReport={openReport} />}
+        {page === 'prevention' && <Prevention tips={tips} />}
+        {page === 'report' && <Report categories={categories} onSubmit={submitReport} />}
+        {page === 'tracking' && <Tracking reports={reports} expandedId={expandedId}
+          confirmation={confirmation} onToggleReport={(id) => setExpandedId(expandedId === id ? null : id)} />}
+      </main>
+      <BottomNav currentPage={page} onNavigate={navigate} />
     </>
   )
 }
-
-export default App

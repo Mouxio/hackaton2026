@@ -1,0 +1,17 @@
+.tip-list { display: grid; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+.tip-card { background: var(--color-surface); }
+.tip-card summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+.tip-card summary::-webkit-details-marker { display: none; }
+.tip-card summary > span:nth-child(2) { display: grid; gap: var(--space-1); }
+.tip-card .category-icon { padding: var(--space-3); color: var(--color-safety); background: var(--color-safety-bg); }
+.tip-card__chevron { color: var(--color-muted); }
+.tip-card[open] .tip-card__chevron { transform: rotate(90deg); }
+.tip-card > p { padding: 0 var(--space-3) var(--space-3); }
